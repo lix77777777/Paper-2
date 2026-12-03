@@ -1,0 +1,29 @@
+% Routine estimates for Lemma (One-dimensional quantizer) in proof_diagram_iii.tex.
+% Construction: J = ceil(2 log(K+1)); n_j = ceil(K e^{-j}) for 0 <= j < J;
+% mid-point quantizer on (0,J), q_K(0)=0, q_K(z)=0 for z>=J, and odd extension to z<0.
+
+Fix an integer $K\ge1$ and put $J=\lceil2\log(K+1)\rceil$ and, for $0\le j<J$, $n_j=\lceil Ke^{-j}\rceil$.
+Set $q_K(0)=0$. For $0<z<J$ let $j=\lfloor z\rfloor$, divide $[j,j+1)$ into $n_j$ half-open
+subintervals of length $1/n_j$, and let $q_K(z)$ be the midpoint of the
+subinterval containing $z$. Set $q_K(z)=0$ for $z\ge J$, and
+$q_K(z)=-q_K(-z)$ for $z<0$. This defines an odd Borel map. Its range consists
+of zero and the signed bin midpoints. Zero is also the common tail value, so
+the range has at most
+\[
+1+2\sum_{j<J}n_j\le1+2\sum_{j<J}\bigl(Ke^{-j}+1\bigr)\le1+\frac{2e}{e-1}K+2J
+\]
+values. Since $J\le2\log(K+1)+1\le2K+1$ and $2e/(e-1)<3.2$, this is at most
+$3+7.2K\le11K$.
+
+At $z=0$ the error is zero. If $0<|z|<J$ and $j=\lfloor|z|\rfloor$, then
+$|z-q_K(z)|\le1/(2n_j)\le e^j/(2K)\le e^{|z|}/(2K)$. For $Z\sim\mathcal N(0,1)$, since
+$e^{2|z|}\le e^{2z}+e^{-2z}$ and $\E e^{2Z}=e^2$,
+\[
+\E\bigl[|Z-q_K(Z)|^2\mathbf 1\{|Z|<J\}\bigr]\le\frac{\E e^{2|Z|}}{4K^2}\le\frac{e^2}{2K^2}.
+\]
+If $|z|\ge J$, the squared error is $z^2\le z^2e^{|z|-J}$. Since
+$\E[Z^2e^Z]=e^{1/2}\E[(Z+1)^2]=2e^{1/2}$ and $e^{-J}\le(K+1)^{-2}\le K^{-2}$,
+\[
+\E\bigl[Z^2\mathbf 1\{|Z|\ge J\}\bigr]\le e^{-J}\,\E\bigl[Z^2(e^{Z}+e^{-Z})\bigr]=4\sqrt e\,e^{-J}\le\frac{4\sqrt e}{K^2}.
+\]
+The sum of the two contributions is at most $(e^2/2+4\sqrt e)K^{-2}\le11K^{-2}$.

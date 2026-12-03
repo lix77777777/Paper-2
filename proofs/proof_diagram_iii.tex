@@ -1,0 +1,275 @@
+\subsection{\texorpdfstring{Proof of \cref{thm:diagram}\,(iii)}{Fixed Gaussian design}}
+\label{app:diagram-iii}
+
+Throughout this subsection $\nu=\mathcal N(0,1)$ and $\lambda_i=i^{-\tau}$ with $\tau>1$. Thus $X=\sum_{i\ge1}\lambda_i^{1/2}Z_ie_i$ with $Z_i$ i.i.d.\ standard normal, and $\mu$ is the centered Gaussian measure on $\cX$ with covariance eigenvalues $(\lambda_i)$ in the basis $(e_i)$. For $x\in\cX$ write $x_i=\langle x,e_i\rangle$, and let $P_d$ denote the orthogonal projection onto $\mathrm{span}\{e_1,\dots,e_d\}$. The parameters $\tau>1$, $B>0$, $L>0$ and $\sigma\ge0$ are fixed, $m\ge2$, and $\ell=\log m$.
+
+\paragraph{Fixed-design model.}
+A fixed-design procedure consists of a deterministic input tuple $(x_1,\dots,x_m)\in\cX^m$, possibly with repetitions, together with an estimator $\widehat F$, that is, a measurable map, possibly using auxiliary randomization independent of the observations, from $(Y_1,\dots,Y_m)$ into $L^2(\mu;\cY)$, where $Y_j=F(x_j)+\sigma E_j$. In this model
+\[
+R_m=\inf_{(x_1,\dots,x_m)}\ \inf_{\widehat F}\ \sup_{F\in\cF_{B,L}}\E_F\bigl\|\widehat F-F\bigr\|_{L^2(\mu;\cY)} .
+\]
+The noise is assumed to satisfy the following two conditions. First, the joint law of $(E_1,\dots,E_m)$ does not depend on $F$; this is the only property used in the lower bound. Second, for the upper bound, $E_1,\dots,E_m$ are independent, Bochner integrable with $\E E_j=0$, and satisfy $\E\|E_j\|_{\cY}^2\le1$. Independent Gaussian noise with a trace-one covariance operator satisfies both conditions, as does, for $\cY=\R$, independent centered noise of variance at most one.
+
+The item to be proved follows from the following two-sided estimate, which holds for every nonzero Hilbert space $\cY$, and in particular for $\dim\cY=1$ and $\dim\cY=\infty$.
+
+\begin{proposition}[Fixed design, two-sided bound]
+\label{prop:d3-twosided}
+There are constants $0<c\le C<\infty$ and $m_0\ge2$, depending only on $(\tau,B,L,\sigma)$, such that for every nonzero real separable Hilbert space $\cY$ and every $m\ge m_0$,
+\[
+c\,\ell^{-(\tau-1)/2}\;\le\;R_m\;\le\;C\,\ell^{-(\tau-1)/2}.
+\]
+The upper bound is attained both by a design with repeated inputs and by a design consisting of $m$ pairwise distinct inputs. Consequently $-\log R_m=\tfrac{\tau-1}{2}\log\ell+O(1)$, that is, $R_m=\ell^{-(\tau-1)/2+o(1)}$.
+\end{proposition}
+
+The lower bound is proved in \cref{prop:d3-lower} and the upper bound in \cref{prop:d3-upper}; the two are combined at the end of this subsection.
+
+\subsubsection{Lower bound: indistinguishability on the design}
+
+\begin{lemma}[Small balls]
+\label{lem:d3-smallball}
+For every integer $d\ge1$, every $z\in\cX$ and every $r>0$,
+\[
+\mu\bigl(\{x\in\cX:\|x-z\|\le r\}\bigr)\le\bigl(\sqrt e\,d^{(\tau-1)/2}\,r\bigr)^d .
+\]
+\end{lemma}
+
+\begin{proof}
+Since $\|x-z\|\ge\|P_dx-P_dz\|$, the ball is contained in the cylinder $\{x:\|P_dx-P_dz\|\le r\}$. In the coordinates $(x_1,\dots,x_d)$ the law of $P_dX$ is $\mathcal N(0,\mathrm{diag}(\lambda_1,\dots,\lambda_d))$, whose Lebesgue density is bounded by its value at the origin,
+\[
+\begin{aligned}
+(2\pi)^{-d/2}\Bigl(\prod_{i\le d}\lambda_i\Bigr)^{-1/2} &=(2\pi)^{-d/2}(d!)^{\tau/2} \\
+&\le(2\pi)^{-d/2}d^{\tau d/2}.
+\end{aligned}
+\]
+The Euclidean ball of radius $r$ in $\R^d$ has volume $\pi^{d/2}r^d/\Gamma(d/2+1)$. For $y>0$,
+\[
+\Gamma(y+1)=\int_0^\infty t^ye^{-t}\,dt\ge\int_y^\infty t^ye^{-t}\,dt\ge y^ye^{-y},
+\]
+so $\Gamma(d/2+1)\ge(d/(2e))^{d/2}$. Multiplying the density bound by the volume bound gives
+\[
+\begin{aligned}
+\mu\bigl(\{\|x-z\|\le r\}\bigr) &\le 2^{-d/2}d^{\tau d/2}r^d\Bigl(\frac{2e}{d}\Bigr)^{d/2} \\
+&=\bigl(\sqrt e\,d^{(\tau-1)/2}r\bigr)^d.
+\end{aligned} \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Indistinguishable targets]
+\label{lem:d3-indist}
+Let $(x_1,\dots,x_m)\in\cX^m$ be any design, let $S=\{x_1,\dots,x_m\}$, let $u\in\cY$ be a unit vector, and put
+\[
+g_S(x)=\min\bigl\{B,\;L\,\mathrm{dist}(x,S)\bigr\},\qquad F_\pm=\pm g_S\,u .
+\]
+Then $F_+,F_-\in\cF_{B,L}$, and every estimator $\widehat F$ satisfies
+\[
+\max_{\pm}\ \E_{F_\pm}\bigl\|\widehat F-F_\pm\bigr\|_{L^2(\mu;\cY)}\ \ge\ \|g_S\|_{L^2(\mu)}\ \ge\ \int g_S\,d\mu .
+\]
+\end{lemma}
+
+\begin{proof}
+The map $x\mapsto\mathrm{dist}(x,S)$ is $1$-Lipschitz and $t\mapsto\min\{B,t\}$ is $1$-Lipschitz, so $g_S$ is $L$-Lipschitz with values in $[0,B]$. Since $\|u\|=1$, both $F_\pm$ are bounded by $B$ and $L$-Lipschitz, hence belong to $\cF_{B,L}$.
+
+Both targets vanish at every design point, so under either of them $Y_j=\sigma E_j$ for all $j$. Since the noise law does not depend on the target, the joint law $\mathbb P$ of the observations and of any auxiliary randomization is the same under $F_+$ and $F_-$. Hence, by the triangle inequality in $L^2(\mu;\cY)$,
+\[
+\begin{aligned}
+\E_{F_+}\|\widehat F-F_+\|
+&+\E_{F_-}\|\widehat F-F_-\| \\
+&=\int\bigl(\|\widehat F-F_+\|+\|\widehat F-F_-\|\bigr)\,d\mathbb P \\
+&\ge\|F_+-F_-\|_{L^2(\mu;\cY)} \\
+&=2\|g_S\|_{L^2(\mu)} .
+\end{aligned}
+\]
+The larger of the two terms is therefore at least $\|g_S\|_{L^2(\mu)}$, and $\|g_S\|_{L^2(\mu)}\ge\|g_S\|_{L^1(\mu)}=\int g_S\,d\mu$ because $\mu$ is a probability measure and $g_S\ge0$.
+\end{proof}
+
+\begin{proposition}[Lower bound]
+\label{prop:d3-lower}
+For every $m\ge2$, every nonzero $\cY$, every design and every estimator,
+\[
+\begin{aligned}
+\sup_{F\in\cF_{B,L}}\E_F\bigl\|\widehat F-F\bigr\|_{L^2(\mu;\cY)} \ \\
+&\ge\ \frac12\min\Bigl\{B,\\
+&\qquad \tfrac{L}{4\sqrt e}\,(3\ell)^{-(\tau-1)/2}\Bigr\}.
+\end{aligned}
+\]
+In particular $R_m\ge c\,\ell^{-(\tau-1)/2}$ with $c=L\,3^{-(\tau-1)/2}/(8\sqrt e)$ for all $m$ large enough that $L(3\ell)^{-(\tau-1)/2}\le4\sqrt e\,B$.
+\end{proposition}
+
+\begin{proof}
+Fix a design with point set $S$, and put
+\[
+d=\Bigl\lceil\frac{\log(2m)}{\log4}\Bigr\rceil,\qquad r_d=\frac{d^{-(\tau-1)/2}}{4\sqrt e}.
+\]
+By \cref{lem:d3-smallball}, every closed ball of radius $r_d$ has $\mu$-mass at most $4^{-d}\le1/(2m)$. The union $U$ of the $m$ closed balls of radius $r_d$ centered at the design points therefore satisfies $\mu(U)\le1/2$. On $\cX\setminus U$ one has $\mathrm{dist}(x,S)>r_d$, hence $g_S(x)\ge\min\{B,Lr_d\}$, and
+\[
+\int g_S\,d\mu\ \ge\ \tfrac12\min\{B,Lr_d\}.
+\]
+Since $m\ge2$ gives $\log 2\le\ell$,
+\[
+d\le\frac{\log2+\ell}{\log4}+1\le\frac{2\ell}{\log4}+\frac{\ell}{\log2}=\frac{2\ell}{\log2}\le3\ell,
+\]
+and, because $\tau>1$, $r_d\ge(3\ell)^{-(\tau-1)/2}/(4\sqrt e)$. Combining this with \cref{lem:d3-indist}, applied with any unit vector $u\in\cY$, proves the displayed bound. The bound holds for every design and every estimator, so it also bounds $R_m$ from below.
+\end{proof}
+
+\subsubsection{Upper bound: quantization with averaged observations}
+
+\begin{lemma}[One-dimensional quantizer]
+\label{lem:d3-quant1}
+For every integer $K\ge1$ there is a Borel map $q_K:\R\to\R$ taking at most $11K$ values such that, for $Z\sim\mathcal N(0,1)$,
+\[
+\E\bigl|Z-q_K(Z)\bigr|^2\le11\,K^{-2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $J=\lceil2\log(K+1)\rceil$ and $n_j=\lceil Ke^{-j}\rceil$ for $0\le j<J$. For $0<z<J$, divide $[\lfloor z\rfloor,\lfloor z\rfloor+1)$ into $n_{\lfloor z\rfloor}$ equal half-open bins and use the midpoint of the bin containing $z$. Set $q_K(0)=0$ and $q_K(z)=0$ for $z\ge J$, and extend by oddness to $z<0$. \Cref{app:num-quantizer} bounds the range and the Gaussian distortion of this Borel map.
+\end{proof}
+
+\begin{lemma}[Product quantizer]
+\label{lem:d3-quantd}
+For an integer $d\ge1$ let $K_i=\lceil(d/i)^{\tau/2}\rceil$ for $i\le d$, and define $Q_d:\cX\to\cX$ by
+\[
+Q_d(x)=\sum_{i\le d}\lambda_i^{1/2}\,q_{K_i}\bigl(\lambda_i^{-1/2}x_i\bigr)\,e_i,
+\]
+with $q_K$ from \cref{lem:d3-quant1}. Then $Q_d$ is Borel, its range $\mathcal C_d=Q_d(\cX)$ is finite, every $c\in\mathcal C_d$ satisfies $\langle c,e_i\rangle=0$ for $i>d$, and, with $A_\tau=\log22+\tau/2$,
+\[
+\begin{aligned}
+\log|\mathcal C_d| &\le A_\tau\,d, \\
+\E\|X-Q_dX\|^2 &\le\Bigl(11+\frac1{\tau-1}\Bigr)d^{1-\tau}.
+\end{aligned}
+\]
+\end{lemma}
+
+\begin{proof}
+Measurability and the support property are immediate from the definition. The range is contained in a product of the ranges of $q_{K_1},\dots,q_{K_d}$, so $|\mathcal C_d|\le\prod_{i\le d}11K_i$. Since $d/i\ge1$, $K_i\le(d/i)^{\tau/2}+1\le2(d/i)^{\tau/2}$. Moreover $\sum_{i\le d}\log(d/i)=d\log d-\log d!\le d$, because $d!\ge(d/e)^d$ follows from $e^d\ge d^d/d!$. Hence
+\[
+\log|\mathcal C_d|\le d\log22+\frac\tau2\sum_{i\le d}\log\frac di\le\Bigl(\log22+\frac\tau2\Bigr)d.
+\]
+For the distortion, $X-Q_dX=\sum_{i\le d}\lambda_i^{1/2}\bigl(Z_i-q_{K_i}(Z_i)\bigr)e_i+\sum_{i>d}\lambda_i^{1/2}Z_ie_i$, so, by \cref{lem:d3-quant1},
+\[
+\E\|X-Q_dX\|^2\le11\sum_{i\le d}\lambda_iK_i^{-2}+\sum_{i>d}\lambda_i .
+\]
+Since $K_i\ge(d/i)^{\tau/2}$, one has $\lambda_iK_i^{-2}\le i^{-\tau}(i/d)^\tau=d^{-\tau}$, so the first sum is at most $11d^{1-\tau}$. The second sum is at most $\int_d^\infty t^{-\tau}\,dt=d^{1-\tau}/(\tau-1)$.
+\end{proof}
+
+\begin{lemma}[Cell averages]
+\label{lem:d3-average}
+Let $Q:\cX\to\cX$ be Borel with finite range $\mathcal C$, let $k\ge1$ be an integer with $k|\mathcal C|\le m$, and let $\eta\ge0$. Suppose the design contains, for each $c\in\mathcal C$, points $x_{c,1},\dots,x_{c,k}$ with $\|x_{c,s}-c\|\le\eta$, the index sets used for different $c$ being disjoint. Write $Y_{c,s}$ and $E_{c,s}$ for the corresponding observations and noise variables, and define
+\[
+\bar Y_c=\frac1k\sum_{s=1}^kY_{c,s},\qquad\widehat F(x)=\bar Y_{Q(x)} .
+\]
+Then every $F\in\cF_{B,L}$ satisfies
+\[
+\E_F\bigl\|\widehat F-F\bigr\|_{L^2(\mu;\cY)}\le L\bigl(\E\|X-QX\|^2\bigr)^{1/2}+L\eta+\sigma k^{-1/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+The estimator is a simple function of $x$ with finitely many values, hence an element of $L^2(\mu;\cY)$ depending measurably on the observations. With $\bar F_c=k^{-1}\sum_sF(x_{c,s})$ and $\bar E_c=k^{-1}\sum_sE_{c,s}$, one has for every $x$
+\[
+\begin{aligned}
+\widehat F(x)-F(x) &=\bigl[F(Q(x))-F(x)\bigr] \\
+&\qquad +\bigl[\bar F_{Q(x)}-F(Q(x))\bigr] \\
+&\qquad +\sigma\,\bar E_{Q(x)} .
+\end{aligned}
+\]
+The triangle inequality in $L^2(\mu;\cY)$ bounds $\|\widehat F-F\|$ by the sum of the norms of the three terms. The first has norm at most $L(\E\|X-QX\|^2)^{1/2}$ by the Lipschitz property. The second is bounded pointwise by $\max_c k^{-1}\sum_s\|F(x_{c,s})-F(c)\|\le L\eta$.
+
+For the third term, fix $c$ and $s\ne s'$, and let $(f_n)$ be an orthonormal basis of $\cY$. The partial sums of $\sum_n\langle E_{c,s},f_n\rangle\langle E_{c,s'},f_n\rangle$ are bounded by $\|E_{c,s}\|\,\|E_{c,s'}\|$, which is integrable by independence, and each summand has expectation $\langle\E E_{c,s},f_n\rangle\langle\E E_{c,s'},f_n\rangle=0$. Dominated convergence gives $\E\langle E_{c,s},E_{c,s'}\rangle=0$, and hence
+\[
+\E\|\bar E_c\|^2=\frac1{k^2}\sum_{s=1}^k\E\|E_{c,s}\|^2\le\frac1k .
+\]
+By Jensen's inequality,
+\[
+\begin{aligned}
+\E\Bigl(\int\|\bar E_{Q(x)}\|^2\,d\mu(x)\Bigr)^{1/2} &\le\Bigl(\sum_{c\in\mathcal C}\mu\bigl(Q^{-1}(c)\bigr)\\
+&\qquad \times\E\|\bar E_c\|^2\Bigr)^{1/2} \\
+&\le k^{-1/2}.
+\end{aligned}
+\]
+Taking expectations in the triangle inequality completes the proof.
+\end{proof}
+
+\begin{proposition}[Upper bound]
+\label{prop:d3-upper}
+Let $A_\tau=\log22+\tau/2$ and $m\ge e^{2A_\tau}$. There is a fixed design, which can be taken either with repeated inputs or with $m$ pairwise distinct inputs, and an estimator $\widehat F$ such that, for every nonzero $\cY$,
+\[
+\begin{aligned}
+\sup_{F\in\cF_{B,L}}\E_F\bigl\|\widehat F-F\bigr\|_{L^2(\mu;\cY)}
+&\le C_1\,\ell^{-(\tau-1)/2}+L\eta_m+\sqrt2\,\sigma\,m^{-1/4},
+\end{aligned}
+\]
+where $C_1=L\bigl(11+1/(\tau-1)\bigr)^{1/2}(4A_\tau)^{(\tau-1)/2}$, and $\eta_m=0$ for the design with repetitions and $\eta_m=m^{-1}$ for the design with distinct inputs.
+\end{proposition}
+
+\begin{proof}
+Let $d=\lfloor\ell/(2A_\tau)\rfloor$. The assumption $m\ge e^{2A_\tau}$ gives $d\ge1$, and $\lfloor y\rfloor\ge y/2$ for $y\ge1$ gives $d\ge\ell/(4A_\tau)$. Let $Q=Q_d$ and $\mathcal C=\mathcal C_d$ be as in \cref{lem:d3-quantd}. Then $|\mathcal C|\le e^{A_\tau d}\le e^{\ell/2}=\sqrt m$, so $k=\lfloor m/|\mathcal C|\rfloor\ge\lfloor\sqrt m\rfloor\ge\sqrt m/2$ and $k|\mathcal C|\le m$. Enumerate $\mathcal C$, assign to each $c\in\mathcal C$ a block of $k$ indices among $\{1,\dots,m\}$, the blocks being disjoint, and let the remaining $m-k|\mathcal C|$ indices be unused.
+
+\emph{Design with repetitions.} Put $x_{c,s}=c$ for $s=1,\dots,k$, and place the unused design points at $0$. The hypothesis of \cref{lem:d3-average} holds with $\eta=0$.
+
+\emph{Design with distinct inputs.} Put $x_{c,s}=c+\frac{s}{km}\,e_{d+1}$ for $s=1,\dots,k$, and place the $j$-th unused design point at $(j+1)e_{d+1}$. Then $\|x_{c,s}-c\|\le1/m$, so the hypothesis of \cref{lem:d3-average} holds with $\eta=1/m$. These $m$ points are pairwise distinct. Indeed, by \cref{lem:d3-quantd} every codepoint has vanishing coordinates beyond $d$, so the first $d$ coordinates of $x_{c,s}$ are those of $c$, and its $(d+1)$-st coordinate is $s/(km)\in(0,1/m]$. Two points $x_{c,s}$, $x_{c',s'}$ that coincide therefore have $c=c'$ and $s=s'$. The unused points have pairwise different $(d+1)$-st coordinates, each at least $2>1/m$, so they differ from each other and from every $x_{c,s}$.
+
+In both cases the estimator is the cell average $\widehat F(x)=\bar Y_{Q(x)}$ of \cref{lem:d3-average}; it ignores the observations at unused indices. By \cref{lem:d3-average,lem:d3-quantd},
+\[
+\begin{aligned}
+\E_F\|\widehat F-F\|_{L^2(\mu;\cY)} &\le L\Bigl(11+\frac1{\tau-1}\Bigr)^{1/2}d^{-(\tau-1)/2} \\
+&\qquad +L\eta_m \\
+&\qquad +\sigma k^{-1/2}
+\end{aligned}
+\]
+for every $F\in\cF_{B,L}$. Inserting $d\ge\ell/(4A_\tau)$ and $k^{-1/2}\le\sqrt2\,m^{-1/4}$ proves the claim.
+\end{proof}
+
+\subsubsection{Conclusion}
+
+\begin{proof}[Proof of \cref{prop:d3-twosided}, and hence of \cref{thm:diagram}\,(iii)]
+Let $p=(\tau-1)/2>0$. Since $\ell^p\,m^{-1/4}=\ell^pe^{-\ell/4}\to0$ and $\ell^p\,m^{-1}\to0$, there is $m_0\ge e^{2A_\tau}$, depending only on $(\tau,B,L)$, such that $m^{-1}\le m^{-1/4}\le\ell^{-p}$ and $L(3\ell)^{-p}\le4\sqrt e\,B$ for all $m\ge m_0$. For such $m$, \cref{prop:d3-upper}, used with either design, gives
+\[
+R_m\le\bigl(C_1+L+\sqrt2\,\sigma\bigr)\ell^{-p},
+\]
+and \cref{prop:d3-lower} gives $R_m\ge c\,\ell^{-p}$ with $c=L\,3^{-p}/(8\sqrt e)$. The constants depend only on $(\tau,B,L,\sigma)$; neither bound depends on $\cY$, beyond $\cY\neq\{0\}$ in the lower bound. Taking logarithms,
+\[
+\begin{aligned}
+\Bigl|\,-\log R_m-p\log\ell\,\Bigr| &\le\max\Bigl\{\log\frac1c,\\
+&\qquad \log\bigl(C_1+L+\sqrt2\,\sigma\bigr)\Bigr\},
+\end{aligned}
+\]
+so $-\log R_m/\log\ell\to p$, that is, $R_m=\ell^{-(\tau-1)/2+o(1)}$. This holds in particular for $\cY=\R$ and for every infinite-dimensional separable $\cY$, which is item~(iii) of \cref{thm:diagram}.
+\end{proof}
+
+\begin{remark}
+\label{rem:d3-scope}
+The lower bound of \cref{prop:d3-lower} uses neither the noise level nor any property of the noise other than independence of its law from the target. It therefore holds for noiseless observations ($\sigma=0$), for expected $L^1(\mu;\cY)$ risk, and for every $\cY\ne\{0\}$. The obstruction is that the target $\pm g_Su$ may be chosen after the design: every fixed set of $m$ points leaves a set of $\mu$-mass at least $1/2$ at distance at least a constant times $\ell^{-(\tau-1)/2}$ from the design. The upper bound of \cref{prop:d3-upper} does not use the bound $\|F\|_\infty\le B$, nor Gaussianity of the noise; only independence, centering and $\E\|E_j\|^2\le1$ enter. Replacing repeated inputs by distinct inputs within distance $\delta=m^{-1}$ of the codepoints adds only the bias $L\delta=L/m$, which is of smaller order than $\ell^{-(\tau-1)/2}$. Compared with \cref{thm:diagram}\,(i), the fixed-design risk for $\dim\cY=1$ is larger by a factor $\ell^{1+o(1)}$.
+\end{remark}
+
+\begin{remark}[Designs with finitely many possible sites]
+\label{rem:finite-random}
+Keep the Gaussian test law $\mu$. Let $S$ contain at most $M\ge2$ sites, and allow any non-adaptive joint design on $S^m$. Set $p=(\tau-1)/2$. For any nonzero output space, the targets $F_\pm=\pm g_Su$ of \cref{lem:d3-indist} agree on all of $S$. Thus the realized sites, responses and auxiliary randomness have the same joint law under both targets. Their maximum risk is at least $\int g_S\,d\mu$. The small-ball argument of \cref{prop:d3-lower}, with $M$ in place of $m$, gives
+\[
+  \int g_S\,d\mu\ \ge\ \tfrac12\min\{B,\ L(3\log M)^{-p}/(4\sqrt e)\}.
+\]
+In particular, attaining risk $O(\ell^{-a})$ for scalar output requires $\log M\gtrsim\ell^{a/p}$.
+
+To see that this many possible sites suffice, take scalar outputs and the noise of \cref{sec:setting}. For large $M$ put $d=\lfloor(\log M)/A_\tau\rfloor$ and $Q=Q_d$ from \cref{lem:d3-quantd}. Then $|\mathcal C_d|\le M$ and $(\E\|X-QX\|^2)^{1/2}\lesssim(\log M)^{-p}$. Sample sites $W_j$ independently from the law of $W=QX$, with $X\sim\mu$, and observe $Y_j=F(W_j)+\sigma E_j$. For $h_\alpha=H_\alpha\circ Z$ from \cref{sec:upper-full}, the known law supplies the cell averages $b_\alpha(w)=\E[h_\alpha(X)\mid W=w]$ on cells of positive mass. Estimate each coefficient by $m^{-1}\sum_j Y_j b_\alpha(W_j)$ and predict with the original basis functions $h_\alpha$. A summand has mean $\E[F(QX)h_\alpha(X)]$ and second moment at most $(B^2+\sigma^2)\E b_\alpha(W)^2\le B^2+\sigma^2$, by conditioning and Jensen's inequality. Thus the mean predictor is $P_T(F\circ Q)$, where $P_T$ projects onto the Hermite indices $I_T$ in $L^2(\mu)$. Its bias satisfies
+\[
+ \|F-P_T(F\circ Q)\|_2
+ \le \|(I-P_T)F\|_2+L\,(\E\|X-QX\|^2)^{1/2}.
+\]
+The first term is $O(T^{-a})$ by \cref{lem:rank-energy} at $N=1$. Orthonormality bounds the expected squared error around the mean predictor by $(B^2+\sigma^2)|I_T|/m$. With $T=\ell/(2C_2)$ as in \cref{sec:upper-full}, the expected unsquared risk is $O(\ell^{-a}+(\log M)^{-p})$ for large $m,M$. Hence $\log M\gtrsim\ell^{a/p}$ suffices, with $a/p=(\tau+1)/(\tau-1)$. Under independent sampling, every ordered tuple of positive-mass codepoints is possible. We next change the joint sampling law to reduce the number of tuples.
+
+\emph{Random bits for site selection.} Suppose a non-adaptive design uses at most $K$ possible $m$-tuples. Their union has at most $mK$ sites, so the necessary condition above gives $\ell+\log K\gtrsim\ell^{a/p}$ for scalar risk $O(\ell^{-a})$. Since $a/p>1$, this requires $\log K\gtrsim\ell^{a/p}$. If the tuple is a deterministic function of $r$ independent fair bits, then $K\le2^r$, so $r\gtrsim\ell^{a/p}$. Only bits used to select the sites count toward $r$.
+
+For sufficiency take $\log M\asymp\ell^{a/p}$ in the quantized design above. Its squared bias is $O(\ell^{-2a})$ and its variance is $O(m^{-1/2})$ since $|I_T|\le e^{C_2T}=m^{1/2}$. For every $F$, Parseval gives
+\[
+ \E\|\widehat F-F\|_2^2
+ =\|(I-P_T)F\|_2^2+\sum_{\alpha\in I_T}\E(\widehat c_\alpha-c_\alpha(F))^2
+ =O(\ell^{-2a}).
+\]
+To see what the design must preserve, fix $\alpha$ and put $V_j=Y_j b_\alpha(W_j)$, so $\widehat c_\alpha=m^{-1}\sum_j V_j$. Conditional on the tuple $W_{1:m}$, the mean and second moment of $V_j$ depend only on $W_j$. For $j<k$, independence of the noises and of the noise vector from the sites gives
+$\E[V_jV_k\mid W_{1:m}]=F(W_j)b_\alpha(W_j)F(W_k)b_\alpha(W_k)$.
+Thus the pair laws determine each squared coefficient error in expectation, including the single-site terms since $m\ge2$.
+
+For each tuple of positive probability collect the indicators of $W_j=u,W_k=u'$ for $j<k$ and $u,u'\in\mathcal C_d$ in a vector of dimension $D=\binom m2|\mathcal C_d|^2$. Its expectation under i.i.d.\ sampling lies in the convex hull of these vectors. By Carath\'eodory's theorem a mixture of at most $D+1\le m^2M^2$ tuples has the same expectation. This single mixture preserves the squared risk for every $F$. Jensen's inequality bounds the expected unsquared error by $O(\ell^{-a})$.
+
+Clip the predictor pointwise to $[-B,B]$. This can only reduce its error, and its realized $L^2(\mu)$ loss is at most $2B$. Round all but one mixture weight down to multiples of $2^{-r}$ and give the remainder to the last tuple. The mass moved is at most $(D+1)2^{-r}$, so the expected loss increases by at most $2B(D+1)2^{-r}$. Taking $r=\lceil\log_2((D+1)\ell^a)\rceil$ retains risk $O(\ell^{-a})$. The rounded weights can be sampled using exactly $r$ fair bits, and $r\le 2\log_2 M+2\log_2 m+a\log_2\ell+1=O(\ell^{a/p})$. This proves matching orders for the fixed bit budget and the minimum logarithm of the number of possible tuples. The convex-hull argument yields neither sharp constants nor an efficient way to find the mixture.
+\end{remark}

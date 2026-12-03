@@ -1,0 +1,147 @@
+% Feature-map construction for the lower bound in \cref{thm:rank}: proof of \cref{lem:rank-phi}.
+% Input directly after proof_rank.tex, inside \cref{app:rank}; uses the macros \R, \E, \cX of main.tex.
+
+\subsubsection{\texorpdfstring{Proof of \cref{lem:rank-phi}}{Construction of the Gaussian feature map}}
+\label{sec:rank-phi-proof}
+
+This subsubsection constructs the feature map of \cref{lem:rank-phi}, proves its properties in \cref{lem:rank-phi-explicit}, and deduces \cref{lem:rank-phi}, with $n_\phi=1$, at the end.
+
+Throughout, $\nu=\mathcal N(0,1)$, so that $X=\sum_{i\ge1}i^{-b}Z_ie_i$ with $Z_i$ i.i.d.\ standard normal, $b=\tau/2$ and $\lambda_i=i^{-\tau}$. Fix an integer $n\ge1$ and put
+\[
+s=(2n)^{-b}.
+\]
+For $x\in\cX$ let $U(x)=(\langle x,e_{n+i}\rangle)_{i=1}^n\in\R^n$ be the block of coordinates $n+1,\dots,2n$, and write $U=U(X)$. The coordinates $U_i=(n+i)^{-b}Z_{n+i}$ are independent centered Gaussians with variances $\lambda_{n+i}$. Since $n+1\le n+i\le 2n$,
+\begin{equation}
+\label{eq:rank-phi-var}
+s^2\le\lambda_{n+i}\le n^{-\tau}=2^\tau s^2,\qquad 1\le i\le n.
+\end{equation}
+Norms on $\R^n$ and $\R^q$ are Euclidean, and derivatives carry the induced operator norms; for a second derivative this is the norm of a bilinear map. The symbols $D\phi$ and $D^2\phi$ denote Fr\'echet derivatives.
+
+\emph{The feature ball and the projection.} Put
+\[
+\varrho_n=2^{1+b}s\sqrt{n\log2},
+\]
+let $\Omega=\{u\in\R^n:\|u\|\le\varrho_n\}$ be the closed Euclidean ball of radius $\varrho_n$, and let $\pi:\R^n\to\Omega$ be the metric projection onto $\Omega$; explicitly,
+\[
+\pi(u)=\min\{1,\varrho_n/\|u\|\}\,u\quad(u\neq0),\qquad\pi(0)=0.
+\]
+The set $\Omega$ is compact and convex with nonempty interior.
+
+\emph{Gaussian-kernel features.} Let $\Gamma_n=\mathcal N(0,s^{-2}I_n)$ and let $\mathcal H_n=L^2(\Gamma_n;\mathbb C)$, regarded as a real Hilbert space with inner product $\langle f,g\rangle=\mathrm{Re}\int f\bar g\,d\Gamma_n$. It is separable and isometric to $L^2(\Gamma_n;\R^2)$. Define $\Phi:\R^n\to\mathcal H_n$ by
+\[
+\Phi(u)(\omega)=e^{i\langle\omega,u\rangle},\qquad\omega\in\R^n,
+\]
+that is, $\Phi(u)=(\cos\langle\cdot,u\rangle,\sin\langle\cdot,u\rangle)$ in the real picture. Fix an orthonormal basis $(\chi_j)_{j\ge1}$ of $\mathcal H_n$, let $q$ be the least integer such that
+\begin{equation}
+\label{eq:rank-phi-q}
+\sum_{j=1}^q\E\langle\chi_j,\Phi(\pi U)\rangle^2\ge\tfrac34,
+\end{equation}
+and define $V:\mathcal H_n\to\R^q$ by $Vg=(\langle\chi_j,g\rangle)_{j\le q}$. Finally put
+\[
+\Psi=V\circ\Phi:\R^n\to\R^q,\qquad\phi=\Psi|_\Omega,
+\]
+\[
+\Sigma=\E\,\phi(\pi U)\phi(\pi U)^{\top}\in\R^{q\times q}.
+\]
+Step~4 of the proof below shows that $q$ exists. The construction depends only on $n$, $\tau$ and the fixed basis, and not on $m$, on $N$ or on the data. Derivatives of $\phi$ are those of $\Psi$, so they are also defined at boundary points of $\Omega$.
+
+\begin{lemma}[Explicit feature map]
+\label{lem:rank-phi-explicit}
+For every integer $n\ge1$ the objects above have the following properties.
+\begin{enumerate}
+\item[(a)] $\pi$ is $1$-Lipschitz and is the identity on $\Omega$. The map $x\mapsto\pi(U(x))$ is $1$-Lipschitz from $\cX$ to $\Omega$.
+\item[(b)] $\Pr(U\notin\Omega)\le2^{-n/2}$.
+\item[(c)] $\Psi$ is twice Fr\'echet differentiable on $\R^n$ with Lipschitz second derivative, and for all $u,v,z\in\R^n$
+\[
+\|\Psi(u)\|\le1,\qquad\|D\Psi(u)v\|\le s^{-1}\|v\|,
+\]
+\[
+\|D^2\Psi(u)[v,z]\|\le\sqrt3\,s^{-2}\|v\|\,\|z\|.
+\]
+In particular, on $\Omega$,
+\[
+\|\phi\|\le1,\qquad\|D\phi\|\le s^{-1},\qquad\|D^2\phi\|\le\sqrt3\,s^{-2},
+\]
+and for all $u,v\in\Omega$
+\[
+\|\phi(v)-\phi(u)\|\le\min\{2,\,s^{-1}\|v-u\|\},
+\]
+\[
+\|D\phi(v)-D\phi(u)\|\le\sqrt3\,s^{-2}\|v-u\|.
+\]
+\item[(d)] $\Sigma$ is symmetric positive semidefinite, $3/4\le\operatorname{tr}\Sigma\le1$, and
+\[
+\|\Sigma\|\le5^{-n/4}+2^{-n/2}\le2\cdot2^{-n/2}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: the projection.} Since $\Omega$ is nonempty, closed and convex, every $u\in\R^n$ has a unique nearest point $\pi(u)\in\Omega$. It is characterized by $\langle u-\pi(u),w-\pi(u)\rangle\le0$ for all $w\in\Omega$; for the centered ball this gives the displayed formula, and $\pi(u)=u$ for $u\in\Omega$. Apply the characterization at $u$ with $w=\pi(v)$ and at $v$ with $w=\pi(u)$, and add the two inequalities:
+\[
+\|\pi(u)-\pi(v)\|^2\le\langle u-v,\pi(u)-\pi(v)\rangle .
+\]
+The Cauchy--Schwarz inequality gives $\|\pi(u)-\pi(v)\|\le\|u-v\|$. By Bessel's inequality,
+\[
+\|U(x)-U(x')\|^2=\sum_{i=n+1}^{2n}\langle x-x',e_i\rangle^2\le\|x-x'\|^2,
+\]
+and (a) follows by composition.
+
+\emph{Step 2: the tail of $U$.} Put $\vartheta=2^{-\tau-2}s^{-2}$. For a centered Gaussian $G$ with variance $\lambda$ and $2\vartheta\lambda<1$ one has $\E e^{\vartheta G^2}=(1-2\vartheta\lambda)^{-1/2}$. By \eqref{eq:rank-phi-var}, $2\vartheta\lambda_{n+i}\le1/2$ for every $i$, so independence gives $\E e^{\vartheta\|U\|^2}\le2^{n/2}$. Since $\vartheta\varrho_n^2=n\log2$, Markov's inequality yields
+\[
+\Pr(U\notin\Omega)=\Pr\{\|U\|>\varrho_n\}\le2^{n/2}e^{-\vartheta\varrho_n^2}=2^{-n/2}.
+\]
+
+\emph{Step 3: kernel and derivatives.} Since $|\Phi(u)(\omega)|=1$, one has $\|\Phi(u)\|=1$. Under $\Gamma_n$, the variable $\langle\omega,v\rangle$ is centered Gaussian with variance $s^{-2}\|v\|^2$, and the characteristic function of $\Gamma_n$ gives
+\begin{equation}
+\label{eq:rank-phi-kernel}
+\langle\Phi(u),\Phi(v)\rangle=k(u,v):=e^{-\|u-v\|^2/(2s^2)}.
+\end{equation}
+The first and second Fr\'echet derivatives of $\Phi$ are the maps $\Phi_1(u)v=i\langle\cdot,v\rangle\Phi(u)$ and $\Phi_2(u)[v,z]=-\langle\cdot,v\rangle\langle\cdot,z\rangle\Phi(u)$. Isserlis' formula gives $\|\Phi_1(u)v\|=s^{-1}\|v\|$ and $\|\Phi_2(u)[v,z]\|\le\sqrt3\,s^{-2}\|v\|\,\|z\|$; the elementary remainder estimates that identify $D\Phi=\Phi_1$ and $D^2\Phi=\Phi_2$ and show that $D^2\Phi$ is Lipschitz are recorded in \cref{app:num-derivatives}. The map $V$ is linear, and Bessel's inequality gives $\|Vg\|^2=\sum_{j\le q}\langle\chi_j,g\rangle^2\le\|g\|^2$. Hence $\Psi=V\circ\Phi$ has the same regularity, with $D\Psi(u)=V\Phi_1(u)$ and $D^2\Psi(u)=V\Phi_2(u)$. Now $\|\Phi(u)\|=1$ and the bounds on $\Phi_1,\Phi_2$ give the three bounds on $\Psi$ in (c), and the bounds on $\phi$, $D\phi$ and $D^2\phi$ follow by restriction. For $u,v\in\Omega$ the segment $[u,v]$ lies in the convex set $\Omega$. The mean value inequality, applied on this segment to $\Psi$ and to $D\Psi$, gives the two difference bounds in (c); the bound $\|\phi(v)-\phi(u)\|\le2$ follows from $\|\phi\|\le1$.
+
+\emph{Step 4: the second-moment matrix.} Since $\|\Phi(u)-\Phi(v)\|^2=2-2k(u,v)\le s^{-2}\|u-v\|^2$, the map $\Phi$ is continuous. Because $\pi$ is continuous and $\Phi$ is bounded, every expectation below is well defined. By Parseval's identity and monotone convergence,
+\[
+\sum_{j\ge1}\E\langle\chi_j,\Phi(\pi U)\rangle^2=\E\|\Phi(\pi U)\|^2=1>\tfrac34 ,
+\]
+so the integer $q$ in \eqref{eq:rank-phi-q} exists. The matrix $\Sigma$ is symmetric positive semidefinite. Since $\pi U\in\Omega$, one has $\phi(\pi U)=V\Phi(\pi U)$, so
+\[
+\operatorname{tr}\Sigma=\E\|\phi(\pi U)\|^2=\sum_{j\le q}\E\langle\chi_j,\Phi(\pi U)\rangle^2 .
+\]
+This is at least $3/4$ by \eqref{eq:rank-phi-q} and at most $1$ by $\|\phi\|\le1$.
+
+For the operator norm, fix $g\in\mathcal H_n$ and put $f(u)=\langle g,\Phi(u)\rangle$. It is first shown that
+\begin{equation}
+\label{eq:rank-phi-unproj}
+\E f(U)^2\le5^{-n/4}\|g\|^2 .
+\end{equation}
+The $\mathcal H_n$-valued variable $\Xi=f(U)\Phi(U)$ is bounded and a continuous function of $U$. It is therefore Bochner integrable, and $\langle g,\E\,\Xi\rangle=\E f(U)^2$. Let $U'$ be an independent copy of $U$ and $\Xi'=f(U')\Phi(U')$. Fubini's theorem, \eqref{eq:rank-phi-kernel} and the Cauchy--Schwarz inequality on the product space give
+\[
+\begin{aligned}
+\|\E\,\Xi\|^2&=\E\langle\Xi,\Xi'\rangle=\E\bigl[f(U)f(U')k(U,U')\bigr]\\
+&\le\E f(U)^2\cdot\varepsilon_n,
+\qquad\varepsilon_n=\bigl(\E\,k(U,U')^2\bigr)^{1/2}.
+\end{aligned}
+\]
+Hence $\E f(U)^2\le\|g\|\,\|\E\,\Xi\|\le\|g\|\,(\E f(U)^2)^{1/2}\varepsilon_n^{1/2}$, that is, $\E f(U)^2\le\varepsilon_n\|g\|^2$. The Gaussian product $\varepsilon_n^2=\E e^{-\|U-U'\|^2/s^2}\le5^{-n/2}$ is recorded in \cref{app:num-derivatives}, and proves \eqref{eq:rank-phi-unproj}.
+
+Now let $\xi\in\R^q$ be a unit vector, and put $g=V^*\xi=\sum_{j\le q}\xi_j\chi_j$, a unit vector of $\mathcal H_n$. Then $\langle\xi,\phi(\pi U)\rangle=\langle g,\Phi(\pi U)\rangle$. This quantity has absolute value at most $1$, and it equals $f(U)$ on the event $\{U\in\Omega\}$, where $\pi U=U$. By \eqref{eq:rank-phi-unproj} and (b),
+\[
+\begin{aligned}
+\xi^{\top}\Sigma\,\xi&=\E\langle g,\Phi(\pi U)\rangle^2\\
+&\le\E f(U)^2+\Pr(U\notin\Omega)\le5^{-n/4}+2^{-n/2}.
+\end{aligned}
+\]
+Taking the supremum over unit $\xi$, and using $5^{-n/4}\le4^{-n/4}=2^{-n/2}$, proves (d).
+\end{proof}
+
+\begin{remark}
+\label{rem:rank-phi-trace}
+If $P$ is an orthogonal projection on $\R^q$ of rank at most $r$, then $\operatorname{tr}(P\Sigma)\le r\|\Sigma\|$, so \cref{lem:rank-phi-explicit}(d) gives
+\[
+\operatorname{tr}\bigl((I-P)\Sigma\bigr)\ge\tfrac34-2r\,2^{-n/2}.
+\]
+The right-hand side is at least $1/2$ whenever $2^{n/2}\ge8r$. This is the form in which (d) and (e) of \cref{lem:rank-phi} enter the proof of \cref{lem:rank-pairing}.
+\end{remark}
+
+\paragraph{Conclusion: proof of \cref{lem:rank-phi}.}
+Let $n\ge1$. Take $\Omega$, $\pi$, $q$ and $\Sigma$ as above, and take the map $\phi$ of \cref{lem:rank-phi} to be $\Psi$, which is defined and continuously differentiable on the open set $\R^n\supset\Omega$ and coincides with $\phi=\Psi|_\Omega$ on $\Omega$; in particular the matrix $\Sigma$ is the same. The set $\Omega$ is a nonempty compact convex subset of $\R^n$, and $\pi$ is the metric projection onto it. Properties (a), (b) and (c) of \cref{lem:rank-phi} are the bounds $\|\phi\|\le1$, $\|D\phi\|\le s^{-1}$ and $\|D\phi(v)-D\phi(u)\|\le\sqrt3\,s^{-2}\|v-u\|$ of \cref{lem:rank-phi-explicit}(c), and properties (d) and (e) are \cref{lem:rank-phi-explicit}(d). Hence \cref{lem:rank-phi} holds with $n_\phi=1$.

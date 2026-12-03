@@ -1,0 +1,9 @@
+% Routine polynomial bounds used in Lemma (Counting) of proof_endpoints_i.tex.
+% Parameters: T >= e, n = ceil(T^{1/(tau-1)}), H = sqrt(2n T),
+% M = ceil(2H sqrt(T)), S = (tau T)^{1/tau}.
+
+In \cref{lem:ep-count}, $n=\lceil T^{1/(\tau-1)}\rceil$, $H=\sqrt{2nT}$ and $M=\lceil 2H\sqrt T\rceil$. For $T\ge e$ and $\tau>1$, $n\le 2T^{1/(\tau-1)}$,
+$H\le 2T^{\tau/(2(\tau-1))}$ and $M\le 5T^{(2\tau-1)/(2(\tau-1))}$, so
+$nM\le 10\,T^{(2\tau+1)/(2(\tau-1))}$. Combined with
+$N_T=|\mathcal I_T|\le(S+1)(nM)^S$ and $S=(\tau T)^{1/\tau}$, taking logarithms yields
+$\log N_T\le C_{\mathrm{bin}} T^{1/\tau}\log T$ with $C_{\mathrm{bin}}=C_{\mathrm{bin}}(\tau)$.

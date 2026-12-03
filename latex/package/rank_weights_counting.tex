@@ -1,0 +1,32 @@
+% Routine estimates for the rank upper bound (proof_rank.tex).
+% Notation as in the paper: T >= 2, q_i = log(1+(i/T)^tau), w_i = i^{-tau} q_i,
+% I_T = {alpha : |alpha|_q <= T}.
+
+For $T\ge2$ and $\tau>1$, put $q_i=\log(1+(i/T)^\tau)$, $w_i=i^{-\tau}q_i$ and $I_T=\{\alpha:\sum_i q_i\alpha_i\le T\}$, as in \cref{sec:upper-full}.
+
+\paragraph{Sum of the weights.}
+With $\psi(y)=y^{-1}\log(1+y)$, which is nonincreasing on $(0,\infty)$ and
+bounded by $1$, one has $w_i=T^{-\tau}\psi((i/T)^\tau)$. Hence $(w_i)$ is
+nonincreasing and $w_i\le T^{-\tau}$. If $N\le T$, then
+$\sum_{i\le N}w_i\le NT^{-\tau}$. Let $i>T$ and $y=(i/T)^\tau\ge1$. Then
+$\log(1+y)\le\log 2+\tau\log(i/T)$, and $\log t\le\frac{2}{\tau-1}t^{(\tau-1)/2}$
+for $t\ge1$, so $w_i\le C\,T^{-(\tau-1)/2}i^{-(\tau+1)/2}$. Comparing with an
+integral, and using $\lfloor T\rfloor\ge T/2$,
+\[
+\sum_{i>T}w_i\le C\,T^{-(\tau-1)/2}\int_{\lfloor T\rfloor}^\infty t^{-(\tau+1)/2}\,dt\le C\,T^{1-\tau}.
+\]
+Hence, if $N>T$,
+$\sum_{i\le N}w_i\le T\cdot T^{-\tau}+CT^{1-\tau}=(1+C)T^{-\tau}\min\{N,T\}$.
+In all cases $\sum_{i\le N}w_i\le C_1 T^{-\tau}\min\{N,T\}$ with $C_1$ depending
+only on $\tau$.
+
+\paragraph{Counting $|I_T|$.}
+Since $|\alpha|_q\le T$ on $I_T$,
+\[
+|I_T|\le\sum_\alpha e^{T-|\alpha|_q}=e^T\prod_{i\ge1}(1-e^{-q_i})^{-1}=e^T\prod_{i\ge1}\bigl(1+(T/i)^\tau\bigr).
+\]
+For $i\le T$ use $\log(1+(T/i)^\tau)\le\log2+\tau\log(T/i)$ and, with
+$k=\lfloor T\rfloor$, $\sum_{i\le k}\log(T/i)=k\log T-\log k!\le k\log(T/k)+k\le T$,
+by $\log k!\ge k\log k-k$ and $\log t\le t-1$. For $i>T$ use $\log(1+y)\le y$
+and $\sum_{i>T}i^{-\tau}\le\lfloor T\rfloor^{1-\tau}/(\tau-1)$. Hence
+$\log|I_T|\le C_2T$ with $C_2=1+\log2+\tau+2^{\tau-1}/(\tau-1)$.

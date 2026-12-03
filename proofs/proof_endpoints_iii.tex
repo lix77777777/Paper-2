@@ -1,0 +1,501 @@
+\subsection{\texorpdfstring{Proof of \cref{thm:endpoints}\,(iii)}{Marginal endpoints (iii)}}\label{app:endpoints-iii}
+
+\paragraph{Conventions.}
+Throughout this subsection the output space is scalar, $\cY=\R$, the design
+is random, and the notation of \cref{sec:setting} is in force:
+$X=\sum_{i\ge1}i^{-b}Z_i\,e_i$ with $Z_i$ i.i.d.\ $\sim\nu$, $\E Z_1=0$,
+$\E Z_1^2=1$, and $\mu$ is the law of $X$. For $x\in\cX$ write
+$x_i=\langle x,e_i\rangle$, and for the $j$-th site write
+$X_{j,i}=\langle X_j,e_i\rangle$. The noise variables $E_j$ are
+i.i.d., centered, independent of the inputs and satisfy $\E E_j^2\le 1$.
+The variance calculation uses independence across samples and the conditional
+moment bounds $\E[Y\mid X]=F(X)$ and $\E[Y^2\mid X]\le B^2+\sigma^2$.
+Write $\eta=\log\ell=\log\log m$ for $m\ge e^e$. For $F\in\cF_{B,L}$ and
+$n\ge1$ the map
+\[
+h(y)=F\Bigl(\sum_{i\le n}i^{-b}y_i\,e_i\Bigr),\qquad y\in\R^n,
+\]
+is bounded by $B$ and satisfies
+\begin{equation}\label{eq:endiii-wlip}
+|h(y)-h(y')|\le L\Bigl(\sum_{i\le n}i^{-\tau}(y_i-y_i')^2\Bigr)^{1/2}.
+\end{equation}
+A function $h$ on a subset of $\R^n$ obeying \eqref{eq:endiii-wlip} is called
+\emph{weighted $L$-Lipschitz}. Constants denoted $C,K,c$ depend only on
+$(\tau,B,L,\sigma)$ and on $\nu$, and may change between occurrences.
+
+\paragraph{The Poincar\'e hypothesis.}
+The law $\nu$ is said to satisfy a Poincar\'e inequality if there is
+$C_P<\infty$ with
+\begin{equation}\label{eq:endiii-P}
+\mathrm{Var}_\nu(g)\le C_P\int|g'|^2\,d\nu
+\qquad\text{for every } g\in C^1_b(\R),
+\end{equation}
+where $C^1_b(\R)$ denotes bounded $C^1$ functions with bounded derivative.
+No absolute continuity of $\nu$ is assumed, so atoms and singular parts are
+allowed. Every customary formulation (locally Lipschitz tests and the
+ambient local slope, or Lipschitz tests and the a.e.\ derivative when $\nu$
+has a density) implies \eqref{eq:endiii-P}, because the local slope of a
+$C^1$ function is $|g'|$; hence \eqref{eq:endiii-P} is the weakest form and
+the result below applies under each of them. By contrast, a law whose
+support has an interior gap, such as the Rademacher law, violates
+\eqref{eq:endiii-P}: a function in $C^1_b(\R)$ that is constant on each side of
+the gap, with different values, has positive variance and zero energy.
+
+\paragraph{Structure of the proof.}
+The lower bound $R_m\gtrsim\ell^{-a}$ is the common lower bound of
+\cref{app:endpoints-i}. The upper bound
+$R_m\lesssim\ell^{-a}\eta^{a}$ is \cref{prop:endiii-poincare}, obtained from
+a coupling of $\nu$ to a Gaussian smoothing of itself
+(\cref{lem:endiii-smooth}), a truncated Neumann eigenbasis
+(\cref{lem:endiii-neumann,lem:endiii-trunc}), a tensor energy inequality
+(\cref{lem:endiii-energy}), a coefficient estimator
+(\cref{lem:endiii-oracle}) and a count of retained indices
+(\cref{lem:endiii-count}). The uniform law is treated in
+\cref{prop:endiii-uniform}, where the factor $\eta^{a}$ is removed.
+
+\paragraph{Lower bound.}
+If $\nu$ satisfies \eqref{eq:endiii-P} it has variance one and is therefore
+nondegenerate; the uniform law on an interval is nondegenerate as well.
+\Cref{app:endpoints-i} therefore gives, in both cases,
+\begin{equation}\label{eq:endiii-lower}
+R_m\ge c\,\ell^{-a}\qquad\text{for all } m\ge m_0 .
+\end{equation}
+
+\paragraph{One-dimensional ingredients.}
+
+\begin{lemma}[Gaussian smoothing]\label{lem:endiii-smooth}
+Assume \eqref{eq:endiii-P}. Let $s>0$, let $Z\sim\nu$ and $G\sim\mathcal N(0,1)$
+be independent, and let $\nu_s$ be the law of $W=Z+sG$. Then $\nu_s$ has a
+$C^\infty$ density $w_s>0$ on $\R$, and
+\[
+\mathrm{Var}\,g(W)\le(C_P+s^2)\,\E|g'(W)|^2
+\]
+for every bounded Lipschitz $g:\R\to\R$, where $g'$ is the a.e.\ derivative.
+\end{lemma}
+
+\begin{proof}
+With $\varphi_s$ the $\mathcal N(0,s^2)$ density,
+$w_s(x)=\int\varphi_s(x-z)\,d\nu(z)$ is strictly positive, and it is
+$C^\infty$ by differentiation under the integral, since every derivative of
+$\varphi_s$ is bounded. Let first $g\in C^1_b(\R)$. By the law of total
+variance,
+$\mathrm{Var}\,g(W)=\E\bigl[\mathrm{Var}(g(W)\mid G)\bigr]
++\mathrm{Var}\bigl(\E[g(W)\mid G]\bigr)$.
+For fixed $G=y$ the function $z\mapsto g(z+sy)$ belongs to $C^1_b(\R)$, so
+\eqref{eq:endiii-P} bounds the first term by $C_P\,\E|g'(W)|^2$. The function
+$\phi(y)=\E\,g(Z+sy)$ belongs to $C^1_b(\R)$ with
+$\phi'(y)=s\,\E\,g'(Z+sy)$, by dominated convergence. The Gaussian Poincar\'e
+inequality and Jensen's inequality bound the second term by
+$\E\phi'(G)^2\le s^2\E|g'(W)|^2$. This proves the claim on $C^1_b(\R)$.
+
+For bounded Lipschitz $g$, let $g_\varepsilon=g*\rho_\varepsilon$ with a
+standard mollifier $\rho_\varepsilon$. Then $g_\varepsilon\in C^1_b(\R)$,
+$g_\varepsilon\to g$ uniformly, $|g_\varepsilon'|\le\mathrm{Lip}(g)$, and
+$g_\varepsilon'=g'*\rho_\varepsilon\to g'$ at every Lebesgue point of $g'$,
+hence Lebesgue-a.e.\ and therefore $\nu_s$-a.e. Dominated convergence passes
+to the limit on both sides.
+\end{proof}
+
+\begin{lemma}[Neumann spectral data on an interval]\label{lem:endiii-neumann}
+Let $I=[u,v]$ be a compact interval and $\pi$ a probability on $I$ with a
+continuous density $p$ satisfying $0<c_-\le p\le c_+<\infty$ on $I$. Put
+$Q=\int_I p^{-1}\,dx$. There is an orthonormal basis $(\phi_k)_{k\ge0}$ of
+$L^2(\pi)$ with $\phi_0\equiv1$, each $\phi_k$ in $H^1(I)\subset C(I)$, and
+numbers $0=\kappa_0<\kappa_1\le\kappa_2\le\dots\to\infty$, such that:
+\begin{enumerate}
+\item[(a)] $\int_I|g'|^2\,d\pi=\sum_{k\ge0}\kappa_k\langle g,\phi_k\rangle_\pi^2$
+for every $g\in H^1(I)$;
+\item[(b)] $\#\{k\ge0:\kappa_k\le U\}\le1+QU$ for every $U\ge0$;
+\item[(c)] if $\mathrm{Var}_\pi g\le C\int_I|g'|^2\,d\pi$ for every Lipschitz
+$g:I\to\R$, then $\kappa_1\ge1/C$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The quadratic form $\mathcal E(g)=\int_I|g'|^2p\,dx$ on $H^1(I)$ is closed,
+and the compact embedding $H^1(I)\hookrightarrow C(I)\hookrightarrow L^2(\pi)$
+gives compact resolvent. The spectral theorem therefore supplies an orthonormal
+eigenbasis in the form domain for which (a) holds; $\mathcal E(g)=0$ forces
+$g$ constant, so $\kappa_0=0$ is simple and $\phi_0\equiv1$.
+
+For (b), fix an integer $J\ge1$ and split $I$ into consecutive intervals
+$I_1,\dots,I_J$ of equal resistance $\int_{I_j}p^{-1}=Q/J$. Let $P_J$ be the
+$L^2(\pi)$-orthogonal projection onto functions constant on each $I_j$.
+Cauchy--Schwarz on each $I_j$, averaged in $\pi$, yields
+\begin{equation}\label{eq:endiii-pc}
+\|g-P_Jg\|_\pi^2\le\frac QJ\,\mathcal E(g),\qquad g\in H^1(I).
+\end{equation}
+If $V_U=\mathrm{span}\{\phi_k:\kappa_k\le U\}$ had dimension larger than $J$,
+some nonzero $g\in V_U$ would satisfy $P_Jg=0$, and \eqref{eq:endiii-pc}
+with $\mathcal E(g)\le U\|g\|_\pi^2$ would give $1\le QU/J$. Taking
+$J=\lfloor QU\rfloor+1$ excludes this, so $\dim V_U\le1+QU$.
+
+For (c), Lipschitz functions are dense in $H^1(I)$ and both sides of the
+assumed inequality are continuous in the $H^1(I)$ norm, so it extends to
+$H^1(I)$. Applied to $\phi_1$, which has mean zero and unit norm, it gives
+$1\le C\kappa_1$.
+\end{proof}
+
+\begin{lemma}[Truncated smoothed law]\label{lem:endiii-trunc}
+Assume \eqref{eq:endiii-P}, let $s\in(0,1]$ and $\delta\in(0,1/4]$, and put
+$C_*=C_P+1$. Let $u_\delta<v_\delta$ be defined by
+$\nu_s((-\infty,u_\delta))=\nu_s((v_\delta,\infty))=\delta$, let
+$I_\delta=[u_\delta,v_\delta]$, and let $\pi_\delta$ be $\nu_s$ conditioned
+on $I_\delta$. Then $\pi_\delta$ satisfies the hypotheses of
+\cref{lem:endiii-neumann}, and its eigenvalues obey
+\[
+\begin{aligned}
+\kappa_1 &\ge1/C_*, \\
+\#\{k\ge1:\kappa_k\le U\} &\le2C_*U/\delta\quad(U\ge0).
+\end{aligned}
+\]
+\end{lemma}
+
+\begin{proof}
+The distribution function of $\nu_s$ is continuous and strictly increasing
+by \cref{lem:endiii-smooth}, so $u_\delta,v_\delta$ exist and are unique.
+The density of $\pi_\delta$ is $p_\delta=w_s/(1-2\delta)$ on $I_\delta$,
+continuous and bounded above and below by positive constants on the compact
+interval $I_\delta$.
+
+\emph{Poincar\'e inequality for $\pi_\delta$.} Let $g:I_\delta\to\R$ be
+Lipschitz and let $\bar g$ be its constant extension to $\R$, which is
+bounded and Lipschitz with $\bar g'=0$ off $I_\delta$. For every
+$c\in\R$, $\int(\bar g-c)^2d\nu_s\ge(1-2\delta)\int(g-c)^2d\pi_\delta$;
+minimizing over $c$ gives
+$\mathrm{Var}_{\nu_s}\bar g\ge(1-2\delta)\mathrm{Var}_{\pi_\delta}g$, while
+$\int|\bar g'|^2d\nu_s=(1-2\delta)\int|g'|^2d\pi_\delta$.
+\Cref{lem:endiii-smooth} with $C_P+s^2\le C_*$ therefore gives
+$\mathrm{Var}_{\pi_\delta}g\le C_*\int|g'|^2d\pi_\delta$, and
+\cref{lem:endiii-neumann}(c) gives $\kappa_1\ge1/C_*$.
+
+\emph{Resistance.} Put $Q_s=\int_{I_\delta}w_s^{-1}dx$ and let $\bar g$ vanish
+on $(-\infty,u_\delta]$, equal $1$ on $[v_\delta,\infty)$, and satisfy
+$\bar g'=1/(Q_sw_s)$ on $I_\delta$. It is bounded and Lipschitz, and
+$\int|\bar g'|^2d\nu_s=Q_s^{-2}\int_{I_\delta}w_s^{-1}dx=1/Q_s$. Since
+$\bar g=0$ with probability $\delta$ and $\bar g=1$ with probability $\delta$,
+$\mathrm{Var}_{\nu_s}\bar g\ge\min_c\delta\bigl(c^2+(1-c)^2\bigr)=\delta/2$.
+\Cref{lem:endiii-smooth} yields $\delta/2\le C_*/Q_s$. The resistance of
+$\pi_\delta$ is $Q=\int_{I_\delta}p_\delta^{-1}=(1-2\delta)Q_s\le2C_*/\delta$,
+and \cref{lem:endiii-neumann}(b), with $\kappa_0=0$ removed, proves the
+count.
+\end{proof}
+
+\begin{lemma}[Tensor energy inequality]\label{lem:endiii-energy}
+Let $I,\pi,(\phi_k,\kappa_k)$ be as in \cref{lem:endiii-neumann}, let
+$n\ge1$, and for $\alpha\in\mathbb N_0^n$ put
+$\psi_\alpha=\bigotimes_{i\le n}\phi_{\alpha_i}$, an orthonormal basis of
+$L^2(\pi^{\otimes n})$, and $e_\alpha=\sum_{i\le n}i^\tau\kappa_{\alpha_i}$.
+If $h:I^n\to\R$ is weighted $L$-Lipschitz and
+$c_\alpha=\langle h,\psi_\alpha\rangle_{\pi^{\otimes n}}$, then
+\[
+\sum_{\alpha\in\mathbb N_0^n}e_\alpha c_\alpha^2\le L^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Since $\sum_ii^{-\tau}(y_i-y'_i)^2\le|y-y'|^2$, the function $h$ is
+Lipschitz, and by Rademacher's theorem it is differentiable a.e.\ on $I^n$.
+At an interior point of differentiability $y$, \eqref{eq:endiii-wlip} gives
+$|\nabla h(y)\cdot v|\le L\bigl(\sum_ii^{-\tau}v_i^2\bigr)^{1/2}$ for all
+$v\in\R^n$. With $v_i=i^\tau\partial_ih(y)$ and
+$E=\sum_ii^\tau|\partial_ih(y)|^2$, this reads $E\le L\sqrt E$, so
+\begin{equation}\label{eq:endiii-grad}
+\sum_{i\le n}i^\tau|\partial_ih|^2\le L^2\qquad\text{a.e.\ on }I^n.
+\end{equation}
+Fix $i$ and write $y=(t,y_{-i})$. For every $y_{-i}$ the section
+$t\mapsto h(t,y_{-i})$ is Lipschitz on $I$, and by Fubini its derivative
+equals $\partial_ih(t,y_{-i})$ for a.e.\ $t$, for a.e.\ $y_{-i}$.
+\Cref{lem:endiii-neumann}(a) gives
+$\int_I|\partial_ih(t,y_{-i})|^2d\pi(t)=\sum_k\kappa_k a_k(y_{-i})^2$ with
+$a_k(y_{-i})=\int_Ih(t,y_{-i})\phi_k(t)\,d\pi(t)$. By Fubini,
+$c_\alpha$ is the coefficient of $a_{\alpha_i}$ against
+$\bigotimes_{j\ne i}\phi_{\alpha_j}$, so Parseval in the remaining $n-1$
+coordinates gives $\int a_k^2\,d\pi^{\otimes(n-1)}=\sum_{\alpha:\alpha_i=k}c_\alpha^2$.
+Integrating over $y_{-i}$ and using Tonelli,
+$\int|\partial_ih|^2d\pi^{\otimes n}=\sum_\alpha\kappa_{\alpha_i}c_\alpha^2$.
+Multiplying by $i^\tau$, summing over $i\le n$ and applying
+\eqref{eq:endiii-grad} proves the claim.
+\end{proof}
+
+\paragraph{The estimator for a Poincar\'e law.}
+Assume \eqref{eq:endiii-P}. For $T\ge2$ fix
+\begin{equation}\label{eq:endiii-param}
+n=\bigl\lceil T^{1/(\tau-1)}\bigr\rceil,\qquad s=T^{-1/2},\qquad
+\delta=(4nT)^{-1},
+\end{equation}
+let $I_\delta$, $\pi_\delta$ and $(\phi_k,\kappa_k)$ be given by
+\cref{lem:endiii-trunc,lem:endiii-neumann}, let $\psi_\alpha$ and $e_\alpha$
+be as in \cref{lem:endiii-energy} on $I_\delta^n$, and put
+\[
+\mathcal A_T=\{\alpha\in\mathbb N_0^n:e_\alpha\le T\},\qquad
+N_T=|\mathcal A_T|.
+\]
+All of these objects depend only on $\nu$ and $T$, not on the target.
+
+\begin{lemma}[Coupled coefficient estimation]\label{lem:endiii-oracle}
+There are a constant $K_0$ and, for every $T\ge2$ and $m\ge1$, an estimator
+$\widehat F_T$ such that
+\[
+\sup_{F\in\cF_{B,L}}\E\bigl\|\widehat F_T-F\bigr\|_{L^2(\mu)}
+\le K_0\Bigl(\frac{N_T}{m}+\frac1T\Bigr)^{1/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Coupling.} Let $G=(G_i)_{i\le n}$ be standard Gaussian and independent
+of $X$, and put $W_i=i^b\langle X,e_i\rangle+sG_i=Z_i+sG_i$ for $i\le n$. Then
+$W=(W_i)_{i\le n}$ has law $\nu_s^{\otimes n}$. For $F\in\cF_{B,L}$ let
+$h(y)=F\bigl(\sum_{i\le n}i^{-b}y_ie_i\bigr)$. By the Lipschitz property,
+\begin{equation}\label{eq:endiii-D}
+\begin{aligned}
+\E|h(W)-F(X)|^2 &\le L^2\Bigl(\sum_{i\le n}i^{-\tau}s^2+\sum_{i>n}i^{-\tau}\Bigr) \\
+&\le L^2\Bigl(\frac{\zeta(\tau)}T+\frac{n^{1-\tau}}{\tau-1}\Bigr) \\
+&\le\frac{K_1L^2}T,
+\end{aligned}
+\end{equation}
+using $\E G_i^2=\E Z_i^2=1$ and $n^{\tau-1}\ge T$. Write $D=K_1/T$.
+
+\emph{Basis.} Let $E=\{W\in I_\delta^n\}$, so that
+$P=\Pr(E)=(1-2\delta)^n\ge1-2n\delta=1-1/(2T)$, and put
+$\varphi_\alpha=P^{-1/2}\mathbf 1_{I_\delta^n}\psi_\alpha$. The family
+$(\varphi_\alpha)_{\alpha\in\mathbb N_0^n}$ is an orthonormal basis of the
+subspace of $L^2(\nu_s^{\otimes n})$ consisting of functions vanishing off
+$I_\delta^n$, and each $\varphi_\alpha$ is bounded. Write $\langle\cdot,
+\cdot\rangle$ and $\|\cdot\|$ for the inner product and norm of
+$L^2(\nu_s^{\otimes n})$, and let $\Pi$ be the orthogonal projection onto
+$\mathrm{span}\{\varphi_\alpha:\alpha\in\mathcal A_T\}$.
+
+\emph{Estimator.} Draw auxiliary $G_{j,i}\sim\mathcal N(0,1)$, independent of
+everything else, set $W_{j,i}=i^bX_{j,i}+sG_{j,i}$, and define
+\[
+\begin{aligned}
+\widehat c_\alpha &=\frac1m\sum_{j\le m}Y_j\varphi_\alpha(W_j), \\
+\widetilde f &=\sum_{\alpha\in\mathcal A_T}\widehat c_\alpha\varphi_\alpha, \\
+\widehat F(x) &=\E_{G'}\,\widetilde f\bigl((i^bx_i+sG'_i)_{i\le n}\bigr),
+\end{aligned}
+\]
+with $G'\sim\mathcal N(0,I_n)$ independent of the data. Finally let
+$\widehat F_T$ be the conditional expectation of $\widehat F$ over the
+auxiliary variables $(G_{j,i})$ given the data. All averages are finite,
+since the $\varphi_\alpha$ are bounded and $\E|Y_j|<\infty$.
+
+\emph{Variance.} Let $r(y)=\E[F(X)\mid W=y]$. Since the noise is centered
+and independent of $(X,W)$, $\E\widehat c_\alpha=\E[F(X)\varphi_\alpha(W)]
+=\langle r,\varphi_\alpha\rangle$, and since the triples
+$(X_j,Y_j,W_j)$ are i.i.d.,
+$\mathrm{Var}\,\widehat c_\alpha\le m^{-1}\E[Y^2\varphi_\alpha(W)^2]
+\le(B^2+\sigma^2)/m$. Hence
+$\E\|\widetilde f-\Pi r\|^2\le(B^2+\sigma^2)N_T/m$.
+
+\emph{Bias.} Contraction of conditional expectations and \eqref{eq:endiii-D}
+give $\|r-h\|^2\le\E|F(X)-h(W)|^2\le L^2D$, hence
+$\|\Pi r-\Pi h\|^2\le L^2D$. Next,
+$\langle h,\varphi_\alpha\rangle=P^{1/2}c_\alpha$ with
+$c_\alpha=\langle h,\psi_\alpha\rangle_{\pi_\delta^{\otimes n}}$, and
+$h\mathbf 1_{\R^n\setminus I_\delta^n}$ is orthogonal to every
+$\varphi_\alpha$. Since $h$ restricted to $I_\delta^n$ is weighted
+$L$-Lipschitz, \cref{lem:endiii-energy} gives
+\[
+\begin{aligned}
+\|h-\Pi h\|^2 &=\|h\mathbf 1_{\R^n\setminus I_\delta^n}\|^2 \\
+&\qquad +P\sum_{\alpha\notin\mathcal A_T}c_\alpha^2 \\
+&\le B^2(1-P)+\frac1T\sum_\alpha e_\alpha c_\alpha^2 \\
+&\le\frac{B^2}{2T}+\frac{L^2}T .
+\end{aligned}
+\]
+Combining the three pieces,
+$\E\|\widetilde f-h\|^2\le3\bigl[(B^2+\sigma^2)N_T/m+L^2D+(B^2/2+L^2)/T\bigr]$.
+
+\emph{Prediction.} For an independent copy $(X,G')$, the vector
+$W=(i^b\langle X,e_i\rangle+sG'_i)_{i\le n}$ has the coupled law above and is independent of
+$\widetilde f$. Jensen's inequality in $G'$ and \eqref{eq:endiii-D} give
+\[
+\begin{aligned}
+\E\|\widehat F-F\|_{L^2(\mu)}^2 &\le\E|\widetilde f(W)-F(X)|^2 \\
+&\le2\E\|\widetilde f-h\|^2+2L^2D \\
+&\le K\Bigl(\frac{N_T}m+\frac1T\Bigr).
+\end{aligned}
+\]
+Convexity of the norm gives
+$\E\|\widehat F_T-F\|_{L^2(\mu)}\le\E\|\widehat F-F\|_{L^2(\mu)}
+\le\bigl(\E\|\widehat F-F\|_{L^2(\mu)}^2\bigr)^{1/2}$, which proves the
+lemma with $K_0=\sqrt K$.
+\end{proof}
+
+\begin{lemma}[Counting retained indices]\label{lem:endiii-count}
+There are $C_1$ and $T_0$ such that $\log N_T\le C_1T^{1/(\tau+1)}\log T$
+for all $T\ge T_0$.
+\end{lemma}
+
+\begin{proof}
+Let $\alpha\in\mathcal A_T$ have support $A=\{i:\alpha_i\ne0\}$ of size
+$q$. By \cref{lem:endiii-trunc} each active coordinate contributes at least
+$i^\tau/C_*$, so
+\[
+T\ge e_\alpha\ge\frac1{C_*}\sum_{i\in A}i^\tau\ge\frac1{C_*}\sum_{j=1}^qj^\tau
+\ge\frac{q^{\tau+1}}{(\tau+1)C_*},
+\]
+whence $q\le S:=\bigl((\tau+1)C_*T\bigr)^{1/(\tau+1)}$. For $i\in A$ one has
+$\kappa_{\alpha_i}\le i^{-\tau}e_\alpha\le T$, so by \cref{lem:endiii-trunc}
+the value $\alpha_i$ ranges over at most $M=2C_*T/\delta=8C_*nT^2$ indices.
+Choosing the support and then the values,
+\[
+N_T\le\sum_{q\le S}\binom nqM^q\le(S+1)(nM)^S .
+\]
+Since $n\le2T^{1/(\tau-1)}$, one has $\log(nM)\le K\log T$ for $T\ge T_0$,
+and therefore $\log N_T\le\log(S+1)+KS\log T\le C_1T^{1/(\tau+1)}\log T$.
+\end{proof}
+
+\begin{proposition}[Upper bound under a Poincar\'e inequality]
+\label{prop:endiii-poincare}
+If $\nu$ satisfies \eqref{eq:endiii-P}, then
+$R_m\le C\,\ell^{-a}(\log\log m)^{a}$ for all $m\ge m_0$.
+\end{proposition}
+
+\begin{proof}
+Let $c_1=\min\{1,(2C_1(\tau+1))^{-(\tau+1)}\}$ and
+$T=c_1(\ell/\eta)^{\tau+1}$. For $m\ge m_0$ one has $\eta\ge1$ and
+$T\ge T_0$. Then $T^{1/(\tau+1)}=c_1^{1/(\tau+1)}\ell/\eta$ and, since
+$c_1\le1$ and $\log\eta\ge0$, $\log T\le(\tau+1)\log\ell=(\tau+1)\eta$.
+\Cref{lem:endiii-count} gives
+$\log N_T\le C_1(\tau+1)c_1^{1/(\tau+1)}\ell\le\ell/2$, that is,
+$N_T\le\sqrt m$. Because $T\le\ell^{\tau+1}$, one has
+$N_T/m\le m^{-1/2}\le1/T$ for $m\ge m_0$. \Cref{lem:endiii-oracle} yields
+\[
+\begin{aligned}
+R_m &\le K_0\Bigl(\frac2T\Bigr)^{1/2} \\
+&=K_0\sqrt{2/c_1}\,\Bigl(\frac\ell\eta\Bigr)^{-a} \\
+&=C\,\ell^{-a}(\log\log m)^{a}.
+\end{aligned} \qedhere
+\]
+\end{proof}
+
+\begin{remark}\label{rem:endiii-loss}
+\Cref{lem:endiii-count} uses the uniform gap $\kappa_1\ge1/C_*$ to bound the
+number of active coordinates by $S$. The estimate $Q\le2C_*/\delta$ and
+\cref{lem:endiii-neumann}(b) bound the number of possible positive indices
+per coordinate by $M$. Counting their positions and values introduces
+$S\log(nM)$, whose $\log T$ factor yields $(\log\log m)^a$ in the risk bound.
+
+Under the hypotheses of \cref{lem:endiii-neumann}, the count including the
+zero mode satisfies $\#\{k\ge0:\kappa_k\le U\}\le1+\sqrt{QU}$ for $U\ge0$.
+Let $d\rho=p^{-1}dx/Q$. Partition $I$ at the quantiles of $(\pi+\rho)/2$
+into $J$ intervals $D$. Then $\pi(D)+\rho(D)=2/J$, so $\pi(D)\rho(D)\le J^{-2}$.
+For $g\in H^1(I)$ and $x,y\in D$, Cauchy--Schwarz gives
+$|g(x)-g(y)|^2\le Q\rho(D)\int_D|g'|^2d\pi$. Averaging on each $D$ and
+summing gives $\|g-P_Jg\|_\pi^2\le Q\mathcal E(g)/J^2$ for the projection
+onto the cell means. Take $J=\lfloor\sqrt{QU}\rfloor+1$. If the modes up to
+$U$ spanned more than $J$ dimensions, some nonzero $g$ in their span would have
+$P_Jg=0$ and $\|g\|_\pi^2\le QU\|g\|_\pi^2/J^2<\|g\|_\pi^2$.
+This proves the count. At $U=T$, substituting $\delta=(4nT)^{-1}$ gives the
+upper bound $T\sqrt{8C_*n}$ on positive indices. With this choice of $M$,
+$\log(nM)$ is still of order $\log T$. These bounds leave open whether
+$R_m=O(\ell^{-a})$ for every Poincar\'e law.
+For the uniform law, \cref{prop:endiii-uniform} counts the tensor products
+using the explicit eigenvalues $\kappa_k=\pi^2k^2/12$ and removes the factor.
+\end{remark}
+
+\paragraph{The uniform law on an interval.}
+Every uniform law on a nondegenerate interval standardizes to
+$\nu=\mathrm{Unif}[-\sqrt3,\sqrt3]$, which is therefore the law considered.
+With respect to $\nu$, the Neumann basis of \cref{lem:endiii-neumann} for
+the constant density is the cosine basis
+\[
+\begin{aligned}
+\phi_0 &\equiv1, \\
+\phi_k(z) &=\sqrt2\cos\Bigl(\frac{\pi k(z+\sqrt3)}{2\sqrt3}\Bigr), \\
+\kappa_k &=\frac{\pi^2k^2}{12}\quad(k\ge1).
+\end{aligned}
+\]
+By \cref{lem:endiii-neumann}(a), for $g\in C^1_b(\R)$,
+$\mathrm{Var}_\nu g=\sum_{k\ge1}\langle g,\phi_k\rangle^2
+\le\kappa_1^{-1}\int|g'|^2d\nu$, so $\nu$ satisfies \eqref{eq:endiii-P}
+with $C_P=12/\pi^2$, and \cref{prop:endiii-poincare} already gives exponent
+$a$. The following sharper statement holds.
+
+\begin{proposition}[Uniform law]\label{prop:endiii-uniform}
+For $\nu=\mathrm{Unif}[-\sqrt3,\sqrt3]$ one has $R_m\asymp\ell^{-a}$.
+\end{proposition}
+
+\begin{proof}
+Let $\mathfrak A$ be the set of finitely supported
+$\alpha\in\mathbb N_0^{\mathbb N}$, and put
+$\psi_\alpha(z)=\prod_i\phi_{\alpha_i}(z_i)$ and
+$e_\alpha=\sum_ii^\tau\kappa_{\alpha_i}$. Since $X\mapsto Z=(i^b\langle X,e_i\rangle)_i$ is a
+measurable bijection onto its image, $L^2(\mu)$ is isometric to
+$L^2(\nu^{\otimes\mathbb N})$, and $(\psi_\alpha)_{\alpha\in\mathfrak A}$ is an
+orthonormal basis of the latter: for $\Phi\in L^2$,
+$\E[\Phi\mid Z_1,\dots,Z_n]\to\Phi$ in $L^2$ by martingale convergence, and
+each conditional expectation expands in the finite tensor basis.
+
+\emph{Energy.} For $F\in\cF_{B,L}$ put $c_\alpha=\E[F(X)\psi_\alpha(Z)]$.
+Fix $n$ and let $g_n(z_1,\dots,z_n)=\E[F(X)\mid Z_1=z_1,\dots,Z_n=z_n]$,
+the integral of $F$ over the independent tail coordinates. Then $g_n$ is
+weighted $L$-Lipschitz on $[-\sqrt3,\sqrt3]^n$, and $c_\alpha$ is the
+coefficient of $g_n$ against $\psi_\alpha$ whenever the support of $\alpha$
+lies in $\{1,\dots,n\}$. \Cref{lem:endiii-energy} gives
+$\sum_{\mathrm{supp}\,\alpha\subseteq\{1,\dots,n\}}e_\alpha c_\alpha^2\le L^2$,
+and monotone convergence in $n$ yields
+\begin{equation}\label{eq:endiii-uen}
+\sum_{\alpha\in\mathfrak A}e_\alpha c_\alpha^2\le L^2 .
+\end{equation}
+
+\emph{Counting.} Let $\mathcal A_T=\{\alpha\in\mathfrak A:e_\alpha\le T\}$
+and $N(T)=|\mathcal A_T|$. For $t>0$, bounding the indicator of
+$\{e_\alpha\le T\}$ by $e^{t(T-e_\alpha)}$ and summing first over $\alpha$
+supported in $\{1,\dots,n\}$ and then letting $n\to\infty$,
+\[
+N(T)\le e^{tT}\prod_{i\ge1}\sum_{k\ge0}e^{-ti^\tau\kappa_k}.
+\]
+Put $\theta=t\pi^2/12$ and $\gamma(u)=\log\sum_{k\ge0}e^{-u^\tau k^2}$ for
+$u>0$, so that $ti^\tau\kappa_k=(\theta^{1/\tau}i)^\tau k^2$. The function
+$\gamma$ is nonnegative and decreasing. For $0<u\le1$, comparison with a
+Gaussian integral gives
+$\sum_{k\ge0}e^{-u^\tau k^2}\le1+\tfrac{\sqrt\pi}2u^{-\tau/2}$, so
+$\gamma(u)\le\log(1+\sqrt\pi/2)+\tfrac\tau2|\log u|$; for $u\ge1$,
+$\gamma(u)\le\sum_{k\ge1}e^{-u^\tau k}\le2e^{-u}$. Hence
+$K_\gamma=\int_0^\infty\gamma(u)\,du<\infty$, and monotonicity gives
+\[
+\log N(T)\le tT+\sum_{i\ge1}\gamma(\theta^{1/\tau}i)
+\le tT+\theta^{-1/\tau}K_\gamma .
+\]
+With $t=T^{-\tau/(\tau+1)}$ this is
+$\log N(T)\le K_2T^{1/(\tau+1)}$, where
+$K_2=1+(12/\pi^2)^{1/\tau}K_\gamma$.
+
+\emph{Estimator.} For $x\in\cX$ put $z(x)=(i^b\langle x,e_i\rangle)_{i\ge1}$ and write
+$Z^{(j)}=z(X_j)$. Let
+$\widehat c_\alpha=m^{-1}\sum_{j\le m}Y_j\psi_\alpha(Z^{(j)})$ with
+predictor $\widehat F(x)=\sum_{\alpha\in\mathcal A_T}\widehat c_\alpha\psi_\alpha(z(x))$. Each
+$\widehat c_\alpha$ is unbiased for $c_\alpha$ and has variance at most
+$(B^2+\sigma^2)/m$. By orthonormality, completeness and
+\eqref{eq:endiii-uen},
+\[
+\begin{aligned}
+\E\|\widehat F-F\|_{L^2(\mu)}^2 &\le\frac{(B^2+\sigma^2)N(T)}m \\
+&\qquad +\sum_{\alpha\notin\mathcal A_T}c_\alpha^2 \\
+&\le\frac{(B^2+\sigma^2)N(T)}m+\frac{L^2}T .
+\end{aligned}
+\]
+Choose $T=c_2\ell^{\tau+1}$ with $c_2=(2K_2)^{-(\tau+1)}$, so that
+$\log N(T)\le\ell/2$ and $N(T)\le\sqrt m$. Then the right-hand side is at
+most $(B^2+\sigma^2)m^{-1/2}+L^2c_2^{-1}\ell^{-(\tau+1)}\le C\ell^{-(\tau+1)}$,
+and Jensen's inequality gives $R_m\le C\ell^{-a}$. Together with
+\eqref{eq:endiii-lower} this proves $R_m\asymp\ell^{-a}$.
+\end{proof}
+
+\paragraph{Conclusion.}
+Let $\nu$ satisfy a Poincar\'e inequality, atoms allowed. By
+\eqref{eq:endiii-lower} and \cref{prop:endiii-poincare}, for $m\ge m_0$,
+\[
+c\,\ell^{-a}\le R_m\le C\,\ell^{-a}(\log\log m)^{a}.
+\]
+Taking logarithms,
+$a-\log C/\log\ell-a\log\eta/\log\ell\le-\log R_m/\log\ell
+\le a-\log c/\log\ell$, and both bounds tend to $a$ because
+$\log\eta/\log\ell\to0$. Hence the exponent exists and equals $a$. For the
+uniform law on an interval, \cref{prop:endiii-uniform} gives
+$R_m\asymp\ell^{-a}$; in particular the upper and lower bounds match at the
+exponent level, and the exponent is again $a$. This proves
+\cref{thm:endpoints}\,(iii). \qed

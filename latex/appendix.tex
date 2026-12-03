@@ -1,0 +1,97 @@
+\appendix
+\allowdisplaybreaks
+
+\section{Proofs}
+\label{app:proofs}
+
+\subsection{Notation and where each statement is proved}
+\label{app:map}
+
+The notation of \cref{sec:setting} is used throughout: $b=\tau/2$, $a=b+1/2$, $\ell=\log m$, $X=\sum_{i\ge1}i^{-b}Z_ie_i$ with $Z_i$ i.i.d.\ $\sim\nu$, and $\cF_{B,L}$ is the class of $B$-bounded, $L$-Lipschitz maps. Each subsection below is self-contained apart from the dependencies listed here. \Cref{app:estimates} collects the numerical estimates for the Hermite weights, the scalar quantizer, the feature map and the finite-variance count.
+\begin{itemize}
+\item \cref{thm:rank}: \cref{app:rank}, with the feature-map lemma proved in \cref{sec:rank-phi-proof}; the extension of the lower bound to arbitrary non-adaptive designs is \cref{cor:anydesign} in \cref{app:anydesign}.
+\item \cref{thm:diagram}(i)--(ii): \cref{app:diagram-iii-from-rank} below, from \cref{thm:rank}.
+\item \cref{thm:diagram}(iii): \cref{app:diagram-iii}. \Cref{rem:finite-random} uses the fixed-design lower bound and the Hermite estimator of \cref{sec:upper-full} to treat a finite set of possible sites and the number of fair random bits that select them.
+\item \cref{thm:endpoints}(i): \cref{app:endpoints-i}. Item (ii): \cref{app:endpoints-ii}, which uses the upper bound of \cref{app:endpoints-i}. Item (iii): \cref{app:endpoints-iii}, which uses the lower bound of \cref{app:endpoints-i}. \Cref{prop:ep-anydesign}: \cref{app:endpoints-design}, which reuses the cells of \cref{app:endpoints-i} and the gap cylinders of \cref{app:endpoints-ii}. The same subsection proves \cref{prop:two-interval,prop:power-law,prop:oscillation}; the last two use the Neumann and cosine estimates of \cref{app:endpoints-iii}.
+\end{itemize}
+
+\subsection{\texorpdfstring{Proof of \cref{thm:diagram}(i) and (ii)}{Scalar and infinite Gaussian outputs}}
+\label{app:diagram-iii-from-rank}
+
+\Cref{thm:rank} gives constants $0<c\le C$, independent of $m$ and $N$, with $c\,\ell^{-a}\sqrt{\min\{N,\ell\}}\le R_m(N)\le C\,\ell^{-a}\sqrt{\min\{N,\ell\}}$ for all $m\ge3$. For $N=1$ and $m\ge3$ one has $\ell\ge\log3>1$, so $\min\{N,\ell\}=1$ and $R_m(1)\asymp\ell^{-a}$, which is item~(i). For $N=\infty$, $\min\{N,\ell\}=\ell$ and $\ell^{-a}\sqrt\ell=\ell^{-b}$, which is item~(ii). \qed
+
+\input{../proofs/proof_rank}
+\input{../proofs/proof_rank_phi}
+
+\subsection{\texorpdfstring{The lower bound of \cref{thm:rank} for arbitrary non-adaptive designs}{Arbitrary non-adaptive designs}}
+\label{app:anydesign}
+
+A \emph{non-adaptive design} of size $m$ is a Borel probability law $Q$ on $\cX^m$; the inputs $(X_1,\dots,X_m)\sim Q$ are drawn independently of the target and of the noise. Deterministic inputs are the case where $Q$ is a point mass, and i.i.d.\ sampling from a law $\varrho$ on $\cX$ is the case $Q=\varrho^{\otimes m}$. Let
+\[
+R^{\mathrm{na}}_m(N)=\inf_{Q}\ \inf_{\widehat F}\ \sup_{F\in\cF_{B,L}}\E\bigl\|\widehat F-F\bigr\|_{L^2(\mu;\cY)} ,
+\]
+where the error is still measured in $L^2(\mu;\cY)$ for the Gaussian law $\mu$ of \cref{thm:rank}.
+
+\begin{corollary}
+\label{cor:anydesign}
+Let $\mu$, $\cF_{B,L}$, $\cY$ and the noise be as in \cref{thm:rank}, with the inputs drawn from an arbitrary non-adaptive design $Q$ instead of i.i.d.\ from $\mu$. Then $R^{\mathrm{na}}_m(N)\ge c\,\ell^{-a}\sqrt{\min\{N,\ell\}}$ for all $m\ge3$, with $c>0$ independent of $m$, $N$, the design and the noise law.
+\end{corollary}
+
+\begin{proof}
+The proof of \cref{lem:rank-pairing} draws the target $F_A$ with $A$ independent of the inputs and of the noise, and establishes the bound
+\[
+\E_A\|\widehat F(\mathbf D(A))-F_A\|_2\ \ge\ \frac h{\sqrt6}-\sqrt5\,(B+h)\,\delta^{1/4}-2Bm\delta
+\]
+for \emph{arbitrary fixed} inputs $x_1,\dots,x_m\in\cX$ and every fixed realization of the noise. Nothing in that argument uses the law of the inputs: the points $u_j=\pi U(x_j)$ lie in $\Omega$ for any $x_j$, the probability that a fixed point of $\Omega$ is bad is bounded uniformly in that point (\cref{lem:rank-good}(iii)), and the trace bound $\operatorname{tr}(P\Sigma P)\le m\|\Sigma\|$ holds for every set of $m$ feature vectors. Integrating the display over the noise and then over $(x_1,\dots,x_m)\sim Q$, exactly as at the end of that proof, gives the same lower bound for the Bayes risk under any non-adaptive design $Q$, and hence for $\sup_{F}\E\|\widehat F-F\|_2$, since $F_A\in\cF_{B,L}$ for every $A$. The parameter choices of \cref{sec:rank-conclusion} involve only $m$, $n$ and the fixed constants, so they give $R^{\mathrm{na}}_m(N)\ge c\,\ell^{-a}\sqrt{\min\{N,\ell\}}$ for $m\ge m_0$.
+
+For $3\le m<m_0$, note that $R^{\mathrm{na}}_{m+1}(N)\le R^{\mathrm{na}}_m(N)$: given a design of size $m$, add one input drawn from any fixed law and let the estimator ignore its response (the noise variables are i.i.d., so the first $m$ observations have the same law as in the size-$m$ model). Hence $R^{\mathrm{na}}_m(N)\ge R^{\mathrm{na}}_{m_0}(N)\ge c(\log m_0)^{-a}$, while $\ell^{-a}\sqrt{\min\{N,\ell\}}\le(\log3)^{-a}(\log m_0)^{1/2}$. Adjusting $c$ covers these finitely many $m$.
+\end{proof}
+
+Since $R^{\mathrm{na}}_m(N)\le R_m(N)$, the upper bound of \cref{thm:rank} shows that $R^{\mathrm{na}}_m(N)\asymp\ell^{-a}\sqrt{\min\{N,\ell\}}$: no non-adaptive design, deterministic or random, improves on i.i.d.\ sampling from $\mu$ by more than a constant factor. For deterministic designs the stronger bound of \cref{app:diagram-iii} applies.
+
+\paragraph{Expected $L^1$ error.} Fix the sites and any private estimator seed. With $P$ from \cref{lem:rank-pairing}, put $v(x)=(I-P)\phi(\pi U(x))$. The feature bound gives $\|v(x)\|\le1$, so the same trace estimate yields
+\[
+\int\|v(x)\|\,d\mu(x)\ge\int\|v(x)\|^2\,d\mu(x)
+=\operatorname{tr}((I-P)\Sigma)\ge\tfrac12 .
+\]
+For fixed $v$, $Av$ has the law of $\|v\|G/\sqrt{N_*}$ with $G$ standard Gaussian in $\mathbb R^{N_*}$. Since $\|G\|/\sqrt{N_*}\ge N_*^{-1}\sum_{j\le N_*}|G_j|$, one has $\E_A\|Av\|\ge\sqrt{2/\pi}\,\|v\|$. Integrating the pointwise separation $2h\|Av(x)\|$ gives $\E_A\|H_A-H_{AJ}\|_{L^1(\mu;\cY)}\ge h\sqrt{2/\pi}$. The $L^2$ extension bound in \cref{lem:rank-close} also controls the $L^1$ error. On agreement at the sites, the paired losses sum to at least $\|F_A-F_{AJ}\|_{L^1}$. This separation is at most $2B$, so discarding the exceptional event costs at most $2Bm\delta$ in the averaged risk. The conditional Bayes risk is therefore at least
+\[
+h/\sqrt{2\pi}-\sqrt5\,(B+h)\,\delta^{1/4}-2Bm\delta .
+\]
+The two error terms are $o(h)$ uniformly in the sites and $N$ by \cref{sec:rank-conclusion}. The small-sample argument above gives the rank lower bound for expected $L^1$ error for every $m\ge3$.
+
+\paragraph{Unknown Gaussian covariance at finite output dimension.} Suppose the learner sees full i.i.d.\ Gaussian inputs, knows their eigenvalues $i^{-\tau}$ but not their eigenbasis, and the additive noise vectors are i.i.d.\ $\mathcal N(0,I_N)$, independent of the inputs. For $0<B,L\le1$, each coordinate $F_k$ belongs to the scalar unit class of \citet[Theorem~3]{anon26sharp}. Apply its squared-risk estimator to each coordinate on the same inputs. Summing the expected squared errors gives $\E\|\widehat F-F\|_{L^2(\mu;\mathbb R^N)}^2\le CN\ell^{-2a}$ for large $m$, uniformly in the covariance. Jensen's inequality gives the norm bound $\sqrt{CN}\,\ell^{-a}$. For the lower bound, fix one admissible covariance and reveal it. A learner with exact labels can simulate the Gaussian noise, so the noiseless lower bound of \cref{thm:rank} gives $c\ell^{-a}\sqrt{\min\{N,\ell\}}$ even with noisy labels and unknown covariance. The ratio of the upper and lower rate expressions is $\sqrt{\max\{1,N/\ell\}}$. Thus the two bounds match uniformly for $1\le N\le K\ell$ for each fixed $K>0$, with comparison constants allowed to depend on $K$.
+
+\input{../proofs/proof_diagram_iii}
+\input{../proofs/proof_endpoints_i}
+\input{../proofs/proof_endpoints_ii}
+\input{../proofs/proof_endpoints_iii}
+\input{../proofs/proof_endpoints_design}
+
+\section{\texorpdfstring{The bounds of \citet{amp26} in detail}{The bounds of Adcock, Maier and Parhi in detail}}
+\label{app:amp}
+
+For $\lambda_i=i^{-\tau}$ and fixed $\sigma>0$, \citet[Theorems~2.9 and~2.10]{amp26} bound risk below by $d_1\exp(-d_2\sqrt\ell)$ and above by $d_3(\ell/\log\ell)^{-(\tau-1)/2}$ for large $m$, with constants $d_1,d_2,d_3>0$. Their statements use $\log(m/\sigma^2)$ and the expected unsquared $L^p(\mu)$ loss. Theorem~2.9 uses the bounded Lipschitz class and Hilbert-valued Gaussian noise (Assumption~2.2). Theorem~2.10 uses white noise and a different class $\mathcal F^t_{B,L}$, where $t>0$ controls output smoothness relative to a weighted output basis (Assumption~2.3). Both theorems treat fixed sites and sites drawn i.i.d.\ from an optimized sampling law.
+
+For the comparison with Theorem~2.9, take Gaussian $\mu$, $p=2$ and fixed $\sigma>0$. By \cref{thm:diagram}(iii) the best deterministic exponent is $(\tau-1)/2$. For each fixed finite output dimension the optimized i.i.d.\ exponent is $a$, including the scalar case in \citet{anon26sharp}. Indeed, \cref{cor:anydesign} gives a lower bound uniform over joint non-adaptive designs and \cref{thm:rank} attains its order with i.i.d.\ sites from $\mu$. At $N=\lfloor\ell/\log\ell\rfloor$ the exponent is already $b$, while the order $\ell^{-b}$ holds once $N\gtrsim\ell$, including $N=\infty$. This comparison addresses the Hilbert-valued noise model.
+
+For non-Gaussian $\mu$ the upper bounds use i.i.d.\ draws from $\mu$, while the lower bounds of \cref{prop:ep-anydesign} hold for every non-adaptive design and therefore also for every optimized sampling law. For example, mix the uniform laws on two bounded intervals at positive distance from each other, with positive weights and enough weight on the first that the mean lies in its interior. After centering and rescaling to unit variance, the law has an interior gap, positive mass on both sides and a density bounded below near zero. For every nonzero Hilbert output, \cref{prop:two-interval} gives order $\ell^{-b}$ both for i.i.d.\ sampling from $\mu$ and for the best non-adaptive design. A standardized uniform law satisfies the same near-origin density condition. For scalar outputs, \cref{thm:endpoints}(iii) and \cref{prop:ep-anydesign}(a) show that its risk has order $\ell^{-a}$ both for i.i.d.\ sampling from $\mu$ and after optimizing over non-adaptive designs. \citet[Theorem~1]{liu26} also states this order for uniform coordinates, and the order $\ell^{-a}\sqrt{\min\{N,\ell\}}$ for output dimension $N$, which is $\ell^{-b}$ for $N=\infty$. For both examples, bounded support gives the moment bound and the density is bounded below near zero, as in Assumption~2.1 of \citet{amp26}. The gap lower bound itself permits atoms. Under these input assumptions and the $L^2$ loss, the predicted exponent $b$ is therefore the optimized exponent for the gap law with any nonzero Hilbert output, but not for the uniform law with scalar outputs. For a general gap law, \cref{thm:endpoints,prop:ep-anydesign} bound the optimized risk up to a factor $(\log\ell)^a$.
+
+\section{Numerical estimates for the proofs}
+\label{app:estimates}
+
+\subsection{Weights and Hermite index count}
+\label{app:num-weights}
+\input{package/rank_weights_counting}
+
+\subsection{Scalar Gaussian quantizer}
+\label{app:num-quantizer}
+\input{package/quantizer_constants}
+
+\subsection{Feature-map derivatives and second moment}
+\label{app:num-derivatives}
+\input{package/feature_map_derivatives}
+
+\subsection{Finite-variance index count}
+\label{app:num-counting}
+\input{package/endpoints_counting}

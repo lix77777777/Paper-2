@@ -1,0 +1,302 @@
+%%%%%%%% Lipschitz operator learning: logarithmic minimax exponents %%%%%%%%
+\documentclass{article}
+% Public preprint, built with the NeurIPS 2026 style file in preprint mode.
+\usepackage[preprint]{neurips_2026}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{xspace}
+\usepackage[capitalize,noabbrev]{cleveref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\cF}{\mathcal{F}}
+
+\title{Logarithmic Minimax Rates for\\ Lipschitz Operator Learning:\\ Design, Output Rank, and the Input Marginal}
+\author{Xiang Li \\
+Hanyang University ERICA \\
+55 Hanyangdaehak-ro, Sangnok-gu, Ansan, Gyeonggi-do, South Korea \\
+\texttt{kkwanan77@gmail.com}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How much does the choice of observation sites matter when learning a bounded Lipschitz operator? We measure error by the expected unsquared $L^2(\mu;\mathcal Y)$ norm after $m$ point evaluations with independent centered noise of bounded second moment. The input has a known product law $\mu$ on a Hilbert space, with covariance eigenvalues $i^{-\tau}$, $\tau>1$, and a common standardized coordinate law. For i.i.d.\ Gaussian sites the minimax risk $R_m$ scales as $(\log m)^{-(\tau+1)/2}\sqrt{\min\{N,\log m\}}$, uniformly in the output dimension $N$, including $N=\infty$. This order is optimal among non-adaptive designs. Under the same Gaussian law the best deterministic design has order $(\log m)^{-(\tau-1)/2}$ in every output dimension. The scalar Gaussian rate was known earlier. A recent preprint gives both orders for Gaussian and uniform coordinates. Our rank lower bound uses a Gaussian-kernel feature map. For scalar outputs and i.i.d.\ sampling from a product law with the same spectrum, a support gap with mass on both sides gives logarithmic exponent $\tau/2$, and a Poincar\'e inequality gives $(\tau+1)/2$. Both exponents persist under optimal non-adaptive design. For any standardized law the lower and upper limits of $-\log R_m/\log\log m$ lie between these endpoints. One law attains both along subsequences. If the coordinate law puts mass $O(t^\beta)$, $\beta>2$, within distance $t$ of a point with positive mass on both sides, the upper limit is at most $\tau/2+1/\beta$. If $U$ has density proportional to $|u|^{\beta-1}$ on $[-1,1]$, standardizing $U$ gives exponent $\tau/2+1/\beta$ for i.i.d.\ and optimized non-adaptive sites. This realizes every intermediate exponent. All lower bounds hold with exact observations. The constants preclude a practical sample-size prescription.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Suppose that evaluating a PDE solution operator at a single input requires a numerical solve. If the solver can be run $m$ times, should one pick $m$ fixed inputs or draw them from the distribution on which the surrogate will be used? For a known Gaussian law with algebraically decaying spectrum, the ratio of the best deterministic risk to the i.i.d.\ risk over bounded Lipschitz operators grows at least like $\sqrt{\log m}$ and at most like $\log m$. Where it falls in that range depends on how many output directions must be recovered. If we keep the covariance fixed but change the coordinate distribution, does the same rate still hold?
+
+\paragraph{Observation model.} The input $X=\sum_{i\ge1}i^{-\tau/2}Z_i e_i$ has law $\mu$, where $\tau>1$ and the $Z_i$ are i.i.d.\ with a common standardized coordinate law $\nu$ (mean zero and variance one). Thus $\mu$ has covariance eigenvalues $i^{-\tau}$ for every $\nu$. The output rank is the dimension $N=\dim\cY$ of the target space. We observe $Y_j=F(X_j)+\sigma E_j$ for an unknown, globally bounded Lipschitz map $F$. Let $R_m$ denote the minimax expected unsquared $L^2(\mu;\cY)$ prediction error under the specified design. Write $\ell=\log m$, $a=(\tau+1)/2$ and $b=\tau/2$. For large $m$ set $\mathfrak e_m=-\log R_m/\log\ell$.
+
+\paragraph{What the spectrum predicts.} For these eigenvalues and bounded Lipschitz targets, \citet[Theorem~2.9]{amp26} bounded the minimax risk below by $d_1\exp(-d_2\sqrt\ell)$ and above by $d_3(\ell/\log\ell)^{-(\tau-1)/2}$ for large $m$. Here we take their $L^p(\mu)$ loss with $p=2$, fixed $\sigma>0$ and their Hilbert-valued Gaussian noise model. Their lower bound assumes, among other conditions, a coordinate density bounded below near the origin. They considered deterministic sites and i.i.d.\ sites from an optimized sampling law and predicted order $\ell^{-b}$ for both. For scalar outputs and known Gaussian $\mu$, an unrefereed manuscript gives order $\ell^{-a}$ for passive i.i.d.\ sampling and adaptive queries with independent standard Gaussian noise, as well as for adaptive exact queries \citep[Theorem~1]{anon26sharp}. Its Theorem~3 recovers the passive rate with unknown covariance. Already for scalar outputs and i.i.d.\ Gaussian sites the risk is smaller than the predicted order by a factor of order $\sqrt\ell$.
+
+\paragraph{Three comparisons at the same spectrum.}
+For Gaussian $\mu$, i.i.d.\ sites from $\mu$, every $m\ge3$ and $N\in\mathbb N\cup\{\infty\}$, \cref{thm:rank} gives the two-sided order
+\[
+             R_m(N)\asymp \ell^{-a}\sqrt{\min\{N,\ell\}} .
+\]
+At fixed $\sigma$, the constants are uniform in $N$ and over the noise laws of \cref{sec:setting}. The scalar Hermite estimator and signed-cell lower-bound strategy have precedents in \citet{anon26sharp}. Here a derivative of rank at most $N$ controls the Hermite approximation error, and a reflection in feature space yields the matching lower bound for \emph{every} joint design law independent of the target and noise (\cref{cor:anydesign}). \citet[Theorem~1]{liu26} gives the same rank and deterministic orders for Gaussian and uniform coordinates under both losses, root mean squared error and expected unsquared error. The results also cover coordinates with uniformly Lipschitz distribution functions and uniformly Lipschitz quantile transports from the standard Gaussian. Liu also uses derivative rank in the random-design upper bound. Liu's general lower bound conditions a Gaussian matrix on its action on the sampled trigonometric tensors. When the output contains the full tensor space, Liu also reflects through their span. Our proof pairs reflected matrices acting on Gaussian-kernel features at every rank. Both lower bounds allow arbitrary joint non-adaptive designs.
+
+For the best deterministic sites, \cref{thm:diagram}(iii) gives order $\ell^{-(\tau-1)/2}$ for large $m$ and every nonzero output space. The lower bound follows from the same obstruction as in Gaussian quantization \citep{lp02,dereich2003,cdmgr09}. Averaging noisy evaluations at codepoints attains that order and removes the $\log\log m$ loss of the earlier upper bound. Thus sampling from $\mu$ reduces the risk by a factor of order $\ell$ for scalar outputs and $\sqrt\ell$ for infinite-dimensional outputs.
+
+For scalar outputs with i.i.d.\ sites from $\mu$, the standardized uniform law gives exponent $a$ and a mixture of uniforms on two separated intervals gives $b$ (\cref{thm:endpoints,app:amp}). Both can have densities bounded below near zero. Both exponents persist under optimal non-adaptive design by \cref{prop:ep-anydesign}. Truncated cones around separated cylinders also show that a coordinate law with mass $O(t^\beta)$, $\beta>2$, within distance $t$ of a point with positive mass on both sides has $\limsup \mathfrak e_m\le b+1/\beta<a$. The standardized power laws in \cref{prop:power-law} attain $\mathfrak e_m\to b+1/\beta$ for each $\beta>2$, realizing every exponent in $(b,a)$. A different fixed law has $\liminf \mathfrak e_m=b$, $\limsup \mathfrak e_m=a$ (\cref{prop:oscillation}).
+
+The lower bounds use different features of the same point-evaluation model. A target can vanish on every site of a deterministic design. For random sites, a target must be chosen before the sites are drawn. The scalar construction hides its sign inside cells that a sample usually misses, tapering to zero at their boundaries. A gap in the input law lets neighboring parts of the support carry opposite signs without this taper. For vector outputs, two feature models can agree on the span of all observed features while differing in directions orthogonal to it (\cref{sec:lower-ideas,sec:marg-ideas}).
+
+\section{Setting}
+\label{sec:setting}
+
+Let $\cX$ be a real separable Hilbert space with orthonormal basis $(e_i)_{i\ge 1}$. Fix $\tau>1$ and a probability law $\nu$ on $\R$ with mean $0$ and variance $1$. Let $X=\sum_{i\ge 1}i^{-\tau/2}Z_i e_i$ with $Z_i$ i.i.d.\ $\sim\nu$, and let $\mu$ be the law of $X$. The Gaussian case $\nu=\mathcal N(0,1)$ is the centered Gaussian measure with covariance eigenvalues $\lambda_i=i^{-\tau}$. The output space $\cY$ is a real separable Hilbert space of dimension $N\in\mathbb N\cup\{\infty\}$. Throughout, ``rank $N$'' means $\dim\cY=N$; wherever the derivative of a map into $\cY$ exists, its rank is at most $N$. For $B,L>0$, $\cF_{B,L}$ is the set of maps $F:\cX\to\cY$ with $\|F\|_\infty=\sup_{x\in\cX}\|F(x)\|\le B$ and $\|F(x)-F(x')\|\le L\|x-x'\|$. We observe
+\[
+Y_j=F(X_j)+\sigma E_j,\qquad j=1,\dots,m,
+\]
+with $\sigma\ge 0$ and i.i.d.\ centered noise $E_j$, independent of the inputs, with $\E\|E_j\|^2\le 1$. In the \emph{random-design} model $X_1,\dots,X_m$ are i.i.d.\ $\sim\mu$. In the \emph{fixed-design} model the inputs are deterministic and chosen by the statistician. The minimax risk is
+\[
+R_m=\inf_{\widehat F}\sup_{F\in\cF_{B,L}}\E\bigl\|\widehat F-F\bigr\|_{L^2(\mu;\cY)},
+\]
+where the expectation is over the observations and any independent estimator randomness. Under fixed design the infimum also runs over deterministic $m$-tuples of sites. More generally, a non-adaptive design is any joint law on $\cX^m$ chosen independently of the target and the noise. We write $R_m(N)$ when we want to show the dependence on $N=\dim\cY$. We call $\mathfrak e$ the logarithmic exponent if $\mathfrak e_m\to\mathfrak e$, equivalently $R_m=\ell^{-\mathfrak e+o(1)}$. We use $\lesssim$ and $\asymp$ for one- and two-sided bounds up to constant factors. Constants depend on $(\tau,B,L,\sigma)$ and $\nu$, never on $m$. When we say that a constant is independent of the noise law, we mean it does not depend on the law of $E_j$ within the class of centered variables with $\E\|E_j\|^2\le 1$ already fixed in this section; it may still depend on the noise level $\sigma$.
+
+\paragraph{Scope.} The estimators use the known coordinate law, basis and eigenvalues. In a Gaussian eigenbasis the coordinates are independent. For other laws we impose independence as an assumption. Boundedness of the target controls the variance of the coefficient estimates. For fixed $\sigma$, observation noise contributes only terms polynomially small in $m$ to the upper bounds. The lower bounds hold with exact observations and with additive noise of any target-independent law independent of the sites.
+
+The scalar lower bound rules out algebraic convergence for every standardized product law considered here and every non-adaptive design (\cref{prop:ep-anydesign}). For Gaussian inputs the rank lower bound holds for every non-adaptive design as well. The upper bounds for non-Gaussian marginals use i.i.d.\ sampling from $\mu$. Unknown covariance and adaptive queries have been treated for scalar targets under Gaussian inputs in the models of \citet{anon26sharp}.
+
+\section{Main results}
+\label{sec:results}
+
+\Cref{tab:compare} compares the results at a common spectrum. First we hold the Gaussian law fixed and vary the design and output dimension. We then fix scalar output and i.i.d.\ sampling from the input law and vary its standardized coordinate law.
+
+\subsection{Gaussian inputs: design and output rank}
+\label{sec:diagram}
+
+\begin{theorem}[Output-rank interpolation]
+\label{thm:rank}
+Let $\nu=\mathcal N(0,1)$, take i.i.d.\ sites from $\mu$, and let $\dim\cY=N\in\mathbb N\cup\{\infty\}$. There are $0<c\le C$ independent of $m$, $N$ and the noise law such that for all $m\ge 3$
+\[
+c\,\ell^{-a}\sqrt{\min\{N,\ell\}}\ \le\ R_m(N)\ \le\ C\,\ell^{-a}\sqrt{\min\{N,\ell\}}.
+\]
+The lower bound holds for every non-adaptive design: deterministic inputs, or random inputs with any joint law independent of the target and the noise. Independence of the noise law is within the unit second-moment class of \cref{sec:setting}.
+\end{theorem}
+
+Since the lower bound covers every non-adaptive design, none of them improves on i.i.d.\ sampling from $\mu$ by more than a constant factor (\cref{cor:anydesign}). For deterministic inputs the next theorem shows that the risk is in fact larger in order.
+
+\begin{theorem}[Gaussian phase diagram]
+\label{thm:diagram}
+Let $\nu=\mathcal N(0,1)$. For all large $m$:
+\begin{enumerate}
+\item[(i)] random design, $\dim\cY=1$: $R_m\asymp\ell^{-a}$;
+\item[(ii)] random design, $\dim\cY=\infty$: $R_m\asymp\ell^{-b}$;
+\item[(iii)] fixed design, any $\cY\neq\{0\}$: $R_m\asymp\ell^{-(\tau-1)/2}$.
+\end{enumerate}
+\end{theorem}
+
+Items (i) and (ii) evaluate \cref{thm:rank} at $N=1$ and $N=\infty$. More generally, for a sequence of finite dimensions with $\log N/\log\ell\to\theta\in[0,\infty]$, the uniform constants in that theorem contribute $O(1/\log\ell)$ to $\mathfrak e_m$, giving $\mathfrak e_m\to a-\min\{\theta,1\}/2$. \Cref{fig:rank} shows why this limit alone does not determine the order.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.45cm,y=1.05cm,font=\small]
+  \draw[->] (0,0) -- (3.25,0) node[right] {$N/\ell$};
+  \draw[->] (0,0) -- (0,1.08) node[above] {$\sqrt{\min\{N/\ell,1\}}$};
+  \foreach \x in {1,2,3} {\draw (\x,0.035) -- (\x,-0.035) node[below] {$\x$};}
+  \draw (0.035,1) -- (-0.035,1) node[left] {$1$};
+  \draw[thick,domain=0:1,samples=80] plot (\x,{sqrt(\x)});
+  \draw[thick] (1,1) -- (3.05,1);
+  \draw[dashed] (1,0) -- (1,1);
+  \node[anchor=west] at (1.08,0.48) {$N=\ell$};
+\end{tikzpicture}
+\caption{The risk reaches the infinite-output order when $N\gtrsim\ell$. For i.i.d.\ Gaussian sites, $\ell=\log m$ and eigenvalues $i^{-\tau}$, the curve shows the order of $R_m(N)/\ell^{-\tau/2}$ from \cref{thm:rank}, up to constants uniform in $m,N$. The kink is at $N/\ell=1$. For $N=\lfloor\ell/\log\ell\rfloor$, the normalized risk still decays as $1/\sqrt{\log\ell}$ even though the exponent has reached $\tau/2$ in the limit.}
+\label{fig:rank}
+\end{figure}
+
+\begin{remark}[Why random design helps]
+\label{rem:why}
+For any deterministic set $S$ of $m$ sites and any unit output vector $u$, the targets $F_\pm(x)=\pm u\min\{B,L\,\mathrm{dist}(x,S)\}$ agree at every site. A Gaussian small-ball bound leaves at least half the input mass at distance $\gtrsim\ell^{-(\tau-1)/2}$ from $S$ (\cref{prop:d3-lower}). The pair may depend on $S$. When the sites are randomized, the worst-case target is fixed before the sites are realized. The lower bound in \cref{thm:rank} respects that order of choices by drawing a single prior independently of all the sites.
+\end{remark}
+
+\begin{remark}[Constants]
+\label{rem:const}
+For fixed design at $\tau=2$, the bias coefficient of the repeated-site upper bound is $L\sqrt{12}\,(4\log 22+4)^{1/2}\approx14.0L$ when $m\ge e^{2\log22+2}\approx3.6\times10^3$ (\cref{prop:d3-upper}). The noise adds $\sqrt{2}\,\sigma m^{-1/4}$. The lower coefficient is $L/(8\sqrt{3e})\approx0.044L$ once $L(3\ell)^{-1/2}\le4\sqrt e\,B$. Even without noise these coefficients differ by a factor of about $320$. The rank-dependent lower bound also involves an untracked chaining constant, so the comparison gives no numerical sample size at which the random-design advantage becomes visible.
+\end{remark}
+
+\begin{remark}[Sampling from $\mu$]
+\label{rem:agm}
+\citet{agm2} learn Gaussian--Sobolev operators with Christoffel sampling and ask whether their bounds hold for i.i.d.\ samples from $\mu$ (\citealp{agm2}, Section~9). For the bounded Lipschitz class, sampling from $\mu$ and Monte Carlo coefficients attain the minimax order among non-adaptive designs. The reason is elementary: the variance term $e^{C_2T}/m$ tolerates an extra factor $m^{\gamma}$, $\gamma<1$, at the price of a constant factor in the bias (\cref{sec:upper-full}). This does not address their Sobolev setting.
+\end{remark}
+
+\subsection{Non-Gaussian marginals}
+\label{sec:marginal}
+
+We now keep the sampling rule fixed and change the coordinate law while preserving every covariance eigenvalue.
+
+\begin{theorem}[Marginal endpoints under i.i.d.\ sampling]
+\label{thm:endpoints}
+Fix $B,L>0$ and $\tau>1$. On a real separable Hilbert space with known orthonormal basis $(e_i)$, let $\mu$ be the law of $X=\sum_{i\ge1}i^{-\tau/2}Z_i e_i$, with $Z_i$ i.i.d.\ from a known mean-zero, variance-one law $\nu$. Draw $m$ i.i.d.\ sites from $\mu$ and observe $Y_j=F(X_j)+\sigma E_j$ for $F\in\cF_{B,L}$. Let $R_m$ be the minimax expected unsquared $L^2(\mu;\cY)$ error of \cref{sec:setting}, with $\cY=\R$ unless specified. The noise vector is independent of the sites and its law is the same for every target. For the upper bounds the $E_j$ are also i.i.d., centered and satisfy $\E\|E_j\|^2\le1$. Put $\ell=\log m$, $a=(\tau+1)/2$ and $b=\tau/2$. The lower-bound constant $c>0$ depends only on $\tau,B,L,\nu$. For each $\sigma\ge0$ the upper-bound constant $C>0$ and threshold $m_0\ge3$ can be chosen depending only on $\tau,B,L,\nu,\sigma$.
+\begin{enumerate}
+\item[(i)] For every $m\ge2$, $R_m\ge c\,\ell^{-a}$. For every $m\ge m_0$, $R_m\le C\,\ell^{-b}(\log\ell)^a$. Under the upper-bound noise assumptions, $b\le\liminf_{m\to\infty}\mathfrak e_m\le\limsup_{m\to\infty}\mathfrak e_m\le a$, where $\mathfrak e_m=-\log R_m/\log\ell$ for large $m$. The lower bound also holds for any nondegenerate $\nu$ for which the series defining $X$ converges in $\cX$ almost surely.
+\item[(ii)] Suppose $\nu((u,v))=0$ for some $u<v$ and $0<\nu((-\infty,u])<1$. Then $R_m\ge c\,\ell^{-b}$ for every $m\ge2$, every nonzero Hilbert output space, every $\sigma\ge0$ and every target-independent noise law. Under the upper-bound noise assumptions, $\mathfrak e_m\to b$.
+\item[(iii)] Suppose $\mathrm{Var}_\nu(g)\le C_P\int |g'|^2\,d\nu$ for some $C_P<\infty$ and every bounded $C^1$ function $g$ with bounded derivative. Under the upper-bound noise assumptions, $c\,\ell^{-a}\le R_m\le C\,\ell^{-a}(\log\ell)^a$ for every $m\ge m_0$, so $\mathfrak e_m\to a$. For $\nu$ uniform on $[-\sqrt3,\sqrt3]$, $c\,\ell^{-a}\le R_m\le C\,\ell^{-a}$ for every $m\ge m_0$.
+\end{enumerate}
+\end{theorem}
+
+Under the upper-bound noise assumptions, the limit in (ii) and (iii) exists and equals $b$ and $a$, respectively. Under the hypotheses of (i) alone the limit can fail to exist. For Hilbert outputs in (ii), \cref{rem:ep-hilbert} supplies the finite-variance upper bound. In both endpoint results the general risk bounds differ by a factor $(\log\ell)^a$. For uniform and Gaussian coordinates the scalar two-sided orders are known: see part (iii), \cref{thm:diagram}(i) and \citet[Theorem~1]{liu26}.
+
+Let $R^{\mathrm{na}}_m\le R_m$ be the minimax risk of \cref{thm:endpoints} when the infimum also runs over non-adaptive designs, the error still being measured in $L^2(\mu;\cY)$.
+
+\begin{proposition}[Lower bounds for every non-adaptive design]
+\label{prop:ep-anydesign}
+In the setting of \cref{thm:endpoints}, let $\cY\ne\{0\}$ and $\sigma\ge0$. The following lower bounds hold for every $m\ge2$, with constants independent of the design, output dimension and noise law. In (a) and (b), $c>0$ depends only on $\tau,B,L,\nu$.
+\begin{enumerate}
+\item[(a)] $R^{\mathrm{na}}_m\ge c\,\ell^{-a}$;
+\item[(b)] under the gap hypothesis of \cref{thm:endpoints}(ii), $R^{\mathrm{na}}_m\ge c\,\ell^{-b}$;
+\item[(c)] if $\nu((-\infty,z_0))>0$, $\nu((z_0,\infty))>0$ and $\nu((z_0-t,z_0+t))\le A\,t^\beta$ for all $t\in(0,1]$, for fixed $z_0\in\R$ and $A,\beta>0$, then $R^{\mathrm{na}}_m\ge c\,\ell^{-(b+1/\beta)}$ with $c=c(\tau,B,L,\nu,z_0,A,\beta)>0$.
+\end{enumerate}
+\end{proposition}
+
+Under the upper-bound noise assumptions, optimal non-adaptive designs preserve the gap exponent $b$ for every nonzero Hilbert output. For scalar outputs they also preserve the Poincar\'e exponent $a$ and the uniform-law order $\ell^{-a}$. In (b), truncated cones ensure that even an off-support query depends on at most one sign. All three lower bounds extend to sequential queries because a sign cannot affect the data before its region is visited (\cref{app:endpoints-design}).
+
+For $\beta>2$ in (c), the exponent sequence has upper limit at most $s_\beta=b+1/\beta<a$ under either i.i.d.\ or optimal non-adaptive sampling. By \cref{thm:endpoints}(iii) with exact scalar labels, this rules out a Poincar\'e inequality for such a law. For the standardized $|u|^{\beta-1}$ densities of \cref{prop:power-law} and scalar outputs, $\ell^{-s_\beta}\lesssim R_m^{\mathrm{na}}\le R_m\lesssim(\ell/\log\ell)^{-s_\beta}$ for large $m$. One law with interval support attains lower limit $b$ and upper limit $a$ for scalar outputs under i.i.d.\ sampling, optimal non-adaptive designs and optimal sequential queries (\cref{prop:oscillation,app:endpoints-design}).
+
+\begin{table}[htbp]
+\caption{Minimax expected unsquared $L^2(\mu;\cY)$ error at covariance eigenvalues $i^{-\tau}$. Random sites are i.i.d.\ from $\mu$. Write $N=\dim\cY$, $\ell=\log m$, $a=(\tau+1)/2$, $b=\tau/2$, and $\mathfrak e_m=-\log R_m/\log\ell$ for large $m$. The logarithmic exponent is the limit of $\mathfrak e_m$, if it exists.}
+\label{tab:compare}
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.19\linewidth}@{\hspace{.025\linewidth}}>{\raggedright\arraybackslash}p{.31\linewidth}@{\hspace{.025\linewidth}}>{\raggedright\arraybackslash}p{.45\linewidth}@{}}
+\toprule
+Input law and sites & Result & Comparison with prior work \\
+\midrule
+Gaussian, random, $N=1$ & $R_m\asymp\ell^{-a}$ & Known scalar rate \citep{anon26sharp}, recovered here at $N=1$. \\
+\addlinespace
+Gaussian, random, finite $N>1$ & $R_m(N)\asymp\ell^{-a}\sqrt{\min\{N,\ell\}}$ & Uniform in $N$, including dimensions growing with $m$ (\cref{fig:rank}). Also stated by \citet{liu26}, for Gaussian or uniform coordinates. \\
+\addlinespace
+Gaussian, random, $N=\infty$ & $R_m\asymp\ell^{-b}$ & Attains the order predicted by \citet{amp26}, even after optimizing the sampling law; also in \citet{liu26}. \\
+\addlinespace
+Gaussian, best fixed sites & $R_m\asymp\ell^{-(\tau-1)/2}$ for all $N$, attaining the quantization bound \citep{lp02,dereich2003}; also in \citet{liu26}. & For $n$ sites, smoothness order $k\ge1$ and eigenvalues $\lambda_j\gtrsim j^{-\alpha}$, \citet[Thm.~2.12]{klm24} state a sampling-width lower bound of order $(\log n)^{-k(\alpha+3)}$ for the $C^k$ unit ball. \\
+\addlinespace
+Product law, random, $N=1$ & Both $\liminf \mathfrak e_m$ and $\limsup \mathfrak e_m$ lie in $[b,a]$. A gap with mass on both sides gives limit $b$. A Poincar\'e inequality gives limit $a$. & Both endpoints occur under the input assumptions of \citet{amp26} and persist under optimal non-adaptive design (\cref{prop:ep-anydesign}). For the exact two-interval rate, intermediate exponents and oscillation, see \cref{prop:two-interval,prop:power-law,prop:oscillation}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Proof ideas}
+\label{sec:ideas}
+
+Projection controls the random-design upper bounds. Quantization and averaging give the fixed-design upper bound. The appendix indexes the proofs and collects their numerical estimates (\cref{app:map,app:estimates}).
+
+\subsection{The upper bound of \texorpdfstring{\cref{thm:rank}}{Theorem 3.1} in full}
+\label{sec:upper-full}
+
+The upper bound balances the variance of estimating finitely many Hermite coefficients against the squared norm of the discarded coefficients. Output dimension enters through the second term. \Cref{sec:rank-upper} gives the limiting argument.
+
+\paragraph{Hermite coefficients.} Put $Z_i=i^{b}\langle X,e_i\rangle$; under $\mu$ the $Z_i$ are i.i.d.\ standard normal. Let $h_k$ be the orthonormal Hermite polynomials and $H_\alpha(z)=\prod_ih_{\alpha_i}(z_i)$ for finitely supported $\alpha\in\mathbb N_0^{\mathbb N}$. Every $G\in L^2(\mu;\cY)$ has the expansion $G=\sum_\alpha c_\alpha(G)H_\alpha\circ Z$ with $c_\alpha(G)=\E[G(X)H_\alpha(Z)]\in\cY$ and $\|G\|_2^2=\sum_\alpha\|c_\alpha(G)\|^2$.
+
+\paragraph{Energy inequality.} For a truncation threshold $T\ge2$, put
+\[
+q_i=\log\bigl(1+(i/T)^\tau\bigr),\quad w_i=i^{-\tau}q_i,\quad |\alpha|_q=\sum_iq_i\alpha_i .
+\]
+The sequence $w_i=T^{-\tau}\psi((i/T)^\tau)$ with $\psi(y)=y^{-1}\log(1+y)$ is nonincreasing and bounded by $T^{-\tau}$. Condition on the first $p$ coordinates and write $F_p(x_1,\ldots,x_p)=\E[F(X)\mid \langle X,e_i\rangle=x_i,\ i\le p]$. Integrating over the independent tail gives an $L$-Lipschitz version bounded by $B$. For $G(z)=F_p((i^{-b}z_i)_{i\le p})$, Gaussian integration by parts gives $\E[\partial_iG\,H_\beta]=\sqrt{\beta_i+1}\,\E[G\,H_{\beta+\mathbf 1_{\{i\}}}]$, where $\mathbf 1_{\{i\}}$ is the $i$th unit multi-index. Parseval then yields, with $c_\alpha$ the Hermite coefficients of $G$ and $DF_p$ evaluated at the projected input,
+\[
+\sum_{\alpha}|\alpha|_q\|c_\alpha\|^2=\E\sum_{i\le p}w_i\,M_{ii},\qquad M=(DF_p)^*DF_p .
+\]
+The matrix $M$ is positive semidefinite with $\|M\|\le L^2$ and rank at most $N$. By Ky Fan's principle $\sum_{i\le k}M_{ii}\le L^2\min\{k,N\}$, and Abel summation against the nonincreasing $w_i$ gives $\sum_iw_iM_{ii}\le L^2\sum_{i\le N}w_i$. Passing to the limit in $p$ and splitting the weight sum at $i=T$ gives
+\begin{align*}
+\sum_\alpha|\alpha|_q\|c_\alpha(F)\|^2
+&\le L^2\sum_{i\le N}w_i \\
+&\le C_1L^2\,T^{-\tau}\min\{N,T\}.
+\end{align*}
+The discarded coefficients therefore have squared norm at most $C_1L^2 T^{-1-\tau}\min\{N,T\}$.
+
+\paragraph{Counting.} With $I_T=\{\alpha:|\alpha|_q\le T\}$,
+\[
+|I_T|\le\sum_\alpha e^{T-|\alpha|_q}=e^T\prod_{i\ge1}\bigl(1+(T/i)^\tau\bigr),
+\]
+and Stirling's bound for $i\le T$ together with $\log(1+y)\le y$ for $i>T$ gives $\log|I_T|\le C_2T$, with $C_2=1+\log2+\tau+2^{\tau-1}/(\tau-1)$.
+
+\paragraph{Estimator and risk.} Let $\widehat c_\alpha=m^{-1}\sum_{j\le m}Y_jH_\alpha(Z(X_j))$ for $\alpha\in I_T$ and $\widehat F=\sum_{\alpha\in I_T}\widehat c_\alpha H_\alpha\circ Z$. Each coefficient estimate is unbiased. Conditioning on $X_j$ bounds $\E[\|Y_j\|^2\mid X_j]$ by $B^2+\sigma^2$. Orthonormality and independence across samples give
+\[
+\E\|\widehat F-F\|_2^2\le\frac{(B^2+\sigma^2)e^{C_2T}}{m}+\frac{C_1L^2\min\{N,T\}}{T^{1+\tau}} ,
+\]
+where the terms bound the variance and the squared bias. For large $m$, take $T=\ell/(2C_2)\ge2$. The first term is $(B^2+\sigma^2)m^{-1/2}$ and the second is of order $\ell^{-2a}\min\{N,\ell\}$; Jensen's inequality gives the unsquared bound. The zero estimator has risk at most $B$ and covers the remaining $m\ge3$ by increasing the constant.
+
+In squared risk, the noise adds at most $\sigma^2m^{-1/2}$. The variance term is $e^{C_2T}/m$; if it were multiplied by $m^{\gamma}$ with a fixed $\gamma<1$, taking $T=(1-\gamma)\ell/(2C_2)$ would keep it polynomially small and change the bias only by a constant factor. For unbounded output dimension, the logarithmic weights also avoid the harmonic loss of a truncation by $\sum_ii^{\tau-1}\alpha_i$, which has the same count at $T\asymp\ell^\tau$ but whose cost $\sum_ii^{-1}$ diverges, so that cutting it off loses a factor $\sqrt{\log\ell}$; other weights also work.
+
+\subsection{Lower bounds}
+\label{sec:lower-ideas}
+
+\paragraph{Scalar outputs.} The bound $R_m\ge c\,\ell^{-a}$ is proved in \cref{app:endpoints-i} for every non-degenerate $\nu$, Gaussian included; we outline it. Since $\nu$ is not a point mass, there are $t_0>0$ and $\eta_0<1$ with $\E e^{-t_0(Z-z)^2}\le\eta_0$ for all shifts $z\in\R$ (called $s$ and $q$ in \cref{app:endpoints-i}). For suitable $v,\gamma>0$, a Chernoff bound on the projection $P_dx=(\langle x,e_i\rangle)_{i\le d}$ gives
+\begin{align*}
+\sup_{y\in\R^d}\Pr\{\|P_dX-y\|\le\rho_d\}&\le e^{-\gamma d},\\
+\rho_d&=v\,d^{-(\tau-1)/2}.
+\end{align*}
+Take $d=\lceil\gamma^{-1}\log(4m)\rceil\asymp\ell$. A periodic Voronoi partition of $\R^d$ at scale $\rho_d$, with a suitable translation, yields disjoint cells $V_j$ inside balls of radius $\rho_d$ and cores $W_j\subset V_j$ at distance at least $r=\rho_d/(8d)$ from $V_j^c$, with $\Pr\{P_dX\in\bigcup_jW_j\}\ge3/4$. Let $Q_j=P_d^{-1}V_j$ and
+\[
+f_\theta=L\sum_j\theta_j\min\{h/L,\mathrm{dist}(\cdot,Q_j^c)\},\qquad h=\min\{B,Lr\}\asymp d^{-a},\qquad\theta\in\{\pm1\}^J .
+\]
+Each $f_\theta$ is $L$-Lipschitz, bounded by $h\le B$, and equal to $\theta_jh$ on the core of $Q_j$. Draw $\theta$ uniformly. Under i.i.d.\ sampling from $\mu$, a cell is visited with probability at most $m\mu(Q_j)\le1/4$. On the core of an unvisited cell the data do not depend on $\theta_j$, so the mean absolute error over $\theta_j$ is at least $h$. Integrating over the cores and using $\|\cdot\|_2\ge\|\cdot\|_1$ gives Bayes risk $\ge\tfrac9{16}h$, so $R_m\gtrsim\ell^{-a}$. The margin $r=\rho_d/(8d)$ keeps a fixed fraction of the mass in the cores while allowing a signed target to taper continuously to zero. The factor $1/d$ belongs to this construction.
+
+\paragraph{Rank $N$.} Reflect the feature space through the span of the $m$ observed feature vectors. The reflection fixes the observations of a linear feature model and reverses its component orthogonal to that span. To turn this symmetry into a risk bound, the feature distribution must spread substantial energy outside every such span, and the resulting targets must be globally bounded and Lipschitz.
+
+Use the coordinate block $U$ indexed by $n+1,\ldots,2n$, with $n\asymp\ell$. Project it onto a ball by $\pi$, and take a Gaussian-kernel feature map $\phi$ at scale $s=(2n)^{-b}$. Its second-moment matrix $\Sigma$ under $\pi U$ has trace at least $3/4$, whereas every $m$-dimensional span carries at most $m\|\Sigma\|\le2m\,2^{-n/2}$. Take a Gaussian matrix $A$ with $N_*=\min\{N,n\}$ output rows. Its law is invariant under right multiplication by the reflection.
+
+The trial target is $hA\phi(\pi U)$, with $h=Ls/(K\kappa)$ and $\kappa=\sqrt{1+n/N_*}$, where $K$ is the absolute constant of the chaining bound below. For sufficiently large $n$, at each fixed anchor chaining bounds the Lipschitz quotient to all other points by $K\kappa/s$ except with probability at most $e^{-20n}$. Together with the bound on the output norm, this makes the anchor good with probability at least $1-2e^{-20n}$. A measurable Kirszbraun extension from the good set, followed by projection onto the output ball, gives admissible targets. The two extended targets agree at the sites whenever all queried anchors are good for both matrices. Bounding the exceptional probability and the extension error leaves a Bayes lower bound of order $h\asymp n^{-a}\sqrt{N_*}$ (\cref{lem:rank-pairing,sec:rank-conclusion}). The argument first fixes the sites and then averages over any non-adaptive design.
+
+\paragraph{Fixed design.} For the lower bound, fix a design set $S$ and a unit vector $u\in\cY$; the two targets $\pm\min\{B,L\,\mathrm{dist}(x,S)\}u$ produce the same observations. With $d=\lceil\log(2m)/\log 4\rceil$ the $m$ balls of radius $r_d\asymp\ell^{-(\tau-1)/2}$ around the design points carry mass $\le1/2$ (\cref{prop:d3-lower}). For the upper bound, a product quantizer on $d\asymp\ell$ coordinates has at most $\sqrt m$ codepoints and error $\lesssim\ell^{-(\tau-1)/2}$. Each codepoint is observed at least $\sqrt m/2$ times and the observations are averaged, which costs $\sqrt2\,\sigma m^{-1/4}$.
+
+\subsection{Non-Gaussian marginals}
+\label{sec:marg-ideas}
+
+(i) The scalar cell construction works for any non-degenerate $\nu$, because $\sup_z\E e^{-t_0(Z-z)^2}\le\eta_0<1$ replaces the Gaussian small-ball bound. The upper bound projects onto a truncated tensor basis adapted to $\nu$ restricted to a compact interval; without a Poincar\'e inequality the energy inequality is weaker, and the count gives $\ell^{-b}$ up to $(\log\ell)^a$.
+
+(ii) If $\nu$ has a gap $(u,v)$ and $p=\nu((-\infty,u])$, each standardized coordinate falls in one of two sets at distance $\delta=v-u$. This splits the support into $2^d$ cylinders, each of mass at most $p_*^d$ with $p_*=\max\{p,1-p\}<1$ (called $q$ in \cref{app:endpoints-ii}), and points in different cylinders are at distance $\ge\delta d^{-b}$. For large $d$, scalar targets taking the values $\pm L\delta d^{-b}/2$ on each cylinder are therefore Lipschitz on the support; there is no $1/d$ loss, because the gap separates the cylinders. Taking $d\asymp\ell$ and arguing as above gives $\ell^{-b}$. For queries off the support, \cref{app:endpoints-design} uses cones of height $h=\min\{B,L\delta d^{-b}/2\}$. Each cone vanishes at distance $h/L$ from its cylinder.
+
+(iii) Under a Poincar\'e inequality we couple $\nu$ to a Gaussian smoothing of itself, truncate to a compact interval, and expand in the Neumann eigenbasis of the resulting law. The reciprocal of the truncated law's Poincar\'e constant bounds its first positive eigenvalue from below. A separate estimate controls the eigenvalue count. The tensor energy inequality then has the same form as in the Gaussian case. The number $N_T$ of retained basis functions satisfies $\log N_T\le CT^{1/(\tau+1)}\log T$; this count carries a logarithm, which produces the $(\log\ell)^a$ factor. For the uniform law the cosine basis is exact and the loss disappears.
+
+Thus the signed-cell argument uses a margin inside each occupied region, while a gap supplies separation between regions of full combined mass. The latter permits independent signs even with scalar outputs. Under a Poincar\'e inequality, control of the derivative energy instead gives the faster endpoint.
+
+\section{Discussion and related work}
+\label{sec:related}
+
+\paragraph{Which prediction survives?} For exponential spectra $\lambda_i=\exp(-c\,i^\omega)$ with $c>0$ and $\omega\ge1$, \citet{amp26} already determined the order of the negative log risk. For algebraic spectra, \cref{app:amp} compares their prediction with each design under Hilbert-valued Gaussian noise, the $L^2(\mu)$ loss and fixed $\sigma>0$. The predicted exponent $b$ holds for Gaussian inputs and infinite-dimensional output under optimized i.i.d.\ sampling. Fixed finite output dimension gives the faster exponent $a$ in that design model, and deterministic sites give the slower exponent $(\tau-1)/2$ at every dimension. For non-Gaussian inputs the lower bounds hold for every non-adaptive design. The two-interval gap law of \cref{app:amp} therefore has optimized order $\ell^{-b}$ for every nonzero Hilbert output (\cref{prop:two-interval}). For scalar outputs the uniform law has optimized order $\ell^{-a}$; for infinite-dimensional outputs, \citet[Theorem~1]{liu26} gives order $\ell^{-b}$ for uniform coordinates.
+
+\paragraph{Other observations and target classes.} \citet{agm24} analyze worst-case recovery of Lipschitz operators from linear measurements (see also \citealp{survey26}). The smooth unit ball in \cref{tab:compare} lies in $\cF_{1,1}$. The table quotes the eigenvalue condition as stated in \citet[Theorem~2.12]{klm24}. Their proof uses Lemma~D.1, formulated with a two-sided power law for the coordinate standard deviations. Gaussian quantization gives the sharper deterministic bound used here and also controls Lipschitz quadrature \citep{lp02,dereich2003,cdmgr09}. Randomized versus deterministic information is classical \citep{novak88}. For linear operators, \citet{st25active} exploit the covariance kernel to choose inputs. Their passive lower bound allows the input law to vary within a covariance class. With stronger regularity, Gaussian--Sobolev operators admit specialized sampling schemes \citep{agm2}, and suitably restricted holomorphic classes admit algebraic rates \citep{adm24,hwz26}.
+
+\paragraph{Other risks and models.} \citet{mas2012} uses small-ball probabilities to obtain a logarithmic lower bound for regression at a fixed input. Under metric entropy assumptions, \citet{meister2016} obtains logarithmic rates for integrated squared error, with a lower bound along a sequence of design measures. Entropy methods for noisy estimation \citep{yb99} would require two-sided metric entropy at $\log\log$ precision here. The available lower bounds for Lipschitz operators in uniform and integrated losses \citep{lanthaler24} do not give this precision. Spectral regularization of vector-valued kernels \citep{mslgl24}, task-indexed families of operators \citep{ws26gen,ws26mno}, and finite-dimensional learning under log-concavity \citep{llc25} each impose different structure on the target or input distribution.
+
+\paragraph{Which coordinate laws lie between the endpoints?} Let $U$ have density proportional to $|u|^{\beta-1}$ on $[-1,1]$, with $\beta>2$, and rescale it to unit variance. The support is an interval. A smooth approximation to the sign function with transition width $2\epsilon$ and slope $O(1/\epsilon)$ has variance tending to one and Dirichlet energy $O(\epsilon^{\beta-2})$, so the Poincar\'e inequality fails. Write $s_\beta=b+1/\beta$. The mass of $(-t,t)$ is of order $t^{\beta}$, so \cref{prop:ep-anydesign}(c) gives $R^{\mathrm{na}}_m\gtrsim\ell^{-s_\beta}$. For the scalar upper bound, \cref{prop:power-law} smooths the density near zero at scale $t\asymp(\ell/\log\ell)^{-1/\beta}$. The first positive Neumann eigenvalue is at least a constant times $t^{\beta-2}$. Each retained tensor basis function then uses $O(\ell/\log\ell)$ coordinates, giving $R_m\lesssim\ell^{-s_\beta}(\log\ell)^{s_\beta}$. The two bounds leave a factor $(\log\ell)^{s_\beta}$ and give the same exponent $s_\beta$ for i.i.d.\ and optimized non-adaptive designs. Varying $\beta$ realizes every value in $(b,a)$ at the same spectrum. The oscillating law of \cref{prop:oscillation} uses sign steps at successively narrower scales in a single quantile map.
+
+A law with interval support can attain $b$. Let $U$ have density proportional to $e^{-1/u^2}$ on $[-1,1]$, with density zero at the origin, and take $\nu$ to be the law of $U/\sqrt{\mathrm{Var}(U)}$. The mass of $(-t,t)$ decays faster than any power of $t$. Under the upper-bound noise assumptions, \cref{app:endpoints-design} gives $\ell^{-b}(\log\ell)^{-1/2}\lesssim R_m^{\mathrm{na}}\le R_m\lesssim\ell^{-b}(\log\ell)^a$. Both scalar risks therefore have exponent $b$.
+
+\paragraph{How many random bits are needed to select the sites?} Random-bit quadrature estimates the scalar expectation $\E f(X)$ \citep{ghmr19}. To recover the entire scalar functional at risk $O(\ell^{-a})$ under the known Gaussian law, a non-adaptive design with $M$ possible sites needs $\log M\gtrsim\ell^{(\tau+1)/(\tau-1)}$. Quantized Gaussian inputs and cell averages of the Hermite basis functions attain this threshold. With $K$ possible query tuples there are at most $mK$ sites, so polynomial $K$ gives the deterministic order at best. A mixture on at most $m^2M^2$ tuples matches the pairwise site laws of the independent quantized draws and preserves the linear estimator's expected squared error. Clipping the predictor bounds the loss when the mixture weights are rounded. The resulting design attains the optimal fixed budget of order $\ell^{(\tau+1)/(\tau-1)}$ fair bits for site selection (\cref{rem:finite-random}). The proof gives no efficient algorithm for finding the tuples.
+
+\paragraph{Limits of the comparison.} The estimators use the known input law. Estimating an unknown basis can mix coordinates and obscure the support gaps used by the lower bound. With full i.i.d.\ Gaussian inputs, an unknown eigenbasis and known eigenvalues $i^{-\tau}$, take $0<B,L\le1$, finite $N$ and independent $\mathcal N(0,I_N)$ label noise. The scalar squared-risk bound of \citet[Theorem~3]{anon26sharp} gives expected error $O(\sqrt N\,\ell^{-a})$. It matches the lower bound whenever $N/\ell$ stays bounded, including fixed $N$. For $N/\ell\to\infty$ the bounds differ by a factor of order $\sqrt{N/\ell}$ (\cref{app:anydesign}). Here the noise has total variance $N$. Our saturation result for large or infinite $N$ assumes known covariance, fixed total noise variance and non-adaptive sites. The sharp dependence on growing rank under adaptive queries, sharp orders for general marginals, and extensions to unknown non-Gaussian laws and to non-product laws remain unresolved here.
+
+The Gaussian rank and design rates and the marginal bounds also hold for expected $L^p(\mu;\cY)$ error when $1\le p\le2$. Since $\mu$ is a probability law, $\|\cdot\|_{L^1}\le\|\cdot\|_{L^p}\le\|\cdot\|_{L^2}$ in this range. The fixed-site and signed-cell lower bounds control integrated absolute error, and \cref{app:anydesign} proves the rank lower bound in $L^1$. For $p>2$ the lower bounds persist. Corresponding upper bounds require approximation estimates in the stronger norm. For a PDE surrogate, the theorems compare sampling rules in the worst case over the Lipschitz class. The constants in \cref{rem:const} prevent translating this comparison into an evaluation budget for an individual solver.
+
+\clearpage
+\bibliography{references}
+\bibliographystyle{unsrtnat}
+
+\input{appendix}
+\clearpage
+\input{checklist}
+
+\end{document}

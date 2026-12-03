@@ -1,0 +1,255 @@
+\subsection{\texorpdfstring{Proof of \cref{thm:endpoints}\,(i)}{Marginal endpoints (i)}}
+\label{app:endpoints-i}
+
+Item~(i) of \cref{thm:endpoints} consists of two bounds: the lower bound $R_m\ge c\,\ell^{-a}$ for every nondegenerate $\nu$ (\cref{prop:ep-lower}), and the upper bound $R_m\le C\,\ell^{-b}(\log\ell)^{a}$ for every finite-variance $\nu$ (\cref{prop:ep-upper}). Their combination is recorded at the end of this subsection. Items~(ii) and~(iii) are not used.
+
+\paragraph{Conventions.}
+As in \cref{sec:marginal}, the output is scalar, $\cY=\R$; Hilbert-valued outputs are discussed in \cref{rem:ep-hilbert}. Write $\cF=\cF_{B,L}$, identify $\cX$ with $\ell^2$ through the basis $(e_i)$, and put $P_dx=(x_1,\dots,x_d)\in\R^d$ for $x\in\cX$ and $d\ge 1$; $P_d$ is $1$-Lipschitz. Thus $X=(i^{-b}Z_i)_{i\ge 1}$ with $b=\tau/2$, $a=b+1/2$, and $Z_i$ i.i.d.\ $\sim\nu$. The sample is $(X_k,Y_k)_{k\le m}$ with $Y_k=F(X_k)+\sigma E_k$, where $X_1,\dots,X_m$ are i.i.d.\ $\sim\mu$ and $(E_k)_{k\le m}$ is independent of the inputs. An estimator is a jointly Borel map $\widehat F:(\cX\times\R)^m\times[0,1]\times\cX\to\R$, evaluated at the sample, at an auxiliary variable $\xi\sim\mathrm{Unif}[0,1]$ independent of everything else, and at a query point; it may depend on the known law $\nu$. The lower bound uses no property of the noise beyond its independence. The upper bound uses $\E E_k=0$ and $\E E_k^2\le 1$, with $E_1,\dots,E_m$ i.i.d. Write $\|\cdot\|_2$ for the norm of $L^2(\mu)$, $\zeta(\tau)=\sum_{i\ge 1}i^{-\tau}$, and $\eta=\log\ell$ for $m\ge 3$. The zero estimator gives $R_m\le B$.
+
+\subsubsection{The lower bound}
+
+\begin{lemma}[Concentration]
+\label{lem:ep-conc}
+If $\nu$ is not a point mass, there exist $s>0$ and $q\in(0,1)$ such that $\E e^{-s(Z-u)^2}\le q$ for every $u\in\R$, where $Z\sim\nu$.
+\end{lemma}
+
+\begin{proof}
+The support of $\nu$ contains two points $y_1<y_2$. Put $\delta=(y_2-y_1)/3$ and $p=\min_{t=1,2}\nu\bigl((y_t-\delta,y_t+\delta)\bigr)>0$. A point of $(y_1-\delta,y_1+\delta)$ and a point of $(y_2-\delta,y_2+\delta)$ are at distance larger than $\delta$, so an interval $[u-\delta/3,u+\delta/3]$ meets at most one of these two sets, and $\nu([u-\delta/3,u+\delta/3])\le 1-p$. With $\epsilon=\delta/3$ and $s=\epsilon^{-2}\log(2/p)$,
+\[
+\E e^{-s(Z-u)^2}\le\nu([u-\epsilon,u+\epsilon])+e^{-s\epsilon^2}\le 1-p/2=:q.\qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Small balls]
+\label{lem:ep-smallball}
+Let $s,q$ be as in \cref{lem:ep-conc}, and put $v=\sqrt{\log(1/q)/(2s)}$, $\gamma=\tfrac12\log(1/q)>0$. For every $d\ge 1$, with $\rho_d=v\,d^{-b}\sqrt d$,
+\[
+\sup_{y\in\R^d}\Pr\bigl\{\|P_dX-y\|\le\rho_d\bigr\}\le e^{-\gamma d}.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $u_i=i^{b}y_i$. Since $i^{-\tau}\ge d^{-\tau}$ for $i\le d$,
+\[
+\|P_dX-y\|^2=\sum_{i\le d}i^{-\tau}(Z_i-u_i)^2\ge d^{-\tau}\sum_{i\le d}(Z_i-u_i)^2 ,
+\]
+so the event in question implies $\sum_{i\le d}(Z_i-u_i)^2\le v^2d$. The exponential Markov inequality, independence and \cref{lem:ep-conc} bound its probability by $e^{sv^2d}q^d=(e^{sv^2}q)^d=q^{d/2}=e^{-\gamma d}$.
+\end{proof}
+
+\begin{lemma}[Periodic Voronoi cells with cores]
+\label{lem:ep-voronoi}
+Let $d\ge 1$, $\rho>0$, $r=\rho/(8d)$, and let $P$ be a Borel probability measure on $\R^d$. There exist countably many pairwise disjoint open sets $V_j\subset\R^d$ and Borel sets $W_j\subset V_j$ such that: \textup{(a)} each $V_j$ lies in an open Euclidean ball of radius $\rho$; \textup{(b)} $\mathrm{dist}(y,V_j^c)\ge r$ for every $y\in W_j$; \textup{(c)} $P\bigl(\bigcup_jW_j\bigr)\ge 3/4$.
+\end{lemma}
+
+\begin{proof}
+Let $\Lambda=4\rho\,\mathbb Z^d$, $\Phi=[0,4\rho)^d$, and $d_\Lambda(x,y)=\min_{\lambda\in\Lambda}\|x-y-\lambda\|$. Finitely many open $d_\Lambda$-balls of radius $\rho/2$ cover $\R^d$ modulo $\Lambda$, and two points in one such ball are at $d_\Lambda$-distance less than $\rho$. Hence every set $S_0\subset\Phi$ with pairwise $d_\Lambda$-distances at least $\rho$ has bounded cardinality, and a maximal such set exists. Put $S=S_0+\Lambda$; each $s\in S$ has a unique representation $s=s_0+\lambda$. Distinct points of $S$ are at Euclidean distance at least $\rho$: either their representatives differ, and the distance is at least their $d_\Lambda$-distance, or they differ by a nonzero element of $\Lambda$. By maximality, every $x\in\R^d$ satisfies $\|x-s\|<\rho$ for some $s\in S$.
+
+For $s\in S$ let $V_s=\{x:\|x-s\|<\|x-s'\|\text{ for all }s'\in S\setminus\{s\}\}$. A point $x$ with $\|x-s\|<\rho$ satisfies $\|x-s'\|>\rho$ whenever $\|s'-s\|\ge 2\rho$, and $S$ has finitely many points within $2\rho$ of $s$. Covering therefore gives $V_s\subset B(s,\rho)$, and $V_s$ is the intersection of $B(s,\rho)$ with finitely many open half-spaces, so it is open and convex. Separation gives $B(s,\rho/2)\subset V_s$. The sets $V_s$ are pairwise disjoint and $V_{s+\lambda}=V_s+\lambda$. Every point has a nearest point in $S$, so a point outside $\bigcup_sV_s$ is equidistant from two points of $S$; the complement of $\bigcup_sV_s$ lies in countably many hyperplanes and is Lebesgue-null.
+
+Put $\kappa=1-2r/\rho=1-1/(4d)$ and $W_s=s+\kappa(V_s-s)$. If $y=s+\kappa(x-s)$ with $x\in V_s$ and $\|w\|<r=(1-\kappa)\rho/2$, then $y+w=\kappa x+(1-\kappa)\bigl(s+w/(1-\kappa)\bigr)$ is a convex combination of two points of $V_s$, so $\mathrm{dist}(y,V_s^c)\ge r$. Bernoulli's inequality gives $|W_s|=\kappa^d|V_s|\ge\tfrac34|V_s|$.
+
+The union $A=\bigcup_sW_s$ is $\Lambda$-invariant. For a fundamental domain $\Phi'$ of $\Lambda$, the translates $\Phi'-\lambda$ partition $\R^d$, so
+\[
+|A\cap\Phi'|=\sum_{s\in S_0}\sum_{\lambda\in\Lambda}|W_s\cap(\Phi'-\lambda)|=\sum_{s\in S_0}|W_s|,
+\]
+and in the same way $\sum_{s\in S_0}|V_s|=|\Phi'|=(4\rho)^d$, since the cells cover almost every point. Let $U$ be uniform on $\Phi$. For fixed $x$, the set $x-\Phi$ is a fundamental domain, so
+\[
+\Pr_U\{x\in A+U\}=\frac{|A\cap(x-\Phi)|}{(4\rho)^d}=\frac{\sum_{S_0}|W_s|}{\sum_{S_0}|V_s|}\ge\frac34 .
+\]
+By Fubini, $\E_U P(A+U)\ge 3/4$, so some $u\in\Phi$ satisfies $P(A+u)\ge 3/4$; otherwise the integrand would be smaller than $3/4$ everywhere. The sets $V_s+u$ and $W_s+u$, $s\in S$, have properties (a)--(c).
+\end{proof}
+
+\begin{lemma}[Sign bumps]
+\label{lem:ep-bumps}
+Let $(Q_j)$ be pairwise disjoint open proper subsets of a Hilbert space $\mathcal H$, let $r>0$ and $\theta_j\in[-1,1]$, and put $\phi_j(x)=\min\{r,\mathrm{dist}(x,Q_j^c)\}$. Then $f=\sum_j\theta_j\phi_j$ is well defined, $|f|\le r$, and $f$ is $1$-Lipschitz.
+\end{lemma}
+
+\begin{proof}
+Each $\phi_j$ is $1$-Lipschitz and vanishes off $Q_j$, so at most one term is nonzero at each point and $|f|\le r$. If $x,y$ lie in the same $Q_j$, or both outside $\bigcup_jQ_j$, then $|f(x)-f(y)|\le\|x-y\|$. If $x\in Q_j$ and $y\notin\bigcup_iQ_i$, then $|f(x)-f(y)|\le\mathrm{dist}(x,Q_j^c)\le\|x-y\|$. Let $x\in Q_j$, $y\in Q_k$ with $j\ne k$, and $g(t)=x+t(y-x)$. The sets $\{t\in[0,1]:g(t)\notin Q_j\}\ni 1$ and $\{t\in[0,1]:g(t)\notin Q_k\}\ni 0$ are closed; let $t_1$ be the minimum of the first and $t_2$ the maximum of the second. For $t<t_1$, $g(t)\in Q_j\subset Q_k^c$, hence $t_2\ge t_1$. Therefore
+\[
+\begin{aligned}
+|f(x)-f(y)| &\le\mathrm{dist}(x,Q_j^c)+\mathrm{dist}(y,Q_k^c) \\
+&\le(t_1+1-t_2)\|x-y\| \\
+&\le\|x-y\|.
+\end{aligned} \qedhere
+\]
+\end{proof}
+
+\begin{proposition}[Common lower bound]
+\label{prop:ep-lower}
+Let $\nu$ be any law that is not a point mass and for which $X\in\cX$ almost surely. There exists $c>0$, depending only on $\nu,\tau,B,L$, such that $R_m\ge c\,\ell^{-a}$ for every $m\ge 2$, for every $\sigma\ge 0$ and every noise law.
+\end{proposition}
+
+\begin{proof}
+Let $v,\gamma$ be as in \cref{lem:ep-smallball}, and put
+\[
+\begin{aligned}
+d &=\bigl\lceil\gamma^{-1}\log(4m)\bigr\rceil, & \rho &=v\,d^{-b}\sqrt d,\\
+r &=\frac{\rho}{8d}, & h &=\min\{B,Lr\}=\min\{B,(Lv/8)d^{-a}\}.
+\end{aligned}
+\]
+Apply \cref{lem:ep-voronoi} to the law of $P_dX$, and put $Q_j=\{x\in\cX:P_dx\in V_j\}$ and $C_j=\{x\in\cX:P_dx\in W_j\}$. The $Q_j$ are pairwise disjoint, open and proper. By (a) and \cref{lem:ep-smallball}, $\mu(Q_j)\le e^{-\gamma d}\le 1/(4m)$. By (c), $\sum_j\mu(C_j)\ge 3/4$. If $x\in C_j$ and $z\notin Q_j$, then $P_dz\notin V_j$ and $\|x-z\|\ge\|P_dx-P_dz\|\ge r$ by (b); hence $\mathrm{dist}(x,Q_j^c)\ge r$ on $C_j$.
+
+For $\theta\in\{-1,1\}^{J}$, $J$ the countable index set of the cells, put $f_\theta=L\sum_j\theta_j\min\{h/L,\mathrm{dist}(\cdot,Q_j^c)\}$. By \cref{lem:ep-bumps}, $f_\theta$ is $L$-Lipschitz with $|f_\theta|\le h\le B$. On $C_j$ the distance is at least $r\ge h/L$, so $f_\theta=\theta_jh$. The map $(\theta,x)\mapsto f_\theta(x)$ is jointly measurable, being a countable sum of products of measurable functions.
+
+Fix $m\ge2$ and an estimator $\widehat F$, and let $\theta$ have independent uniform signs, independent of $(X_k)$, $(E_k)$ and $\xi$. Let $\mathcal V=\{j:X_k\in Q_j\text{ for some }k\}$, so that $\Pr\{j\in\mathcal V\}\le m\mu(Q_j)\le 1/4$. Fix $j$, let $\theta^{(j)}$ be $\theta$ with its $j$-th coordinate replaced by $+1$, and let $G_j(x)$ be the value of $\widehat F$ at $x$ when every response $Y_k$ is replaced by $f_{\theta^{(j)}}(X_k)+\sigma E_k$. Then $G_j(x)$ and $\mathbf 1\{j\notin\mathcal V\}$ are functions of $\bigl((X_k),(E_k),\xi,(\theta_i)_{i\ne j}\bigr)$, which is independent of $\theta_j$. On $\{j\notin\mathcal V\}$ no input lies in $Q_j$, the responses do not depend on $\theta_j$, and $\widehat F=G_j$. Since $|g-h|+|g+h|\ge 2h$ for real $g$, averaging over $\theta_j$ gives, for every $x\in C_j$,
+\[
+\E\bigl[\mathbf 1\{j\notin\mathcal V\}\,|\widehat F(x)-f_\theta(x)|\bigr]
+\ge h\Pr\{j\notin\mathcal V\}\ge\tfrac34h .
+\]
+The sets $C_j$ are disjoint. Jensen's inequality ($\|\cdot\|_2\ge\|\cdot\|_{L^1(\mu)}$) and Tonelli's theorem therefore give
+\[
+\begin{aligned}
+\E\|\widehat F-f_\theta\|_2 &\ge\sum_j\int_{C_j}\E\bigl[\mathbf 1\{j\notin\mathcal V\}\\
+	&\qquad \times|\widehat F(x)-f_\theta(x)|\bigr]\,\mu(dx) \\
+&\ge\tfrac{9}{16}h .
+\end{aligned}
+\]
+The left-hand side is the average over $\theta$ of the risk at the targets $f_\theta\in\cF$, so it is at most $\sup_{F\in\cF}\E\|\widehat F-F\|_2$. As $\widehat F$ is arbitrary, $R_m\ge\tfrac{9}{16}h$.
+
+Since $m\ge2$, we have $\ell\ge\log2$ and $d\le\gamma^{-1}\log(4m)+1\le C_\gamma\ell$. Both terms in the minimum defining $h$ dominate a constant times $\ell^{-a}$, uniformly over $m$.
+\end{proof}
+
+\subsubsection{The finite-variance upper bound}
+
+Fix $T\ge e$ and put
+\[
+\begin{aligned}
+n &=\lceil T^{1/(\tau-1)}\rceil, \\
+H &=\sqrt{2nT}, \\
+M &=\lceil 2H\sqrt T\rceil, \\
+\delta &=2H/M \\
+&\le T^{-1/2}.
+\end{aligned}
+\]
+Partition $[-H,H]$ into $M$ consecutive intervals $I_1,\dots,I_M$ of length $\delta$. Let $\nu_H$ be $\nu$ conditioned on $[-H,H]$; this is well defined, since Chebyshev's inequality and $H^2\ge 2$ give $\nu([-H,H])\ge 1/2$. Put $\pi=\nu_H^{\otimes n}$ on $\Delta_H=[-H,H]^n$, and note that $\nu^{\otimes n}$ is the law of $Z'=(Z_1,\dots,Z_n)$. For $f\in\cF$ define $\tilde h(z)=f\bigl((i^{-b}z_i)_{i\le n},0,0,\dots\bigr)$ for $z\in\R^n$, so that $\tilde h(Z')=f(P_nX)$ when $P_nX$ is identified with an element of $\cX$. Changing only coordinate $i$ of $z$ changes $\tilde h(z)$ by at most $Li^{-b}$ times the coordinate change.
+
+Let $I_1,\dots,I_{M'}$, after relabeling, be the bins of positive $\nu_H$-mass. Their indicators span a space of dimension $M'$ in $L^2(\nu_H)$; Gram--Schmidt applied to it, starting from the constant, yields an orthonormal basis $\psi_0=1,\psi_1,\dots,\psi_{M'-1}$. For $\alpha\in\mathcal I=\{0,\dots,M'-1\}^n$ put $\psi_\alpha(z)=\prod_{i\le n}\psi_{\alpha_i}(z_i)$. These $(M')^n$ functions are orthonormal in $L^2(\pi)$. The product cells of positive $\pi$-mass are exactly the products of positive-mass bins, so the bin-measurable subspace of $L^2(\pi)$ has dimension $(M')^n$, and $(\psi_\alpha)$ is an orthonormal basis of it. Let $Q$ be the $\pi$-conditional expectation onto that subspace, and write $c_\alpha=\langle\tilde h,\psi_\alpha\rangle_\pi$, so that $Q\tilde h=\sum_{\alpha\in\mathcal I}c_\alpha\psi_\alpha$. Put $\mathrm{supp}\,\alpha=\{i:\alpha_i\ne 0\}$ and $\omega(\alpha)=\sum_{i\in\mathrm{supp}\,\alpha}i^{\tau-1}$.
+
+\begin{lemma}[Binning and coordinate energy]
+\label{lem:ep-energy}
+If $\E Z^2=1$, then
+\[
+\|\tilde h-Q\tilde h\|_\pi^2\le\frac{L^2\zeta(\tau)}{T},\qquad
+\sum_{\alpha\in\mathcal I}\omega(\alpha)c_\alpha^2\le 2L^2(1+\log n).
+\]
+\end{lemma}
+
+\begin{proof}
+For $\pi$-almost every $z$, $Q\tilde h(z)$ is the $\pi$-average of $\tilde h$ over the product cell of $z$. Two points of one cell differ by at most $\delta$ in each coordinate, so $\tilde h$ oscillates on a cell by at most $L\delta\bigl(\sum_{i\le n}i^{-\tau}\bigr)^{1/2}\le L\zeta(\tau)^{1/2}T^{-1/2}$. This proves the first bound.
+
+Fix $i\le n$ and let $(E^{(i)}\tilde h)(z)=\int\tilde h(z_1,\dots,z_{i-1},w,z_{i+1},\dots,z_n)\,\nu_H(dw)$. If $\alpha_i\ne 0$, integrating first in $z_i$ and using $\int\psi_{\alpha_i}d\nu_H=\langle\psi_{\alpha_i},\psi_0\rangle=0$ gives $\langle E^{(i)}\tilde h,\psi_\alpha\rangle_\pi=0$. Hence $c_\alpha=\langle\tilde h-E^{(i)}\tilde h,\psi_\alpha\rangle_\pi$ for such $\alpha$, and Bessel's inequality gives
+\[
+\sum_{\alpha:\,\alpha_i\ne 0}c_\alpha^2\le\|\tilde h-E^{(i)}\tilde h\|_\pi^2=\int\mathrm{Var}_i\tilde h\,d\pi ,
+\]
+where $\mathrm{Var}_i$ is the variance in the $i$-th coordinate under $\nu_H$, the others being fixed. With $W,W'$ independent $\sim\nu_H$,
+\[
+\mathrm{Var}_i\tilde h\le\tfrac12L^2i^{-\tau}\E(W-W')^2\le L^2i^{-\tau}\E W^2\le 2L^2i^{-\tau},
+\]
+because $\E W^2=\E[Z^2;|Z|\le H]/\nu([-H,H])\le 2$. Multiplying by $i^{\tau-1}$ and summing over $i\le n$ gives the second bound, as $\sum_{i\le n}i^{-1}\le 1+\log n$.
+\end{proof}
+
+\begin{lemma}[Counting]
+\label{lem:ep-count}
+Let $\mathcal I_T=\{\alpha\in\mathcal I:\omega(\alpha)\le T\}$ and $N_T=|\mathcal I_T|$. There is $C_{\mathrm{bin}}=C_{\mathrm{bin}}(\tau)$ such that $\log N_T\le C_{\mathrm{bin}}T^{1/\tau}\log T$ for $T\ge e$.
+\end{lemma}
+
+\begin{proof}
+Since $x\mapsto x^{\tau-1}$ is increasing, a support of size $s$ has $\omega(\alpha)\ge\sum_{i=1}^si^{\tau-1}\ge\int_0^sx^{\tau-1}dx=s^\tau/\tau$. Hence every $\alpha\in\mathcal I_T$ has $|\mathrm{supp}\,\alpha|\le S:=(\tau T)^{1/\tau}$. Each support of size $s$ admits at most $(M'-1)^s$ indices, so
+\[
+N_T\le\sum_{0\le s\le S}\binom ns M^s\le(S+1)(nM)^S .
+\]
+The elementary bounds $n\le 2T^{1/(\tau-1)}$, $M\le 5T^{(2\tau-1)/(2(\tau-1))}$ and $nM\le 10\,T^{(2\tau+1)/(2(\tau-1))}$ for $T\ge e$ are recorded in \cref{app:num-counting}. Taking logarithms proves the claim.
+\end{proof}
+
+\begin{proposition}[Finite-variance upper bound]
+\label{prop:ep-upper}
+Let $\E Z^2=1$, $\E E_k=0$ and $\E E_k^2\le 1$. There exist $C$ and $m_1$, depending only on $\tau,B,L,\sigma$, such that for $m\ge m_1$
+\[
+R_m\le C\,\ell^{-b}(\log\ell)^{a}=C\,\ell^{-\tau/2}(\log\log m)^{(\tau+1)/2}.
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Estimator.} Let $p=\nu^{\otimes n}(\Delta_H)$. Chebyshev's inequality and a union bound give $1-p\le n/H^2=1/(2T)$. For $\alpha\in\mathcal I_T$ put $\varphi_\alpha=p^{-1/2}\mathbf 1_{\Delta_H}\psi_\alpha$; since $\pi=\nu^{\otimes n}(\cdot\mid\Delta_H)$, the family $(\varphi_\alpha)_{\alpha\in\mathcal I_T}$ is orthonormal in $L^2(\nu^{\otimes n})$. The coordinates $Z'_k=(i^bX_{k,i})_{i\le n}$ are computable from the inputs. Put
+\[
+\begin{aligned}
+\widehat c_\alpha &=\frac1m\sum_{k=1}^mY_k\varphi_\alpha(Z'_k), \\
+\widehat F(x) &=\sum_{\alpha\in\mathcal I_T}\widehat c_\alpha\varphi_\alpha\bigl((i^bx_i)_{i\le n}\bigr).
+\end{aligned}
+\]
+This estimator uses $\nu$ only through $\nu_H$ and $p$. All norms below are taken in $L^2$ of the law of $X$; functions of $Z'$ are functions of $X$, and on $\mathrm{span}\{\varphi_\alpha\}$ this norm coincides with that of $L^2(\nu^{\otimes n})$.
+
+\emph{Decomposition.} Fix $f\in\cF$. Let $g_\star(Z')=\E[f(X)\mid Z']$, let $\Pi$ be the orthogonal projection of $L^2(\nu^{\otimes n})$ onto $\mathrm{span}\{\varphi_\alpha:\alpha\in\mathcal I_T\}$, and $\widehat g=\sum_{\mathcal I_T}\widehat c_\alpha\varphi_\alpha$. Then
+\[
+\begin{aligned}
+\widehat F(X)-f(X) &=(\widehat g-\Pi g_\star) \\
+&\qquad +\Pi(g_\star-\tilde h) \\
+&\qquad +(\Pi\tilde h-\tilde h) \\
+&\qquad +\bigl(\tilde h(Z')-f(X)\bigr),
+\end{aligned}
+\]
+with the first three terms evaluated at $Z'$. Each term is bounded as follows.
+
+\emph{Tail.} Since $f$ is $L$-Lipschitz, $\E Z_i^2=1$ and $n^{\tau-1}\ge T$,
+\[
+\begin{aligned}
+\|\tilde h(Z')-f(X)\|^2 &\le L^2\E\|X-P_nX\|^2 \\
+&=L^2\sum_{i>n}i^{-\tau} \\
+&\le\frac{L^2n^{1-\tau}}{\tau-1} \\
+&\le\frac{L^2}{(\tau-1)T}.
+\end{aligned}
+\]
+Conditional expectation is an $L^2$ contraction and $\tilde h(Z')$ is $Z'$-measurable, so $\|\Pi(g_\star-\tilde h)\|\le\|g_\star-\tilde h\|\le\|f(X)-\tilde h(Z')\|$, which obeys the same bound.
+
+\emph{Approximation.} Since $\langle\tilde h,\varphi_\alpha\rangle_{\nu^{\otimes n}}=p^{-1/2}\int_{\Delta_H}\tilde h\psi_\alpha\,d\nu^{\otimes n}=\sqrt p\,c_\alpha$, one has $\Pi\tilde h=\mathbf 1_{\Delta_H}\sum_{\mathcal I_T}c_\alpha\psi_\alpha$. The function $\tilde h-Q\tilde h$ is $\pi$-orthogonal to the bin-measurable subspace. Hence, by \cref{lem:ep-energy}, $|\tilde h|\le B$, and $1-p\le 1/(2T)$,
+\[
+\begin{aligned}
+\|\Pi\tilde h-\tilde h\|^2
+&=p\Bigl(\|\tilde h-Q\tilde h\|_\pi^2+\sum_{\omega(\alpha)>T}c_\alpha^2\Bigr) \\
+&\qquad +\int_{\Delta_H^c}\tilde h^2\,d\nu^{\otimes n}\\
+&\le\frac{L^2\zeta(\tau)}{T}+\frac{2L^2(1+\log n)}{T}+\frac{B^2}{2T}.
+\end{aligned}
+\]
+
+\emph{Variance.} Noise is centered and independent of the inputs, so $\E[Y_k\mid X_k]=f(X_k)$. Since $\varphi_\alpha(Z'_k)$ is a bounded function of $X_k$, conditioning on $Z'$ gives $\E\widehat c_\alpha=\E[f(X)\varphi_\alpha(Z')]=\E[g_\star(Z')\varphi_\alpha(Z')]=\langle g_\star,\varphi_\alpha\rangle$; thus $\Pi g_\star=\sum_{\mathcal I_T}(\E\widehat c_\alpha)\varphi_\alpha$. Since $\E[Y_k^2\mid X_k]\le f(X_k)^2+\sigma^2\le B^2+\sigma^2$, and $\varphi_\alpha(Z'_k)$ is a bounded function of $X_k$,
+\[
+\E(\widehat c_\alpha-\E\widehat c_\alpha)^2\le\frac1m\E\bigl[Y_1^2\varphi_\alpha(Z'_1)^2\bigr]\le\frac{B^2+\sigma^2}{m}.
+\]
+Orthonormality gives $\E\|\widehat g-\Pi g_\star\|^2\le(B^2+\sigma^2)N_T/m$.
+
+\emph{Risk.} Combining the four bounds with the triangle inequality, Jensen's inequality, and $1+\log n\le C\log T$ for $T\ge e$,
+\[
+\E\|\widehat F-f\|_2\le\sqrt{(B^2+\sigma^2)N_T/m}+C_1\sqrt{\log T/T},
+\]
+with $C_1=C_1(\tau,B,L)$, uniformly over $f\in\cF$.
+
+\emph{Choice of $T$.} For $m\ge 3$ put $\eta=\log\ell$ and $T=c_*(\ell/\eta)^\tau$ with $c_*=\min\{1,(2\tau C_{\mathrm{bin}})^{-\tau}\}$. For $m\ge m_1$ one has $\eta\ge 1$ and $T\ge e$; then $\log T\le\tau\log\ell=\tau\eta$, and \cref{lem:ep-count} gives $\log N_T\le C_{\mathrm{bin}}c_*^{1/\tau}(\ell/\eta)\,\tau\eta\le\ell/2$, that is, $N_T/m\le m^{-1/2}$. Therefore
+\[
+R_m\le\sqrt{B^2+\sigma^2}\,e^{-\ell/4}+C_1\Bigl(\frac{\tau}{c_*}\Bigr)^{1/2}\eta^{(\tau+1)/2}\ell^{-\tau/2},
+\]
+and $e^{-\ell/4}\le C\ell^{-b}$ completes the proof.
+\end{proof}
+
+\subsubsection{Conclusion}
+
+Under the standing assumptions of \cref{sec:setting}, $\nu$ has variance one, so it is nondegenerate, has finite variance, and $X\in\cX$ almost surely. \Cref{prop:ep-lower} gives $R_m\gtrsim\ell^{-a}$, which is the first assertion of \cref{thm:endpoints}\,(i). \Cref{prop:ep-upper} gives $R_m\le\ell^{-b+o(1)}$. Taking logarithms in the two bounds,
+\[
+b-\frac{a\log\eta+\log C}{\log\ell}\le\frac{-\log R_m}{\log\ell}\le a+\frac{\log(1/c)}{\log\ell},
+\]
+so that
+\[
+b\le\liminf_{m\to\infty}\frac{-\log R_m}{\log\ell}\le\limsup_{m\to\infty}\frac{-\log R_m}{\log\ell}\le a .
+\]
+Thus if the exponent exists it lies in $[b,a]$. This proves \cref{thm:endpoints}\,(i). \hfill$\square$
+
+\begin{remark}[What is used]
+\label{rem:ep-used}
+The lower bound uses i.i.d.\ coordinates of nondegenerate law $\nu$ with weights $i^{-b}$, assuming their series converges almost surely in $\cX$. It allows infinite coordinate variance and any target-independent additive noise independent of the sites, including exact observations. The upper bound uses only $\E Z^2<\infty$: for an unstandardized law, replacing $1$ by $\E Z^2$ changes constants only. It uses no regularity of $\nu$; atoms, gaps and singular parts are allowed.
+\end{remark}
+
+\begin{remark}[Hilbert-valued outputs]
+\label{rem:ep-hilbert}
+Both bounds persist for a Hilbert output space $\cY$ with $\dim\cY\ge 1$, the target class being $\cY$-valued maps with $\|F\|_\infty\le B$ and $\|F(x)-F(x')\|_\cY\le L\|x-x'\|$. For the lower bound, fix a unit vector $e\in\cY$ and use the targets $f_\theta e$; since $\|y-\theta_jhe\|_\cY\ge|\langle y,e\rangle-\theta_jh|$, the proof of \cref{prop:ep-lower} applies verbatim.
+For the upper bound, assume $\E E_k=0$ and $\E\|E_k\|_\cY^2\le 1$. The coefficients $c_\alpha=\langle\tilde h,\psi_\alpha\rangle_\pi$ and $\widehat c_\alpha$ are $\cY$-valued, and $L^2$ norms are those of $L^2(\pi;\cY)$ or $L^2(\mu;\cY)$. Bessel's inequality in $L^2(\pi;\cY)$ and $\mathrm{Var}_i\tilde h\le 2L^2 i^{-\tau}$ give $\sum_{\alpha\in\mathcal I}\omega(\alpha)\|c_\alpha\|_{\cY}^2\le 2L^2(1+\log n)$. The approximation display of \cref{prop:ep-upper} follows with $c_\alpha^2$ replaced by $\|c_\alpha\|_{\cY}^2$. Since $\E[\|Y_k\|_\cY^2\mid X_k]\le B^2+\sigma^2$, one has $\E\|\widehat c_\alpha-\E\widehat c_\alpha\|_{\cY}^2\le m^{-1}\E\bigl[\|Y_1\|_{\cY}^2\varphi_\alpha(Z'_1)^2\bigr]\le(B^2+\sigma^2)/m$, and orthonormality of the scalar $\varphi_\alpha$ in $L^2(\nu^{\otimes n})$ gives $\E\|\widehat g-\Pi g_\star\|^2\le(B^2+\sigma^2)N_T/m$. The risk bound is unchanged.
+\end{remark}

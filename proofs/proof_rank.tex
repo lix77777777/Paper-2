@@ -1,0 +1,430 @@
+% proof_rank.tex -- proof of the upper and lower bounds of thm:rank.
+% The feature map enters only through lem:rank-phi, proved in sec:rank-phi-proof
+% (file proof_rank_phi.tex, input directly after this file).
+% Labels in this file carry the prefix "rank-" to avoid clashes with appendix.tex.
+
+\subsection{\texorpdfstring{Proof of \cref{thm:rank}}{Proof of the output-rank theorem}}
+\label{app:rank}
+
+This subsection proves both bounds of \cref{thm:rank}. The upper bound (\cref{sec:rank-upper}) rests on a weighted Hermite energy inequality whose dependence on the output rank comes from a rank-$N$ trace inequality (\cref{lem:rank-trace,lem:rank-energy}). The lower bound (\cref{sec:rank-lower}) uses a finite feature map, a Gaussian random output matrix, an anchored chaining estimate (\cref{lem:rank-anchor}), a measurable Lipschitz extension from good points (\cref{lem:rank-kirszbraun,lem:rank-measurable}), and a Bayes pairing argument (\cref{lem:rank-pairing}). The properties of the feature map are collected in \cref{lem:rank-phi}, which is proved in \cref{sec:rank-phi-proof} at the end of this subsection.
+
+\paragraph{Conventions.}
+Throughout, $\nu=\mathcal N(0,1)$, so $X=\sum_{i\ge1}i^{-b}Z_ie_i$ with $Z_i$ i.i.d.\ standard Gaussian. For $x\in\cX$ put $z_i(x)=i^{b}\langle x,e_i\rangle$, so that $Z_i=z_i(X)$, and $Z(x)=(z_i(x))_{i\ge1}$. Norms without subscript are Euclidean or Hilbert norms of vectors and operator norms of matrices and linear maps; $\|G\|_2$ is the norm of $G$ in $L^2(\mu;\cY)$. The output space $\cY$ has dimension $N\in\mathbb N\cup\{\infty\}$, and the noise satisfies only the assumptions of \cref{sec:setting}. Constants $c,C,C_1,\dots$ are positive and depend only on $(\tau,B,L,\sigma)$, unless an explicit dependence is indicated; they never depend on $m$, on $N$, or on the noise law.
+
+\paragraph{Reduction to large $m$.}
+An estimator may ignore its last observation, so $R_{m+1}(N)\le R_m(N)$. The zero estimator gives $R_m(N)\le B$. Suppose both bounds of \cref{thm:rank} are proved for $m\ge m_0$. For $3\le m<m_0$ one has $\ell\in[\log 3,\log m_0)$ and $\min\{N,\ell\}\ge1$, so $\ell^{-a}\sqrt{\min\{N,\ell\}}$ lies between $(\log m_0)^{-a}$ and $(\log 3)^{-a}(\log m_0)^{1/2}$, while $B\ge R_m(N)\ge R_{m_0}(N)\ge c(\log m_0)^{-a}$. Hence the two-sided bound extends to all $m\ge3$ after adjusting constants. It therefore suffices to treat $m\ge m_0$, with $m_0$ chosen large below.
+
+\subsubsection{The feature map}
+\label{sec:rank-phi}
+
+Fix an integer $n\ge1$ and put
+\[
+\begin{aligned}
+& s=s_n=(2n)^{-b}, \\
+& U(x)=\bigl(\langle x,e_{n+1}\rangle,\dots,\langle x,e_{2n}\rangle\bigr)\in\R^n .
+\end{aligned}
+\]
+Thus $U=U(X)$ is the input block with indices $n+1,\dots,2n$; it is a centered Gaussian vector with independent coordinates of variances $(n+i)^{-\tau}\in[s^2,1]$. The map $U:\cX\to\R^n$ is $1$-Lipschitz, being the orthogonal projection onto $\mathrm{span}\{e_{n+1},\dots,e_{2n}\}$ followed by an isometry.
+
+\begin{lemma}[Feature map]
+\label{lem:rank-phi}
+There is $n_\phi$, depending only on $\tau$, such that for every integer $n\ge n_\phi$ there exist $q\in\mathbb N$, a nonempty compact convex set $\Omega\subset\R^n$, and a map $\phi$, defined and continuously differentiable on an open neighborhood of $\Omega$ with values in $\R^q$, with the following properties. Let $\pi:\R^n\to\Omega$ be the metric projection onto $\Omega$ and
+\[
+\Sigma=\E\,\phi(\pi U)\phi(\pi U)^{\top}\in\R^{q\times q}.
+\]
+Then, for all $u,u'\in\Omega$,
+\begin{enumerate}
+\item[(a)] $\|\phi(u)\|\le1$;
+\item[(b)] $\|D\phi(u)\|\le s^{-1}$;
+\item[(c)] $\|D\phi(u)-D\phi(u')\|\le\sqrt3\,s^{-2}\|u-u'\|$;
+\item[(d)] $\operatorname{tr}\Sigma\ge 3/4$;
+\item[(e)] $\|\Sigma\|\le 2\cdot2^{-n/2}$.
+\end{enumerate}
+\end{lemma}
+
+\Cref{lem:rank-phi} is proved, with $n_\phi=1$, in \cref{sec:rank-phi-proof}. In the construction, $\Omega$ is a closed Euclidean ball and $\phi$ is a Gaussian-kernel feature map at scale $s$ of class $C^2$ with $\|D^2\phi\|\le\sqrt3\,s^{-2}$, so that (c) follows from convexity of $\Omega$ and the mean value inequality. Nothing beyond (a)--(e), compactness and convexity of $\Omega$, and continuity of $D\phi$ is used below. Two elementary consequences are recorded here. Since $\Omega$ is convex, (b) and the mean value inequality along segments give
+\begin{equation}
+\label{eq:rank-phi-lip}
+\|\phi(v)-\phi(v')\|\le s^{-1}\|v-v'\|,\qquad v,v'\in\Omega .
+\end{equation}
+The metric projection $\pi$ onto the closed convex set $\Omega$ is $1$-Lipschitz, so $x\mapsto\pi(U(x))$ is a $1$-Lipschitz map from $\cX$ to $\Omega$.
+
+\subsubsection{Upper bound}
+\label{sec:rank-upper}
+
+The Hermite expansion, the weights $q_i$, $w_i$, $|\alpha|_q$ and the index set $I_T$, and the coefficient estimator $\widehat F$ are those of \cref{sec:upper-full}. The sequence $(w_i)$ is nonincreasing and $w_i\le T^{-\tau}$. The elementary estimates $\sum_{i\le N}w_i\le C_1T^{-\tau}\min\{N,T\}$ and $\log|I_T|\le C_2T$, with $C_2=1+\log2+\tau+2^{\tau-1}/(\tau-1)$, are recorded in \cref{app:num-weights}. This subsection supplies the measure-theoretic details of the energy inequality.
+
+\begin{lemma}[Rank-$N$ trace inequality]
+\label{lem:rank-trace}
+Let $M$ be a positive semidefinite $p\times p$ matrix with $\|M\|\le\Lambda$ and $\operatorname{rank}M\le N$, and let $w_1\ge w_2\ge\dots\ge w_p\ge0$. Then $\sum_{i\le k}M_{ii}\le\Lambda\min\{k,N\}$ for every $k\le p$, and
+\[
+\sum_{i\le p}w_iM_{ii}\le\Lambda\sum_{i\le\min\{p,N\}}w_i .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $E_k$ be the coordinate projection onto the first $k$ coordinates. Ky Fan's maximum principle and $\operatorname{rank}M\le N$ give $S_k:=\sum_{i\le k}M_{ii}=\operatorname{tr}(E_kME_k)\le\Lambda\min\{k,N\}$. Abel summation against the nonincreasing weights $w_i$ (with $w_{p+1}=0$) yields
+\[
+\sum_{i\le p}w_iM_{ii}=\sum_{k\le p}(w_k-w_{k+1})S_k\le\Lambda\sum_{i\le\min\{p,N\}}w_i.
+\]
+\end{proof}
+
+\begin{lemma}[Energy inequality]
+\label{lem:rank-energy}
+For every $F\in\cF_{B,L}$ and every $T\ge2$,
+\[
+\begin{aligned}
+\sum_\alpha|\alpha|_q\,\|c_\alpha(F)\|^2 &\le L^2\sum_{i\le N}w_i \\
+&\le C_1L^2\,T^{-\tau}\min\{N,T\},
+\end{aligned}
+\]
+with $C_1$ depending only on $\tau$.
+\end{lemma}
+
+\begin{proof}
+\emph{Finite-dimensional reduction.} Fix $p\ge1$ and an orthonormal basis $(y_j)$ of $\cY$, and for finite $r\le N$ let $P_r$ be the orthogonal projection onto $\mathrm{span}\{y_1,\dots,y_r\}\cong\R^r$. For $\xi\in\R^p$ put
+\[
+F_p(\xi)=\E\,F\Bigl(\sum_{i\le p}\xi_ie_i+\sum_{i>p}i^{-b}Z_ie_i\Bigr),
+\]
+a Bochner integral of a bounded continuous map. The map $\xi\mapsto\sum_{i\le p}\xi_ie_i$ is an isometry, so $F_p$ is $L$-Lipschitz for the Euclidean norm, and $\|F_p\|\le B$. By independence of $(Z_i)_{i\le p}$ and $(Z_i)_{i>p}$ and Fubini's theorem, $F_p(X_{\le p})$, where $X_{\le p}=(\langle X,e_i\rangle)_{i\le p}=(i^{-b}Z_i)_{i\le p}$, is a version of $\E[F(X)\mid Z_1,\dots,Z_p]$. Hence $c_\alpha(F)=\E[F_p(X_{\le p})H_\alpha(Z)]$ whenever $\alpha$ is supported in $\{1,\dots,p\}$. Put $g=P_rF_p:\R^p\to\R^r$, which is $L$-Lipschitz, and $G(z)=g\bigl((i^{-b}z_i)_{i\le p}\bigr)$ for $z\in\R^p$. By Rademacher's theorem $g$ is differentiable almost everywhere with $\|Dg\|\le L$, and $\partial_iG(z)=i^{-b}Dg(x)e_i$ at $x=(i^{-b}z_i)_{i\le p}$, for almost every $z$.
+
+\emph{Integration by parts.} Fix $i\le p$ and $\beta\in\mathbb N_0^p$. For almost every value of the other coordinates, $t\mapsto G(z)|_{z_i=t}$ is Lipschitz, hence absolutely continuous, and grows at most linearly. Since $(h_k\gamma_1)'=-\sqrt{k+1}\,h_{k+1}\gamma_1$ for the Gaussian density $\gamma_1$, one-dimensional integration by parts, with vanishing boundary terms, and Fubini's theorem give
+\[
+\begin{aligned}
+& \E\bigl[\partial_iG(Z_{\le p})H_\beta(Z)\bigr] \\
+& =\sqrt{\beta_i+1}\,\E\bigl[G(Z_{\le p})H_{\beta+\mathbf 1_{\{i\}}}(Z)\bigr] \\
+& =\sqrt{\beta_i+1}\,P_rc_{\beta+\mathbf 1_{\{i\}}}(F),
+\end{aligned}
+\]
+where $Z_{\le p}=(Z_1,\dots,Z_p)$ and $\mathbf 1_{\{i\}}$ is the $i$-th unit multi-index (the indicator of $\{i\}$). The function $\partial_iG$ is bounded, and $(H_\beta)_{\beta\in\mathbb N_0^p}$ is an orthonormal basis of $L^2(\gamma_1^{\otimes p})$, so Parseval's identity yields
+\[
+\begin{aligned}
+& \E\|\partial_iG(Z_{\le p})\|^2=\sum_{\beta}(\beta_i+1)\|P_rc_{\beta+\mathbf 1_{\{i\}}}(F)\|^2 \\
+& =\sum_{\alpha\subset[p]}\alpha_i\|P_rc_\alpha(F)\|^2 ,
+\end{aligned}
+\]
+where $\alpha\subset[p]$ means that $\alpha$ is supported in $\{1,\dots,p\}$.
+
+\emph{Trace inequality.} Multiply by $q_i$ and sum over $i\le p$. With $M(x)=Dg(x)^{\top}Dg(x)$, a positive semidefinite $p\times p$ matrix with $\|M\|\le L^2$ and rank at most $r\le N$,
+\[
+\begin{aligned}
+& \sum_{\alpha\subset[p]}|\alpha|_q\|P_rc_\alpha(F)\|^2 \\
+& =\E\sum_{i\le p}w_i\|Dg(X_{\le p})e_i\|^2 \\
+& =\E\sum_{i\le p}w_iM(X_{\le p})_{ii} \\
+& \le L^2\sum_{i\le N}w_i ,
+\end{aligned}
+\]
+by \cref{lem:rank-trace}, since $(w_i)$ is nonincreasing. The output dimension enters only through the rank of $Dg$.
+
+\emph{Limits.} The left-hand side is nondecreasing in $p$ and in $r$, and $\|P_rc_\alpha\|^2\uparrow\|c_\alpha\|^2$ as $r\uparrow N$. Monotone convergence proves the first inequality.
+
+\emph{Sum of the weights.} An elementary comparison with an integral, recorded in \cref{app:num-weights}, yields $\sum_{i\le N}w_i\le C_1T^{-\tau}\min\{N,T\}$ with $C_1$ depending only on $\tau$.
+\end{proof}
+
+\paragraph{Estimator.}
+Define $\widehat c_\alpha$ and $\widehat F$ as in \cref{sec:upper-full}. Let $F\in\cF_{B,L}$. The summands of $\widehat c_\alpha$ are i.i.d.\ with mean $c_\alpha(F)$, because the noise is centered and independent of the inputs. Moreover $\E\|Y_1\|^2H_\alpha(Z(X_1))^2=\E\|F(X_1)\|^2H_\alpha^2+\sigma^2\E\|E_1\|^2\le B^2+\sigma^2$, since the cross term vanishes by independence and $\E H_\alpha^2=1$. Thus $\E\|\widehat c_\alpha-c_\alpha(F)\|^2\le(B^2+\sigma^2)/m$. The counting bound $\log|I_T|\le C_2T$ is recorded in \cref{app:num-weights}. By Parseval, the definition of $I_T$, and \cref{lem:rank-energy},
+\[
+\begin{aligned}
+& \E\|\widehat F-F\|_2^2 \\
+& =\sum_{\alpha\in I_T}\E\|\widehat c_\alpha-c_\alpha(F)\|^2 \\
+&\qquad +\sum_{\alpha\notin I_T}\|c_\alpha(F)\|^2 \\
+& \le\frac{(B^2+\sigma^2)e^{C_2T}}{m}+C_1L^2\,T^{-1-\tau}\min\{N,T\}.
+\end{aligned}
+\]
+Take $T=\ell/(2C_2)$, which is at least $2$ for $m\ge m_0$. Then $e^{C_2T}/m=e^{-\ell/2}\le C\ell^{-2a}$, $T^{-1-\tau}=(2C_2)^{2a}\ell^{-2a}$ and $\min\{N,T\}\le\min\{N,\ell\}$, while $\min\{N,\ell\}\ge1$. By Jensen's inequality,
+\begin{equation}
+\label{eq:rank-upper}
+\begin{aligned}
+R_m(N) &\le\sup_{F\in\cF_{B,L}}\bigl(\E\|\widehat F-F\|_2^2\bigr)^{1/2} \\
+&\le C\,\ell^{-a}\sqrt{\min\{N,\ell\}},
+\end{aligned}
+\end{equation}
+uniformly in $N\in\mathbb N\cup\{\infty\}$ and in every noise law satisfying the assumptions of \cref{sec:setting}.
+
+\subsubsection{Lower bound: random features and the anchored estimate}
+\label{sec:rank-lower}
+
+Fix $n\ge n_\phi$ and let $q,\Omega,\phi,\pi,\Sigma$ be as in \cref{lem:rank-phi}. Put
+\[
+N_*=\min\{N,n\},\qquad \kappa=\sqrt{1+n/N_*}.
+\]
+Fix orthonormal vectors $y_1,\dots,y_{N_*}\in\cY$ and the isometry $\iota:\R^{N_*}\to\cY$, $\iota(\xi)=\sum_{j}\xi_jy_j$. Targets with values in $\iota(\R^{N_*})$ belong to $\cF_{B,L}$, and the observations are still corrupted by the noise of the model in $\cY$; nothing below depends on the noise law. Let $A$ be a random $N_*\times q$ matrix with independent $N(0,1/N_*)$ entries, independent of the inputs and of the noise. For a fixed matrix $\Gamma\in\R^{N_*\times q}$ the variable $\langle A,\Gamma\rangle_{\mathrm{HS}}$ is centered Gaussian with variance $\|\Gamma\|_{\mathrm{HS}}^2/N_*$; in particular $\langle w,Ax\rangle=\langle A,wx^{\top}\rangle_{\mathrm{HS}}$ has variance $\|w\|^2\|x\|^2/N_*$. For every orthogonal $O\in\R^{q\times q}$, the matrix $AO$ has the law of $A$, since its rows are again independent $N(0,I_q/N_*)$ vectors.
+
+\paragraph{A chaining bound.}
+The following form of Dudley's argument is used twice. Let $(\Theta,\rho)$ be a metric space and $(X_\theta)_{\theta\in\Theta}$ a centered Gaussian process with continuous sample paths. Assume that $\operatorname{sd}(X_\theta)\le\sigma_0$ and $\operatorname{sd}(X_\theta-X_{\theta'})\le\sigma_1\rho(\theta,\theta')$, where $\operatorname{sd}$ is the standard deviation, and that for every $j\ge0$ there is a $2^{-j}$-net $\mathcal N_j\subset\Theta$ with $\log|\mathcal N_j|\le\Gamma(j+1)$, for some $\Gamma\ge1$. Then, for every $t\ge0$,
+\begin{equation}
+\label{eq:rank-chain}
+\Pr\Bigl\{\sup_{\theta\in\Theta}X_\theta>C_{\mathrm{ch}}(\sigma_0+\sigma_1)\sqrt{\Gamma+t}\Bigr\}\le2e^{-t},
+\end{equation}
+with an absolute constant $C_{\mathrm{ch}}$. Indeed, let $\pi_j\theta\in\mathcal N_j$ satisfy $\rho(\theta,\pi_j\theta)\le2^{-j}$. Then $\rho(\pi_j\theta,\pi_{j+1}\theta)\le\tfrac32 2^{-j}$, and continuity of the paths gives $X_\theta=X_{\pi_0\theta}+\sum_{j\ge0}(X_{\pi_{j+1}\theta}-X_{\pi_j\theta})$. A centered Gaussian variable $g$ with $\operatorname{sd}(g)\le\varsigma$ satisfies $\Pr\{g>\varsigma\sqrt{2x}\}\le e^{-x}$. A union bound over $\mathcal N_0$ at level $x=\Gamma+t$, and over the at most $e^{\Gamma(2j+3)}$ pairs in $\mathcal N_j\times\mathcal N_{j+1}$ at level $x=\Gamma(2j+3)+t+j+1$, shows that, outside an event of probability at most $e^{-t}+\sum_{j\ge0}e^{-t-j-1}\le2e^{-t}$,
+\[
+\begin{aligned}
+\sup_\theta X_\theta &\le\sigma_0\sqrt{2(\Gamma+t)} \\
+&\qquad +\sum_{j\ge0}\tfrac32\sigma_12^{-j}\sqrt{2(2j+3)(\Gamma+t+1)} .
+\end{aligned}
+\]
+Since $\Gamma\ge1$ and $\sum_j2^{-j}\sqrt{2j+3}<\infty$, this is \eqref{eq:rank-chain}. Nets are taken from the volumetric bound: a maximal $\varepsilon$-separated subset of a set contained in a Euclidean ball of radius $R$ in $\R^d$ is an $\varepsilon$-net of that set with at most $(1+2R/\varepsilon)^d$ points.
+
+\begin{lemma}[Anchored Lipschitz estimate]
+\label{lem:rank-anchor}
+For $u\in\Omega$ put
+\[
+\Lambda_A(u)=\sup_{v\in\Omega\setminus\{u\}}\frac{\|A\phi(v)-A\phi(u)\|}{\|v-u\|}.
+\]
+There is an absolute constant $K$ such that, for every $n\ge\max\{n_\phi,2\}$, every $N$, and every fixed $u\in\Omega$,
+\begin{equation}
+\label{eq:rank-anchor}
+\Pr\bigl\{\Lambda_A(u)>K\kappa/s\bigr\}\le e^{-20n}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The supremum defining $\Lambda_A(u)$ may be taken over a countable dense subset of $\Omega$, so it is a random variable.
+
+\emph{Local part.} Let $v\in\Omega$ with $0<\|v-u\|\le s$. The segment $[u,v]$ lies in $\Omega\cap\overline B(u,s)$ by convexity, so the mean value inequality gives $\|A\phi(v)-A\phi(u)\|\le\sup_{z\in\Omega\cap\overline B(u,s)}\|AD\phi(z)\|\,\|v-u\|$. On $\Theta_0=(\Omega\cap\overline B(u,s))\times S^{n-1}\times S^{N_*-1}$ consider
+\[
+\begin{aligned}
+& X_{(z,v,w)}=s\langle w,AD\phi(z)v\rangle, \\
+& \rho\bigl((z,v,w),(z',v',w')\bigr) \\
+& =\|z-z'\|/s+\|v-v'\|+\|w-w'\|,
+\end{aligned}
+\]
+so that $\sup_{\Theta_0}X=s\sup_z\|AD\phi(z)\|$. The paths are continuous because $D\phi$ is. Put $x=D\phi(z)v$ and $x'=D\phi(z')v'$. By \cref{lem:rank-phi}(b), $\operatorname{sd}(X_\theta)\le s\|x\|/\sqrt{N_*}\le N_*^{-1/2}$. By \cref{lem:rank-phi}(b),(c), $\|x-x'\|\le\sqrt3s^{-2}\|z-z'\|+s^{-1}\|v-v'\|$, hence
+\[
+\begin{aligned}
+& \operatorname{sd}(X_\theta-X_{\theta'})=\frac{s\,\|wx^{\top}-w'x'^{\top}\|_{\mathrm{HS}}}{\sqrt{N_*}} \\
+& \le\frac{s\|w-w'\|\|x\|+s\|x-x'\|}{\sqrt{N_*}} \\
+& \le\frac{\sqrt3\,\rho(\theta,\theta')}{\sqrt{N_*}} .
+\end{aligned}
+\]
+Taking in each factor an $\varepsilon$-net with $\varepsilon=2^{-j}/3$ (in the metric $\|\cdot\|/s$ for the first factor, which lies in a ball of radius $1$ for that metric) yields $2^{-j}$-nets with $\log|\mathcal N_j|\le(2n+N_*)\log(7\cdot2^j)\le4(n+N_*)(j+1)$. By \eqref{eq:rank-chain} with $t=21n$, outside an event of probability at most $2e^{-21n}$,
+\[
+\begin{aligned}
+& \sup_{z\in\Omega\cap\overline B(u,s)}\|AD\phi(z)\|\le\frac{C_{\mathrm{ch}}(1+\sqrt3)}{s\sqrt{N_*}}\sqrt{4(n+N_*)+21n} \\
+& \le\frac{K_{\mathrm{loc}}\kappa}{s},
+\end{aligned}
+\]
+with $K_{\mathrm{loc}}=5C_{\mathrm{ch}}(1+\sqrt3)$, since $(n+N_*)/N_*=\kappa^2$.
+
+\emph{Shells.} Let $r\ge1$ and let $v\in\Omega$ with $2^{r-1}s<\|v-u\|\le2^rs$. On $\Theta_r=(\Omega\cap\overline B(u,2^rs))\times S^{N_*-1}$ consider
+\[
+\begin{aligned}
+& Y_{(v,w)}=\langle w,A(\phi(v)-\phi(u))\rangle, \\
+& \rho_r\bigl((v,w),(v',w')\bigr)=\|v-v'\|/s+\|w-w'\|,
+\end{aligned}
+\]
+so that $\|A\phi(v)-A\phi(u)\|=\sup_wY_{(v,w)}$. By \cref{lem:rank-phi}(a), $\|\phi(v)-\phi(u)\|\le2$, so $\operatorname{sd}(Y_\theta)\le2N_*^{-1/2}$. By \eqref{eq:rank-phi-lip},
+\[
+\begin{aligned}
+\operatorname{sd}(Y_\theta-Y_{\theta'}) &\le\frac{2\|w-w'\|+\|\phi(v)-\phi(v')\|}{\sqrt{N_*}} \\
+&\le\frac{2\rho_r(\theta,\theta')}{\sqrt{N_*}} .
+\end{aligned}
+\]
+Nets with $\varepsilon=2^{-j}/2$ in each factor have at most $(1+2^{r+j+2})^n(1+4\cdot2^j)^{N_*}$ points, so $\log|\mathcal N_j|\le(r+j+3)n+(j+3)N_*\le\Gamma_r(j+1)$ with $\Gamma_r=3(n(r+1)+N_*)$. By \eqref{eq:rank-chain} with $t=30n+r$, outside an event of probability at most $2e^{-30n-r}$, every such $v$ satisfies
+\[
+\begin{aligned}
+& \frac{\|A\phi(v)-A\phi(u)\|}{\|v-u\|}\le\frac{4C_{\mathrm{ch}}\sqrt{\Gamma_r+30n+r}}{2^{r-1}s\sqrt{N_*}} \\
+& \le\frac{4C_{\mathrm{ch}}\sqrt{3(r+32)}}{2^{r-1}}\cdot\frac{\kappa}{s} \\
+& \le\frac{K_{\mathrm{sh}}\kappa}{s},
+\end{aligned}
+\]
+where $\Gamma_r+30n+r\le3(r+32)(n+N_*)$ was used, and $K_{\mathrm{sh}}=\sup_{r\ge1}2^{3-r}C_{\mathrm{ch}}\sqrt{3(r+32)}<\infty$.
+
+\emph{Conclusion.} The shells $r\ge1$ and the ball $\overline B(u,s)$ cover $\Omega\setminus\{u\}$. With $K=\max\{K_{\mathrm{loc}},K_{\mathrm{sh}}\}$ the failure probability is at most $2e^{-21n}+\sum_{r\ge1}2e^{-30n-r}\le4e^{-21n}\le e^{-20n}$ for $n\ge2$.
+\end{proof}
+
+\subsubsection{Lower bound: good points and a measurable Lipschitz extension}
+\label{sec:rank-extension}
+
+Put
+\[
+\begin{aligned}
+& h=\frac{Ls}{K\kappa}, \\
+& G_A=\bigl\{u\in\Omega:\ \Lambda_A(u) \\
+& \le K\kappa/s,\ h\|A\phi(u)\| \\
+& \le B\bigr\}, \\
+& \mathcal G=\bigl\{(A,u)\in\R^{N_*\times q}\times\Omega:\ u\in G_A\bigr\}.
+\end{aligned}
+\]
+Points of $G_A$ are called good for $A$.
+
+\begin{lemma}[Good points]
+\label{lem:rank-good}
+\begin{enumerate}
+\item[(i)] $\mathcal G$ is closed; in particular each $G_A$ is compact.
+\item[(ii)] For every $A$ and all $u,u'\in G_A$, $\|hA\phi(u)-hA\phi(u')\|\le L\|u-u'\|$ and $\|hA\phi(u)\|\le B$.
+\item[(iii)] There is $n_1$, depending only on $(\tau,B,L)$, such that for $n\ge\max\{n_\phi,n_1,2\}$,
+\[
+\sup_{u\in\Omega}\Pr_A\{u\notin G_A\}\le\delta:=2e^{-20n}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $(A_k,u_k)\to(A,u)$ with $\Lambda_{A_k}(u_k)\le K\kappa/s$. For $v\in\Omega\setminus\{u\}$, eventually $v\ne u_k$ and $\|A_k\phi(v)-A_k\phi(u_k)\|\le(K\kappa/s)\|v-u_k\|$; letting $k\to\infty$ gives the same inequality at $(A,u)$. Thus $(A,u)\mapsto\Lambda_A(u)$ is lower semicontinuous, and $(A,u)\mapsto h\|A\phi(u)\|$ is continuous, so $\mathcal G$ is closed. (ii) For $u,u'\in G_A$, the definition of $\Lambda_A(u)$ gives $h\|A\phi(u)-A\phi(u')\|\le hK\kappa s^{-1}\|u-u'\|=L\|u-u'\|$. (iii) By \cref{lem:rank-anchor}, $\Pr\{\Lambda_A(u)>K\kappa/s\}\le e^{-20n}$. The vector $A\phi(u)$ is centered Gaussian in $\R^{N_*}$ with covariance $\|\phi(u)\|^2N_*^{-1}I$, so $\|A\phi(u)\|^2$ has the law of $\|\phi(u)\|^2\chi^2/N_*$ with $\chi^2\sim\chi^2_{N_*}$, and $\E e^{\chi^2/4}=2^{N_*/2}$. By \cref{lem:rank-phi}(a) and the exponential Markov inequality,
+\[
+\begin{aligned}
+& \Pr\{h\|A\phi(u)\|>B\}\le2^{N_*/2}\exp\Bigl(-\frac{N_*B^2}{4h^2}\Bigr), \\
+& \frac{N_*}{h^2}=\frac{K^2(N_*+n)(2n)^{\tau}}{L^2}.
+\end{aligned}
+\]
+Let $n_1$ satisfy $B^2K^2(2n_1)^\tau\ge84L^2$. For $n\ge n_1$ the exponent is at least $21(N_*+n)$, and the bound is at most $e^{N_*-21N_*-21n}\le e^{-20n}$.
+\end{proof}
+
+\begin{lemma}[Kirszbraun extension by one point]
+\label{lem:rank-kirszbraun}
+Let $S\subset\R^n$ be nonempty, let $g:S\to\R^p$ be $L$-Lipschitz, and let $x\in\R^n$. Then
+\[
+\mathcal K(x)=\bigcap_{x'\in S}\overline B\bigl(g(x'),L\|x-x'\|\bigr)
+\]
+is a nonempty compact convex set, and for every $y\in\mathcal K(x)$ the extension of $g$ to $S\cup\{x\}$ by $g(x)=y$ is $L$-Lipschitz. If $x\in S$, then $\mathcal K(x)=\{g(x)\}$.
+\end{lemma}
+
+\begin{proof}
+Replacing $g$ by $g/L$, assume $L=1$. The last two assertions and convexity are immediate from the definition. Consider first finitely many sites $x_1,\dots,x_k\in S$ with values $y_i=g(x_i)$, and minimize
+\[
+\Psi(y)=\max_{i\le k}\bigl(\|y-y_i\|^2-\|x-x_i\|^2\bigr)
+\]
+over $y\in\R^p$. The function $\Psi$ is continuous and tends to infinity with $\|y\|$, so it has a minimizer $y_*$. Let $I$ be the set of indices active at $y_*$. If $y_*\notin\operatorname{conv}\{y_i:i\in I\}$, a unit separating vector $e$ with $\|e\|=1$ satisfies $\langle e,y_i-y_*\rangle>0$ for $i\in I$. For small $\varepsilon>0$, $\|y_*+\varepsilon e-y_i\|^2=\|y_*-y_i\|^2-2\varepsilon\langle e,y_i-y_*\rangle+\varepsilon^2$ decreases for $i\in I$, while the inactive terms stay below $\Psi(y_*)$ by continuity; thus $\Psi(y_*+\varepsilon e)<\Psi(y_*)$, a contradiction. Hence $y_*=\sum_ia_iy_i$ with $a_i\ge0$, $\sum_ia_i=1$, and $a_i=0$ for $i\notin I$, so that
+\[
+\Psi(y_*)=\sum_ia_i\bigl(\|y_*-y_i\|^2-\|x-x_i\|^2\bigr).
+\]
+For any points $z_i$, $\bar z=\sum_ia_iz_i$, and any $z$, one has $\sum_ia_i\|z-z_i\|^2=\|z-\bar z\|^2+\frac12\sum_{i,j}a_ia_j\|z_i-z_j\|^2$. Applying this to $(y_i)$ at $z=y_*=\bar y$ and to $(x_i)$ at $z=x$,
+\[
+\begin{aligned}
+& \Psi(y_*)=\frac12\sum_{i,j}a_ia_j\bigl(\|y_i-y_j\|^2-\|x_i-x_j\|^2\bigr) \\
+& \qquad-\Bigl\|x-\sum_ia_ix_i\Bigr\|^2 \\
+& \le-\Bigl\|x-\sum_ia_ix_i\Bigr\|^2 \\
+& \le0,
+\end{aligned}
+\]
+because $g$ is $1$-Lipschitz. Thus $y_*$ lies in every ball $\overline B(y_i,\|x-x_i\|)$, $i\le k$. The closed balls defining $\mathcal K(x)$ are compact and, by the finite case, have the finite intersection property; hence $\mathcal K(x)\neq\varnothing$.
+\end{proof}
+
+\begin{lemma}[Measurable admissible extension]
+\label{lem:rank-measurable}
+Let $n\ge\max\{n_\phi,n_1,2\}$ and put $H_A(x)=h\,\iota A\phi(\pi U(x))$. There is a Borel map $(A,x)\mapsto F_A(x)$ from $\R^{N_*\times q}\times\cX$ to $\cY$ such that, for every $A$, $F_A\in\cF_{B,L}$, $F_A$ takes values in $\iota(\R^{N_*})$, and $F_A(x)=H_A(x)$ whenever $\pi U(x)\in G_A$.
+\end{lemma}
+
+\begin{proof}
+\emph{Recursive construction.} The set $\mathcal A=\{A:G_A\neq\varnothing\}$ is the projection of the closed set $\mathcal G$ along the compact factor $\Omega$, hence closed, and in particular Polish. For $A\notin\mathcal A$ put $F_A=0$. Fix a dense sequence $(\xi_k)_{k\ge1}$ in $\Omega$. For $A\in\mathcal A$ put $S_0(A)=G_A$ and $g_{0,A}=hA\phi|_{G_A}$, which is $L$-Lipschitz by \cref{lem:rank-good}(ii). Recursively, for $k\ge1$ let $S_k(A)=S_{k-1}(A)\cup\{\xi_k\}$, let
+\[
+K_k(A)=\bigcap_{u\in S_{k-1}(A)}\overline B\bigl(g_{k-1,A}(u),L\|\xi_k-u\|\bigr),
+\]
+let $y_k(A)$ be the unique point of minimal norm in the nonempty compact convex set $K_k(A)$ (\cref{lem:rank-kirszbraun}), and extend $g_{k-1,A}$ to $g_{k,A}$ on $S_k(A)$ by $g_{k,A}(\xi_k)=y_k(A)$. This is consistent when $\xi_k\in S_{k-1}(A)$, and every $g_{k,A}$ is $L$-Lipschitz. The union $g_{\infty,A}$ is $L$-Lipschitz on the dense set $S_\infty(A)=G_A\cup\{\xi_k:k\ge1\}$ and has a unique $L$-Lipschitz extension $\widetilde g_A:\Omega\to\R^{N_*}$, with $\widetilde g_A=hA\phi$ on $G_A$.
+
+\emph{Borel measurability of $y_k$.} Assume $y_1,\dots,y_{k-1}$ are Borel on $\mathcal A$. The graph $\mathcal K_k=\{(A,y)\in\mathcal A\times\R^{N_*}:y\in K_k(A)\}$ equals $\mathcal K_k^0\cap\bigcap_{j<k}\{(A,y):\|y-y_j(A)\|\le L\|\xi_k-\xi_j\|\}$, where
+\[
+\begin{aligned}
+& \mathcal K_k^0=\bigl\{(A,y)\in\mathcal A\times\R^{N_*}:\ \|y-hA\phi(u)\| \\
+& \le L\|\xi_k-u\|\ \text{for all }u\in G_A\bigr\}.
+\end{aligned}
+\]
+The complement of $\mathcal K_k^0$ in $\mathcal A\times\R^{N_*}$ is the projection of
+\[
+\begin{aligned}
+\mathcal O_k &=\bigl\{(A,y,u):\ (A,u)\in\mathcal G,\\
+&\qquad \|y-hA\phi(u)\|>L\|\xi_k-u\|\bigr\},
+\end{aligned}
+\]
+the intersection of a closed and an open subset of a Euclidean space. Such a set is $\sigma$-compact, so its continuous image is $\sigma$-compact, hence $F_\sigma$. Thus $\mathcal K_k^0$ is a $G_\delta$ subset of $\mathcal A\times\R^{N_*}$ (it need not be closed, since additional good points may appear at the limiting matrix and impose constraints that are absent along the approximating sequence), and $\mathcal K_k$ is Borel with compact sections $K_k(A)$. For $c\in\R$,
+\[
+\begin{aligned}
+& \{A\in\mathcal A:\ \min_{y\in K_k(A)}\|y\|<c\} \\
+& =\operatorname{proj}_{\mathcal A}\bigl(\mathcal K_k\cap\{(A,y):\|y\|<c\}\bigr),
+\end{aligned}
+\]
+and the set on the right is Borel with $\sigma$-compact sections. By the Arsenin--Kunugui theorem \citep[Theorem~35.46]{kechris95}, the projection of a Borel set with $\sigma$-compact sections is Borel, and such a set admits a Borel uniformization. Hence the value function $v_k(A)=\min_{K_k(A)}\|y\|$ is Borel, and the graph $\{(A,y)\in\mathcal K_k:\|y\|\le v_k(A)\}$ of $y_k$ is Borel. Its sections are singletons, so its Borel uniformization is $y_k$ itself; equivalently, a map between Polish spaces with Borel graph is Borel (ibid., Theorem~14.12). By induction, every $y_k$ is Borel.
+
+\emph{Joint measurability.} For each $u\in\Omega$ fix, independently of $A$, indices $k_j(u)$ with $\xi_{k_j(u)}\to u$. Then $\widetilde g_A(u)=\lim_jy_{k_j(u)}(A)$, so $A\mapsto\widetilde g_A(u)$ is Borel on $\mathcal A$ for every $u$, while $u\mapsto\widetilde g_A(u)$ is continuous for every $A$. A map that is Borel in one variable and continuous in a variable ranging over a separable metric space is jointly Borel (Carath\'eodory), so $(A,u)\mapsto\widetilde g_A(u)$ is Borel on $\mathcal A\times\Omega$.
+
+\emph{Admissibility.} Let $P_B$ be the metric projection of $\R^{N_*}$ onto the closed ball of radius $B$; it is $1$-Lipschitz and fixes that ball. For $A\in\mathcal A$ put $F_A(x)=\iota\bigl(P_B\widetilde g_A(\pi U(x))\bigr)$. Since $x\mapsto\pi U(x)$ is $1$-Lipschitz, $\widetilde g_A$ is $L$-Lipschitz and $\iota$ is an isometry, $F_A$ is $L$-Lipschitz with $\|F_A\|\le B$, so $F_A\in\cF_{B,L}$. If $\pi U(x)\in G_A$, then $\widetilde g_A(\pi U(x))=hA\phi(\pi U(x))$ has norm at most $B$ by \cref{lem:rank-good}(ii), so $F_A(x)=H_A(x)$. Joint Borel measurability of $(A,x)\mapsto F_A(x)$ follows from that of $\widetilde g_A(u)$, continuity of $\pi U$, $P_B$ and $\iota$, and closedness of $\mathcal A$.
+\end{proof}
+
+Borel measurability is more than what is used: universal measurability of $(A,x)\mapsto F_A(x)$ already suffices for the applications of Tonelli's theorem below and for the Bayes risk to be defined. The law of $A$ thus induces a prior on $\cF_{B,L}$, supported on maps with values in $\iota(\R^{N_*})$.
+
+\begin{lemma}[Closeness to the linear feature model]
+\label{lem:rank-close}
+Under the hypotheses of \cref{lem:rank-measurable},
+\[
+\E_A\|F_A-H_A\|_2\le\sqrt5\,(B+h)\,\delta^{1/4}.
+\]
+\end{lemma}
+
+\begin{proof}
+If $\pi U(x)\in G_A$ then $F_A(x)=H_A(x)$; otherwise $\|F_A(x)-H_A(x)\|\le B+h\|A\phi(\pi U(x))\|$. The set $\{(A,u):u\notin G_A\}$ is open by \cref{lem:rank-good}(i). By Tonelli's theorem and the Cauchy--Schwarz inequality,
+\[
+\begin{aligned}
+& \E_A\|F_A-H_A\|_2^2 \\
+& \le\sup_{u\in\Omega}\Pr_A\{u\notin G_A\}^{1/2}
+\bigl(\E_A(B+h\|A\phi(u)\|)^4\bigr)^{1/2}.
+\end{aligned}
+\]
+As in the proof of \cref{lem:rank-good}(iii), $\E\|A\phi(u)\|^4=\|\phi(u)\|^4(N_*^2+2N_*)/N_*^2\le3$. With $(x+y)^4\le8(x^4+y^4)$ and \cref{lem:rank-good}(iii), the right-hand side is at most $\delta^{1/2}(8B^4+24h^4)^{1/2}\le5(B+h)^2\delta^{1/2}$. Jensen's inequality completes the proof.
+\end{proof}
+
+\subsubsection{Lower bound: Bayes pairing}
+\label{sec:rank-pairing}
+
+\begin{lemma}[Bayes pairing]
+\label{lem:rank-pairing}
+Let $n\ge\max\{n_\phi,n_1,2\}$ and $m\,2^{3-n/2}\le1$. Then every estimator $\widehat F$ satisfies, for every noise law,
+\[
+\sup_{F\in\cF_{B,L}}\E\|\widehat F-F\|_2\ \ge\ \frac{h}{\sqrt6}-\sqrt5\,(B+h)\,\delta^{1/4}-2Bm\delta .
+\]
+\end{lemma}
+
+\begin{proof}
+Draw the target $F_A$ of \cref{lem:rank-measurable}, with $A$ independent of the inputs and of the noise. Since the minimax risk dominates the Bayes risk, and by Tonelli's theorem, it suffices to prove the bound for the Bayes risk conditionally on arbitrary fixed inputs $x_1,\dots,x_m$. Put $u_j=\pi U(x_j)$, let $P$ be the orthogonal projection of $\R^q$ onto $\mathrm{span}\{\phi(u_1),\dots,\phi(u_m)\}$, and let $J=2P-I$, a symmetric orthogonal matrix. Then $J\phi(u_j)=\phi(u_j)$, so $H_{AJ}(x_j)=H_A(x_j)$ for every $j$ and every $A$, and $AJ$ has the law of $A$.
+
+\emph{Agreement at the sampled inputs.} Let $\mathcal E$ be the event that every $u_j$ is good for both $A$ and $AJ$. By \cref{lem:rank-good}(iii), applied to $A$ and to $AJ$, $\Pr_A(\mathcal E^c)\le2m\delta$. On $\mathcal E$, \cref{lem:rank-measurable} gives $F_A(x_j)=H_A(x_j)=H_{AJ}(x_j)=F_{AJ}(x_j)$ for all $j$.
+
+\emph{Separation.} One has $H_A-H_{AJ}=2h\,\iota A(I-P)\phi(\pi U(\cdot))$, so $\|H_A-H_{AJ}\|_2=2hW$ with $W^2=\operatorname{tr}(AMA^{\top})$ and $M=(I-P)\Sigma(I-P)$. Write $M=\sum_r\mu_rf_rf_r^{\top}$ with $\mu_r\ge0$ and orthonormal $f_r$. The vectors $Af_r$ are independent $N(0,I/N_*)$, so $W^2=\sum_r\mu_r\|Af_r\|^2$ with independent $\|Af_r\|^2\sim\chi^2_{N_*}/N_*$. Hence, with $t=\operatorname{tr}M=\operatorname{tr}((I-P)\Sigma)$,
+\[
+\E W^2=t,\qquad \E W^4=t^2+\frac2{N_*}\sum_r\mu_r^2\le3t^2 .
+\]
+Since $P\Sigma P$ is positive semidefinite of rank at most $m$, \cref{lem:rank-phi}(d),(e) give $t=\operatorname{tr}\Sigma-\operatorname{tr}(P\Sigma P)\ge\frac34-2m\,2^{-n/2}\ge\frac12$. H\"older's inequality $\E W^2\le(\E W)^{2/3}(\E W^4)^{1/3}$ yields $\E W\ge(\E W^2)^{3/2}(\E W^4)^{-1/2}\ge\sqrt{t/3}\ge1/\sqrt6$. Therefore $\E_A\|H_A-H_{AJ}\|_2\ge2h/\sqrt6$, and by the triangle inequality and \cref{lem:rank-close}, applied to $A$ and to $AJ$,
+\[
+\E_A\|F_A-F_{AJ}\|_2\ge\frac{2h}{\sqrt6}-2\sqrt5\,(B+h)\,\delta^{1/4}.
+\]
+
+\emph{Pairing.} Fix a realization of the noise $(E_j)$, independent of $A$, and write $\mathbf D(A)=(x_j,F_A(x_j)+\sigma E_j)_{j\le m}$ for the data generated by the target $F_A$. Since $AJ$ has the law of $A$,
+\[
+\begin{aligned}
+& \E_A\|\widehat F(\mathbf D(A))-F_A\|_2 \\
+& =\tfrac12\E_A\Bigl(\|\widehat F(\mathbf D(A))-F_A\|_2
++\|\widehat F(\mathbf D(AJ))-F_{AJ}\|_2\Bigr).
+\end{aligned}
+\]
+On $\mathcal E$ the data coincide, $\mathbf D(A)=\mathbf D(AJ)$, so the sum in parentheses is at least $\|F_A-F_{AJ}\|_2$ by the triangle inequality. On $\mathcal E^c$ the sum is nonnegative, while $\|F_A-F_{AJ}\|_2\le2B$. Hence the sum is at least $\|F_A-F_{AJ}\|_2-2B\mathbf 1_{\mathcal E^c}$, and
+\[
+\E_A\|\widehat F(\mathbf D(A))-F_A\|_2\ge\frac h{\sqrt6}-\sqrt5\,(B+h)\,\delta^{1/4}-2Bm\delta .
+\]
+Integrating over the noise, and then over the inputs, gives the claim. The argument uses neither the law of the noise nor its independence of the inputs.
+\end{proof}
+
+\subsubsection{Conclusion}
+\label{sec:rank-conclusion}
+
+Let $m\ge m_0$ and $n=\lceil4\ell\rceil$, so that $\ell\le n\le5\ell$. For $m_0$ large, $n\ge\max\{n_\phi,n_1,2\}$ and $m\,2^{3-n/2}\le8m^{1-2\log2}\le1$. Since $m=e^\ell\le e^n$, the error terms of \cref{lem:rank-pairing} satisfy
+\[
+\sqrt5\,(B+h)\,\delta^{1/4}+2Bm\delta\le C\,(B+L)\,e^{-5n},
+\]
+using $h\le Ls/K\le L/K$. On the other hand, $N_*\le n$ gives $N_*/(N_*+n)\ge N_*/(2n)$, hence
+\[
+\begin{aligned}
+h &=\frac LK(2n)^{-b}\sqrt{\frac{N_*}{N_*+n}} \\
+&\ge\frac{L}{2^aK}\,n^{-a}\sqrt{N_*} \\
+&\ge\frac{L}{2^aK}\,n^{-a}.
+\end{aligned}
+\]
+The error terms decay exponentially in $n$, so for $m_0$ large they are at most $h/(2\sqrt6)$, and \cref{lem:rank-pairing} gives $R_m(N)\ge h/(2\sqrt6)\ge c\,n^{-a}\sqrt{N_*}$. Finally $n\le5\ell$ and $N_*=\min\{N,n\}\ge\min\{N,\ell\}$, so
+\begin{equation}
+\label{eq:rank-lower}
+R_m(N)\ge c\,\ell^{-a}\sqrt{\min\{N,\ell\}},
+\end{equation}
+uniformly in $N\in\mathbb N\cup\{\infty\}$ and for every noise law. Together with \eqref{eq:rank-upper} and the reduction to large $m$, this proves
+\[
+R_m(N)\asymp\ell^{-a}\sqrt{\min\{N,\ell\}}
+\]
+for all $m\ge3$, with constants independent of $N$ and of the noise law. For fixed finite $N$ the right-hand side is $\sqrt N\,\ell^{-a}$, so the exponent is $a$. If $N\ge c_0\ell$ for a fixed $c_0>0$, including $N=\infty$, then $\min\{N,\ell\}\ge\min\{c_0,1\}\,\ell$ and $R_m(N)\asymp\ell^{-b}$. This completes the proof of \cref{thm:rank}.

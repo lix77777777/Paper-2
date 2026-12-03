@@ -1,0 +1,57 @@
+% Routine remainder estimates for Step 3 of the feature-map proof
+% (proof_rank_phi.tex), and the product bound in Step 4.
+
+\paragraph{Derivative remainders.}
+Use the feature scale $s=(2n)^{-b}$ from \cref{sec:rank-phi-proof}. Put $\Phi(u)(\omega)=e^{i\langle\omega,u\rangle}$ in
+$\mathcal H_n=L^2(\Gamma_n;\mathbb C)$, with $\Gamma_n=\mathcal N(0,s^{-2}I_n)$.
+For $u,v,z\in\R^n$ and $\omega\in\R^n$ define
+\[
+(\Phi_1(u)v)(\omega)=i\langle\omega,v\rangle\,\Phi(u)(\omega),\qquad
+(\Phi_2(u)[v,z])(\omega)=-\langle\omega,v\rangle\langle\omega,z\rangle\,\Phi(u)(\omega).
+\]
+By Isserlis' formula $\E[G_1^2G_2^2]=\E G_1^2\,\E G_2^2+2(\E G_1G_2)^2$,
+\[
+\|\Phi_1(u)v\|^2=s^{-2}\|v\|^2,\qquad
+\|\Phi_2(u)[v,z]\|^2=s^{-4}\bigl(\|v\|^2\|z\|^2+2\langle v,z\rangle^2\bigr)\le3s^{-4}\|v\|^2\|z\|^2.
+\]
+Fix $u$ and write
+\[
+\begin{aligned}
+\Delta_0(v)&=\Phi(u+v)-\Phi(u)-\Phi_1(u)v,\\
+\Delta_1(v,z)&=\Phi_1(u+z)v-\Phi_1(u)v-\Phi_2(u)[v,z],\\
+\Delta_2(v,w,z)&=\Phi_2(u+z)[v,w]-\Phi_2(u)[v,w].
+\end{aligned}
+\]
+For real $t$ one has $|e^{it}-1|\le|t|$ and $|e^{it}-1-it|\le t^2/2$. Pointwise
+in $\omega$,
+\[
+\begin{aligned}
+|\Delta_0(v)(\omega)|&\le\tfrac12\langle\omega,v\rangle^2,\\
+|\Delta_1(v,z)(\omega)|&\le\tfrac12|\langle\omega,v\rangle|\,\langle\omega,z\rangle^2,\\
+|\Delta_2(v,w,z)(\omega)|&\le|\langle\omega,v\rangle\langle\omega,w\rangle\langle\omega,z\rangle|.
+\end{aligned}
+\]
+For centered Gaussians, $\E G^4=3(\E G^2)^2$ and $\E G^6=15(\E G^2)^3$.
+H\"older's inequality therefore gives $\E[G_1^2G_2^4]\le15\,\E G_1^2(\E G_2^2)^2$
+and $\E[G_1^2G_2^2G_3^2]\le15\prod_{l=1}^3\E G_l^2$. Taking norms in
+$\mathcal H_n$,
+\[
+\begin{aligned}
+\|\Delta_0(v)\|&\le\tfrac{\sqrt3}{2}\,s^{-2}\|v\|^2,\\
+\|\Delta_1(v,z)\|&\le\tfrac{\sqrt{15}}{2}\,s^{-3}\|v\|\,\|z\|^2,\\
+\|\Delta_2(v,w,z)\|&\le\sqrt{15}\,s^{-3}\|v\|\,\|w\|\,\|z\|.
+\end{aligned}
+\]
+Together with the bounds on $\Phi_1$ and $\Phi_2$, this proves that $\Phi$ is
+twice Fr\'echet differentiable with $D\Phi(u)=\Phi_1(u)$ and $D^2\Phi(u)=\Phi_2(u)$,
+and that $D^2\Phi$ is Lipschitz.
+
+\paragraph{Product bound for $\varepsilon_n$.}
+The coordinates of $U-U'$ are independent centered Gaussians with variances
+$2\lambda_{n+i}$. For $G\sim\mathcal N(0,\varsigma^2)$ one has
+$\E e^{-G^2/s^2}=(1+2\varsigma^2/s^2)^{-1/2}$. From
+$s^2\le\lambda_{n+i}\le 2^\tau s^2$ one gets $4\lambda_{n+i}/s^2\ge4$, hence
+\[
+\varepsilon_n^2=\E e^{-\|U-U'\|^2/s^2}
+=\prod_{i=1}^n\Bigl(1+\frac{4\lambda_{n+i}}{s^2}\Bigr)^{-1/2}\le5^{-n/2}.
+\]
