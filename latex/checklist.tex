@@ -5,7 +5,7 @@
 \item {\bf Claims}
     \item[] Question: Do the main claims made in the abstract and introduction accurately reflect the paper's contributions and scope?
     \item[] Answer: \answerYes{}
-    \item[] Justification: \Cref{thm:rank,thm:diagram,thm:endpoints} and \cref{prop:ep-anydesign,prop:power-law,prop:oscillation} give the rank, design and coordinate-law comparisons in the abstract, with the sampling law and loss specified. The overlap with \citet{liu26} is stated in \cref{sec:intro}.
+    \item[] Justification: \Cref{thm:endpoints,prop:ep-anydesign,prop:two-interval,prop:power-law,prop:oscillation,prop:flat-zero} give the marginal bounds and their dependence on the design. \Cref{app:sequential,app:osc-sequential} prove the sequential-query statements. \Cref{thm:rank,thm:diagram} give the Gaussian rank and design rates, which recover the Gaussian case of \citet[Theorem~1]{liu26}, and \cref{rem:bit-budget} gives the fair-bit budget. \Cref{sec:intro,tab:compare} identify the Gaussian and uniform orders covered by \citet{liu26}.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the abstract and introduction do not include the claims made in the paper.
@@ -17,7 +17,7 @@
 \item {\bf Limitations}
     \item[] Question: Does the paper discuss the limitations of the work performed by the authors?
     \item[] Answer: \answerYes{}
-    \item[] Justification: \Cref{sec:setting,sec:related} state the known-law and product assumptions, the scope of the design comparison and the gap between the bounds for general marginals. \Cref{prop:oscillation} gives a law with no limiting exponent, and \cref{rem:const} explains how the constants limit sample-size guidance.
+    \item[] Justification: \Cref{sec:setting} specifies the known product law. \Cref{sec:marginal} gives the gaps between the marginal risk bounds and the output-rank scope of the separation between laws, and the Limitations subsection of \cref{sec:related} states the scope of the design comparison. \Cref{prop:oscillation} gives a law with no limiting exponent, and \cref{rem:const} gives the coefficients discussed in Limitations.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the paper has no limitation while the answer \answerNo{} means that the paper has limitations, but those are not discussed in the paper. 
@@ -47,7 +47,7 @@
     \item {\bf Experimental result reproducibility}
     \item[] Question: Does the paper fully disclose all the information needed to reproduce the main experimental results of the paper to the extent that it affects the main claims and/or conclusions of the paper (regardless of whether the code and data are provided or not)?
     \item[] Answer: \answerNA{}
-    \item[] Justification: The claims are mathematical. The curve in \cref{fig:rank} plots the expression in \cref{thm:rank}.
+    \item[] Justification: The claims are mathematical. \Cref{fig:marginal} sketches the coordinate laws in \cref{thm:endpoints,prop:two-interval,prop:power-law} and marks their exponents and the two limits of \cref{prop:oscillation}. The curve in \cref{fig:rank} plots the expression in \cref{thm:rank}.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the paper does not include experiments.
@@ -124,7 +124,7 @@
 \item {\bf Code of ethics}
     \item[] Question: Does the research conducted in the paper conform, in every respect, with the NeurIPS Code of Ethics \url{https://neurips.cc/public/EthicsGuidelines}?
     \item[] Answer: \answerYes{}
-    \item[] Justification: The study derives bounds for abstract probability laws and uses no participant data. Prior results, including the scalar Gaussian rate and the Gaussian and uniform orders of \citet{liu26}, are credited in \cref{sec:intro,sec:related}.
+    \item[] Justification: The study derives bounds for abstract probability laws and uses no participant data. Prior results, including the scalar Gaussian rate and the Gaussian and uniform orders of \citet{liu26}, are credited in \cref{sec:intro} and \cref{tab:compare}. \Cref{sec:lower-ideas} compares the lower-bound arguments.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the authors have not reviewed the NeurIPS Code of Ethics.
@@ -136,7 +136,7 @@
 \item {\bf Broader impacts}
     \item[] Question: Does the paper discuss both potential positive societal impacts and negative societal impacts of the work performed?
     \item[] Answer: \answerNo{}
-    \item[] Justification: The paper studies worst-case prediction error under abstract input laws and discusses the risk of using asymptotic rates to budget solver evaluations (\cref{rem:const,sec:related}). Its scope does not extend to the societal effects of a deployment.
+    \item[] Justification: The paper studies worst-case prediction error under abstract input laws and discusses the risk of using asymptotic rates to budget solver evaluations (\cref{rem:const} and the Limitations subsection of \cref{sec:related}). Its scope does not extend to the societal effects of a deployment.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that there is no societal impact of the work performed.
@@ -162,7 +162,7 @@
 \item {\bf Licenses for existing assets}
     \item[] Question: Are the creators or original owners of assets (e.g., code, data, models), used in the paper, properly credited and are the license and terms of use explicitly mentioned and properly respected?
     \item[] Answer: \answerYes{}
-    \item[] Justification: The supplementary material includes the unmodified manuscript of \citet{anon26sharp}, distributed under the \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0 license} in its OpenReview record. The theoretical analysis uses no third-party research data, code or models.
+    \item[] Justification: The manuscript of \citet{anon26sharp} is publicly available in its \href{https://openreview.net/forum?id=0WjEfCzH35}{OpenReview record} under the \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0 license} and is credited wherever used.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the paper does not use existing assets.
@@ -212,8 +212,9 @@
 
 \item {\bf Declaration of LLM usage}
     \item[] Question: Does the paper describe the usage of LLMs if it is an important, original, or non-standard component of the core methods in this research? Note that if the LLM is used only for writing, editing, or formatting purposes and does \emph{not} impact the core methodology, scientific rigor, or originality of the research, declaration is not required.
+    %this research? 
     \item[] Answer: \answerYes{}
-    \item[] Justification: The authors used large language models to help propose, derive and check proof steps, search the literature, and draft and revise the text. The authors checked all proofs and references and take full responsibility for the content.
+    \item[] Justification: The author used large language models to help propose, derive and check proof steps, search the literature, and draft and revise the text. The author checked all proofs and references and takes full responsibility for the content.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the core method development in this research does not involve LLMs as any important, original, or non-standard components.

@@ -12,7 +12,7 @@ This subsection proves both bounds of \cref{thm:rank}. The upper bound (\cref{se
 Throughout, $\nu=\mathcal N(0,1)$, so $X=\sum_{i\ge1}i^{-b}Z_ie_i$ with $Z_i$ i.i.d.\ standard Gaussian. For $x\in\cX$ put $z_i(x)=i^{b}\langle x,e_i\rangle$, so that $Z_i=z_i(X)$, and $Z(x)=(z_i(x))_{i\ge1}$. Norms without subscript are Euclidean or Hilbert norms of vectors and operator norms of matrices and linear maps; $\|G\|_2$ is the norm of $G$ in $L^2(\mu;\cY)$. The output space $\cY$ has dimension $N\in\mathbb N\cup\{\infty\}$, and the noise satisfies only the assumptions of \cref{sec:setting}. Constants $c,C,C_1,\dots$ are positive and depend only on $(\tau,B,L,\sigma)$, unless an explicit dependence is indicated; they never depend on $m$, on $N$, or on the noise law.
 
 \paragraph{Reduction to large $m$.}
-An estimator may ignore its last observation, so $R_{m+1}(N)\le R_m(N)$. The zero estimator gives $R_m(N)\le B$. Suppose both bounds of \cref{thm:rank} are proved for $m\ge m_0$. For $3\le m<m_0$ one has $\ell\in[\log 3,\log m_0)$ and $\min\{N,\ell\}\ge1$, so $\ell^{-a}\sqrt{\min\{N,\ell\}}$ lies between $(\log m_0)^{-a}$ and $(\log 3)^{-a}(\log m_0)^{1/2}$, while $B\ge R_m(N)\ge R_{m_0}(N)\ge c(\log m_0)^{-a}$. Hence the two-sided bound extends to all $m\ge3$ after adjusting constants. It therefore suffices to treat $m\ge m_0$, with $m_0$ chosen large below.
+Write $R^0_m(N)$ for the risk with exact labels ($\sigma=0$). The noise vector is independent of the target and the sites, so an estimator with exact labels can draw it from its law and simulate the noisy data; hence $R_m(N)\ge R^0_m(N)$. With exact labels an estimator may ignore its last observation, so $R^0_{m+1}(N)\le R^0_m(N)$. The zero estimator gives $R_m(N)\le B$. Suppose both bounds of \cref{thm:rank} are proved for $m\ge m_0$; the lower bound is proved below for every fixed realization of the noise, so it also bounds $R^0_{m_0}(N)$. For $3\le m<m_0$ one has $\ell\in[\log 3,\log m_0)$ and $\min\{N,\ell\}\ge1$, so $\ell^{-a}\sqrt{\min\{N,\ell\}}$ lies between $(\log m_0)^{-a}$ and $(\log 3)^{-a}(\log m_0)^{1/2}$, while $B\ge R_m(N)\ge R^0_m(N)\ge R^0_{m_0}(N)\ge c(\log m_0)^{-a}$. Hence the two-sided bound extends to all $m\ge3$ after adjusting constants. It therefore suffices to treat $m\ge m_0$, with $m_0$ chosen large below.
 
 \subsubsection{The feature map}
 \label{sec:rank-phi}
@@ -20,11 +20,11 @@ An estimator may ignore its last observation, so $R_{m+1}(N)\le R_m(N)$. The zer
 Fix an integer $n\ge1$ and put
 \[
 \begin{aligned}
-& s=s_n=(2n)^{-b}, \\
+& r_n=(2n)^{-b}, \\
 & U(x)=\bigl(\langle x,e_{n+1}\rangle,\dots,\langle x,e_{2n}\rangle\bigr)\in\R^n .
 \end{aligned}
 \]
-Thus $U=U(X)$ is the input block with indices $n+1,\dots,2n$; it is a centered Gaussian vector with independent coordinates of variances $(n+i)^{-\tau}\in[s^2,1]$. The map $U:\cX\to\R^n$ is $1$-Lipschitz, being the orthogonal projection onto $\mathrm{span}\{e_{n+1},\dots,e_{2n}\}$ followed by an isometry.
+Thus $U=U(X)$ is the input block with indices $n+1,\dots,2n$; it is a centered Gaussian vector with independent coordinates of variances $(n+i)^{-\tau}\in[r_n^2,1]$. The map $U:\cX\to\R^n$ is $1$-Lipschitz, being the orthogonal projection onto $\mathrm{span}\{e_{n+1},\dots,e_{2n}\}$ followed by an isometry.
 
 \begin{lemma}[Feature map]
 \label{lem:rank-phi}
@@ -35,24 +35,26 @@ There is $n_\phi$, depending only on $\tau$, such that for every integer $n\ge n
 Then, for all $u,u'\in\Omega$,
 \begin{enumerate}
 \item[(a)] $\|\phi(u)\|\le1$;
-\item[(b)] $\|D\phi(u)\|\le s^{-1}$;
-\item[(c)] $\|D\phi(u)-D\phi(u')\|\le\sqrt3\,s^{-2}\|u-u'\|$;
+\item[(b)] $\|D\phi(u)\|\le r_n^{-1}$;
+\item[(c)] $\|D\phi(u)-D\phi(u')\|\le\sqrt3\,r_n^{-2}\|u-u'\|$;
 \item[(d)] $\operatorname{tr}\Sigma\ge 3/4$;
 \item[(e)] $\|\Sigma\|\le 2\cdot2^{-n/2}$.
 \end{enumerate}
 \end{lemma}
 
-\Cref{lem:rank-phi} is proved, with $n_\phi=1$, in \cref{sec:rank-phi-proof}. In the construction, $\Omega$ is a closed Euclidean ball and $\phi$ is a Gaussian-kernel feature map at scale $s$ of class $C^2$ with $\|D^2\phi\|\le\sqrt3\,s^{-2}$, so that (c) follows from convexity of $\Omega$ and the mean value inequality. Nothing beyond (a)--(e), compactness and convexity of $\Omega$, and continuity of $D\phi$ is used below. Two elementary consequences are recorded here. Since $\Omega$ is convex, (b) and the mean value inequality along segments give
+\Cref{lem:rank-phi} is proved, with $n_\phi=1$, in \cref{sec:rank-phi-proof}. In the construction, $\Omega$ is a closed Euclidean ball and $\phi$ is a Gaussian-kernel feature map at scale $r_n$ of class $C^2$ with $\|D^2\phi\|\le\sqrt3\,r_n^{-2}$, so that (c) follows from convexity of $\Omega$ and the mean value inequality. Nothing beyond (a)--(e), compactness and convexity of $\Omega$, and continuity of $D\phi$ is used below. Two elementary consequences are recorded here. Since $\Omega$ is convex, (b) and the mean value inequality along segments give
 \begin{equation}
 \label{eq:rank-phi-lip}
-\|\phi(v)-\phi(v')\|\le s^{-1}\|v-v'\|,\qquad v,v'\in\Omega .
+\|\phi(v)-\phi(v')\|\le r_n^{-1}\|v-v'\|,\qquad v,v'\in\Omega .
 \end{equation}
 The metric projection $\pi$ onto the closed convex set $\Omega$ is $1$-Lipschitz, so $x\mapsto\pi(U(x))$ is a $1$-Lipschitz map from $\cX$ to $\Omega$.
 
 \subsubsection{Upper bound}
 \label{sec:rank-upper}
 
-The Hermite expansion, the weights $q_i$, $w_i$, $|\alpha|_q$ and the index set $I_T$, and the coefficient estimator $\widehat F$ are those of \cref{sec:upper-full}. The sequence $(w_i)$ is nonincreasing and $w_i\le T^{-\tau}$. The elementary estimates $\sum_{i\le N}w_i\le C_1T^{-\tau}\min\{N,T\}$ and $\log|I_T|\le C_2T$, with $C_2=1+\log2+\tau+2^{\tau-1}/(\tau-1)$, are recorded in \cref{app:num-weights}. This subsection supplies the measure-theoretic details of the energy inequality.
+Put $Z_i=i^{b}\langle X,e_i\rangle$. Under $\mu$ the $Z_i$ are i.i.d.\ standard normal. Let $h_k$ be the orthonormal Hermite polynomials and $H_\alpha(z)=\prod_ih_{\alpha_i}(z_i)$ for finitely supported $\alpha\in\mathbb N_0^{\mathbb N}$. Every $G\in L^2(\mu;\cY)$ has the expansion $G=\sum_\alpha c_\alpha(G)H_\alpha\circ Z$ with $c_\alpha(G)=\E[G(X)H_\alpha(Z)]\in\cY$ and $\|G\|_2^2=\sum_\alpha\|c_\alpha(G)\|^2$.
+
+Use $q_i,w_i,|\alpha|_q,I_T$ and $\widehat F$ from \cref{sec:upper-full}. The sequence $w_i=T^{-\tau}\psi((i/T)^\tau)$, where $\psi(y)=y^{-1}\log(1+y)$, is nonincreasing and bounded by $T^{-\tau}$. Splitting the weight sum at $i=T$ gives $\sum_{i\le N}w_i\le C_1T^{-\tau}\min\{N,T\}$. For the count, $|I_T|\le\sum_\alpha e^{T-|\alpha|_q}=e^T\prod_{i\ge1}(1+(T/i)^\tau)$. Stirling's bound for $i\le T$ and $\log(1+y)\le y$ for $i>T$ give $\log|I_T|\le C_2T$, with $C_2=1+\log2+\tau+2^{\tau-1}/(\tau-1)$ (\cref{app:num-weights}).
 
 \begin{lemma}[Rank-$N$ trace inequality]
 \label{lem:rank-trace}
@@ -141,6 +143,8 @@ R_m(N) &\le\sup_{F\in\cF_{B,L}}\bigl(\E\|\widehat F-F\|_2^2\bigr)^{1/2} \\
 \end{equation}
 uniformly in $N\in\mathbb N\cup\{\infty\}$ and in every noise law satisfying the assumptions of \cref{sec:setting}.
 
+In squared risk, the noise adds at most $\sigma^2m^{-1/2}$. If the factor $e^{C_2T}/m$ in the variance bound were multiplied by $m^{\gamma}$ for fixed $\gamma<1$, taking $T=(1-\gamma)\ell/(2C_2)$ would keep it polynomially small and change the bias only by a constant factor. For unbounded output dimension, the logarithmic weights are one choice that avoids the harmonic loss of a truncation by $\sum_ii^{\tau-1}\alpha_i$, which has the same count at $T\asymp\ell^\tau$ but whose cost $\sum_ii^{-1}$ diverges, so that cutting it off loses a factor $\sqrt{\log\ell}$.
+
 \subsubsection{Lower bound: random features and the anchored estimate}
 \label{sec:rank-lower}
 
@@ -148,7 +152,7 @@ Fix $n\ge n_\phi$ and let $q,\Omega,\phi,\pi,\Sigma$ be as in \cref{lem:rank-phi
 \[
 N_*=\min\{N,n\},\qquad \kappa=\sqrt{1+n/N_*}.
 \]
-Fix orthonormal vectors $y_1,\dots,y_{N_*}\in\cY$ and the isometry $\iota:\R^{N_*}\to\cY$, $\iota(\xi)=\sum_{j}\xi_jy_j$. Targets with values in $\iota(\R^{N_*})$ belong to $\cF_{B,L}$, and the observations are still corrupted by the noise of the model in $\cY$; nothing below depends on the noise law. Let $A$ be a random $N_*\times q$ matrix with independent $N(0,1/N_*)$ entries, independent of the inputs and of the noise. For a fixed matrix $\Gamma\in\R^{N_*\times q}$ the variable $\langle A,\Gamma\rangle_{\mathrm{HS}}$ is centered Gaussian with variance $\|\Gamma\|_{\mathrm{HS}}^2/N_*$; in particular $\langle w,Ax\rangle=\langle A,wx^{\top}\rangle_{\mathrm{HS}}$ has variance $\|w\|^2\|x\|^2/N_*$. For every orthogonal $O\in\R^{q\times q}$, the matrix $AO$ has the law of $A$, since its rows are again independent $N(0,I_q/N_*)$ vectors.
+Fix orthonormal vectors $y_1,\dots,y_{N_*}\in\cY$ and the isometry $\iota:\R^{N_*}\to\cY$, $\iota(\xi)=\sum_{j}\xi_jy_j$. Composing a $B$-bounded, $L$-Lipschitz map into $\R^{N_*}$ with $\iota$ preserves both bounds, as used in \cref{lem:rank-measurable}. The observation noise still takes values in $\cY$, and the argument holds for every noise law in the model. Let $A$ be a random $N_*\times q$ matrix with independent $N(0,1/N_*)$ entries, independent of the inputs and of the noise. For a fixed matrix $\Gamma\in\R^{N_*\times q}$ the variable $\langle A,\Gamma\rangle_{\mathrm{HS}}$ is centered Gaussian with variance $\|\Gamma\|_{\mathrm{HS}}^2/N_*$; in particular $\langle w,Ax\rangle=\langle A,wx^{\top}\rangle_{\mathrm{HS}}$ has variance $\|w\|^2\|x\|^2/N_*$. For every orthogonal $O\in\R^{q\times q}$, the matrix $AO$ has the law of $A$, since its rows are again independent $N(0,I_q/N_*)$ vectors.
 
 \paragraph{A chaining bound.}
 The following form of Dudley's argument is used twice. Let $(\Theta,\rho)$ be a metric space and $(X_\theta)_{\theta\in\Theta}$ a centered Gaussian process with continuous sample paths. Assume that $\operatorname{sd}(X_\theta)\le\sigma_0$ and $\operatorname{sd}(X_\theta-X_{\theta'})\le\sigma_1\rho(\theta,\theta')$, where $\operatorname{sd}$ is the standard deviation, and that for every $j\ge0$ there is a $2^{-j}$-net $\mathcal N_j\subset\Theta$ with $\log|\mathcal N_j|\le\Gamma(j+1)$, for some $\Gamma\ge1$. Then, for every $t\ge0$,
@@ -174,43 +178,43 @@ For $u\in\Omega$ put
 There is an absolute constant $K$ such that, for every $n\ge\max\{n_\phi,2\}$, every $N$, and every fixed $u\in\Omega$,
 \begin{equation}
 \label{eq:rank-anchor}
-\Pr\bigl\{\Lambda_A(u)>K\kappa/s\bigr\}\le e^{-20n}.
+\Pr\bigl\{\Lambda_A(u)>K\kappa/r_n\bigr\}\le e^{-20n}.
 \end{equation}
 \end{lemma}
 
 \begin{proof}
 The supremum defining $\Lambda_A(u)$ may be taken over a countable dense subset of $\Omega$, so it is a random variable.
 
-\emph{Local part.} Let $v\in\Omega$ with $0<\|v-u\|\le s$. The segment $[u,v]$ lies in $\Omega\cap\overline B(u,s)$ by convexity, so the mean value inequality gives $\|A\phi(v)-A\phi(u)\|\le\sup_{z\in\Omega\cap\overline B(u,s)}\|AD\phi(z)\|\,\|v-u\|$. On $\Theta_0=(\Omega\cap\overline B(u,s))\times S^{n-1}\times S^{N_*-1}$ consider
+\emph{Local part.} Let $v\in\Omega$ with $0<\|v-u\|\le r_n$. The segment $[u,v]$ lies in $\Omega\cap\overline B(u,r_n)$ by convexity, so the mean value inequality gives $\|A\phi(v)-A\phi(u)\|\le\sup_{z\in\Omega\cap\overline B(u,r_n)}\|AD\phi(z)\|\,\|v-u\|$. On $\Theta_0=(\Omega\cap\overline B(u,r_n))\times S^{n-1}\times S^{N_*-1}$ consider
 \[
 \begin{aligned}
-& X_{(z,v,w)}=s\langle w,AD\phi(z)v\rangle, \\
+& X_{(z,v,w)}=r_n\langle w,AD\phi(z)v\rangle, \\
 & \rho\bigl((z,v,w),(z',v',w')\bigr) \\
-& =\|z-z'\|/s+\|v-v'\|+\|w-w'\|,
+& =\|z-z'\|/r_n+\|v-v'\|+\|w-w'\|,
 \end{aligned}
 \]
-so that $\sup_{\Theta_0}X=s\sup_z\|AD\phi(z)\|$. The paths are continuous because $D\phi$ is. Put $x=D\phi(z)v$ and $x'=D\phi(z')v'$. By \cref{lem:rank-phi}(b), $\operatorname{sd}(X_\theta)\le s\|x\|/\sqrt{N_*}\le N_*^{-1/2}$. By \cref{lem:rank-phi}(b),(c), $\|x-x'\|\le\sqrt3s^{-2}\|z-z'\|+s^{-1}\|v-v'\|$, hence
+so that $\sup_{\Theta_0}X=r_n\sup_z\|AD\phi(z)\|$. The paths are continuous because $D\phi$ is. Put $x=D\phi(z)v$ and $x'=D\phi(z')v'$. By \cref{lem:rank-phi}(b), $\operatorname{sd}(X_\theta)\le r_n\|x\|/\sqrt{N_*}\le N_*^{-1/2}$. By \cref{lem:rank-phi}(b),(c), $\|x-x'\|\le\sqrt3r_n^{-2}\|z-z'\|+r_n^{-1}\|v-v'\|$, hence
 \[
 \begin{aligned}
-& \operatorname{sd}(X_\theta-X_{\theta'})=\frac{s\,\|wx^{\top}-w'x'^{\top}\|_{\mathrm{HS}}}{\sqrt{N_*}} \\
-& \le\frac{s\|w-w'\|\|x\|+s\|x-x'\|}{\sqrt{N_*}} \\
+& \operatorname{sd}(X_\theta-X_{\theta'})=\frac{r_n\,\|wx^{\top}-w'x'^{\top}\|_{\mathrm{HS}}}{\sqrt{N_*}} \\
+& \le\frac{r_n\|w-w'\|\|x\|+r_n\|x-x'\|}{\sqrt{N_*}} \\
 & \le\frac{\sqrt3\,\rho(\theta,\theta')}{\sqrt{N_*}} .
 \end{aligned}
 \]
-Taking in each factor an $\varepsilon$-net with $\varepsilon=2^{-j}/3$ (in the metric $\|\cdot\|/s$ for the first factor, which lies in a ball of radius $1$ for that metric) yields $2^{-j}$-nets with $\log|\mathcal N_j|\le(2n+N_*)\log(7\cdot2^j)\le4(n+N_*)(j+1)$. By \eqref{eq:rank-chain} with $t=21n$, outside an event of probability at most $2e^{-21n}$,
+Taking in each factor an $\varepsilon$-net with $\varepsilon=2^{-j}/3$ (in the metric $\|\cdot\|/r_n$ for the first factor, which lies in a ball of radius $1$ for that metric) yields $2^{-j}$-nets with $\log|\mathcal N_j|\le(2n+N_*)\log(7\cdot2^j)\le4(n+N_*)(j+1)$. By \eqref{eq:rank-chain} with $t=21n$, outside an event of probability at most $2e^{-21n}$,
 \[
 \begin{aligned}
-& \sup_{z\in\Omega\cap\overline B(u,s)}\|AD\phi(z)\|\le\frac{C_{\mathrm{ch}}(1+\sqrt3)}{s\sqrt{N_*}}\sqrt{4(n+N_*)+21n} \\
-& \le\frac{K_{\mathrm{loc}}\kappa}{s},
+& \sup_{z\in\Omega\cap\overline B(u,r_n)}\|AD\phi(z)\|\le\frac{C_{\mathrm{ch}}(1+\sqrt3)}{r_n\sqrt{N_*}}\sqrt{4(n+N_*)+21n} \\
+& \le\frac{K_{\mathrm{loc}}\kappa}{r_n},
 \end{aligned}
 \]
 with $K_{\mathrm{loc}}=5C_{\mathrm{ch}}(1+\sqrt3)$, since $(n+N_*)/N_*=\kappa^2$.
 
-\emph{Shells.} Let $r\ge1$ and let $v\in\Omega$ with $2^{r-1}s<\|v-u\|\le2^rs$. On $\Theta_r=(\Omega\cap\overline B(u,2^rs))\times S^{N_*-1}$ consider
+\emph{Shells.} Let $r\ge1$ and let $v\in\Omega$ with $2^{r-1}r_n<\|v-u\|\le2^{r}r_n$. On $\Theta_r=(\Omega\cap\overline B(u,2^{r}r_n))\times S^{N_*-1}$ consider
 \[
 \begin{aligned}
 & Y_{(v,w)}=\langle w,A(\phi(v)-\phi(u))\rangle, \\
-& \rho_r\bigl((v,w),(v',w')\bigr)=\|v-v'\|/s+\|w-w'\|,
+& \rho_r\bigl((v,w),(v',w')\bigr)=\|v-v'\|/r_n+\|w-w'\|,
 \end{aligned}
 \]
 so that $\|A\phi(v)-A\phi(u)\|=\sup_wY_{(v,w)}$. By \cref{lem:rank-phi}(a), $\|\phi(v)-\phi(u)\|\le2$, so $\operatorname{sd}(Y_\theta)\le2N_*^{-1/2}$. By \eqref{eq:rank-phi-lip},
@@ -223,14 +227,14 @@ so that $\|A\phi(v)-A\phi(u)\|=\sup_wY_{(v,w)}$. By \cref{lem:rank-phi}(a), $\|\
 Nets with $\varepsilon=2^{-j}/2$ in each factor have at most $(1+2^{r+j+2})^n(1+4\cdot2^j)^{N_*}$ points, so $\log|\mathcal N_j|\le(r+j+3)n+(j+3)N_*\le\Gamma_r(j+1)$ with $\Gamma_r=3(n(r+1)+N_*)$. By \eqref{eq:rank-chain} with $t=30n+r$, outside an event of probability at most $2e^{-30n-r}$, every such $v$ satisfies
 \[
 \begin{aligned}
-& \frac{\|A\phi(v)-A\phi(u)\|}{\|v-u\|}\le\frac{4C_{\mathrm{ch}}\sqrt{\Gamma_r+30n+r}}{2^{r-1}s\sqrt{N_*}} \\
-& \le\frac{4C_{\mathrm{ch}}\sqrt{3(r+32)}}{2^{r-1}}\cdot\frac{\kappa}{s} \\
-& \le\frac{K_{\mathrm{sh}}\kappa}{s},
+& \frac{\|A\phi(v)-A\phi(u)\|}{\|v-u\|}\le\frac{4C_{\mathrm{ch}}\sqrt{\Gamma_r+30n+r}}{2^{r-1}r_n\sqrt{N_*}} \\
+& \le\frac{4C_{\mathrm{ch}}\sqrt{3(r+32)}}{2^{r-1}}\cdot\frac{\kappa}{r_n} \\
+& \le\frac{K_{\mathrm{sh}}\kappa}{r_n},
 \end{aligned}
 \]
 where $\Gamma_r+30n+r\le3(r+32)(n+N_*)$ was used, and $K_{\mathrm{sh}}=\sup_{r\ge1}2^{3-r}C_{\mathrm{ch}}\sqrt{3(r+32)}<\infty$.
 
-\emph{Conclusion.} The shells $r\ge1$ and the ball $\overline B(u,s)$ cover $\Omega\setminus\{u\}$. With $K=\max\{K_{\mathrm{loc}},K_{\mathrm{sh}}\}$ the failure probability is at most $2e^{-21n}+\sum_{r\ge1}2e^{-30n-r}\le4e^{-21n}\le e^{-20n}$ for $n\ge2$.
+\emph{Conclusion.} The shells $r\ge1$ and the ball $\overline B(u,r_n)$ cover $\Omega\setminus\{u\}$. With $K=\max\{K_{\mathrm{loc}},K_{\mathrm{sh}}\}$ the failure probability is at most $2e^{-21n}+\sum_{r\ge1}2e^{-30n-r}\le4e^{-21n}\le e^{-20n}$ for $n\ge2$.
 \end{proof}
 
 \subsubsection{Lower bound: good points and a measurable Lipschitz extension}
@@ -239,9 +243,9 @@ where $\Gamma_r+30n+r\le3(r+32)(n+N_*)$ was used, and $K_{\mathrm{sh}}=\sup_{r\g
 Put
 \[
 \begin{aligned}
-& h=\frac{Ls}{K\kappa}, \\
+& h=\frac{Lr_n}{K\kappa}, \\
 & G_A=\bigl\{u\in\Omega:\ \Lambda_A(u) \\
-& \le K\kappa/s,\ h\|A\phi(u)\| \\
+& \le K\kappa/r_n,\ h\|A\phi(u)\| \\
 & \le B\bigr\}, \\
 & \mathcal G=\bigl\{(A,u)\in\R^{N_*\times q}\times\Omega:\ u\in G_A\bigr\}.
 \end{aligned}
@@ -261,7 +265,7 @@ Points of $G_A$ are called good for $A$.
 \end{lemma}
 
 \begin{proof}
-(i) Let $(A_k,u_k)\to(A,u)$ with $\Lambda_{A_k}(u_k)\le K\kappa/s$. For $v\in\Omega\setminus\{u\}$, eventually $v\ne u_k$ and $\|A_k\phi(v)-A_k\phi(u_k)\|\le(K\kappa/s)\|v-u_k\|$; letting $k\to\infty$ gives the same inequality at $(A,u)$. Thus $(A,u)\mapsto\Lambda_A(u)$ is lower semicontinuous, and $(A,u)\mapsto h\|A\phi(u)\|$ is continuous, so $\mathcal G$ is closed. (ii) For $u,u'\in G_A$, the definition of $\Lambda_A(u)$ gives $h\|A\phi(u)-A\phi(u')\|\le hK\kappa s^{-1}\|u-u'\|=L\|u-u'\|$. (iii) By \cref{lem:rank-anchor}, $\Pr\{\Lambda_A(u)>K\kappa/s\}\le e^{-20n}$. The vector $A\phi(u)$ is centered Gaussian in $\R^{N_*}$ with covariance $\|\phi(u)\|^2N_*^{-1}I$, so $\|A\phi(u)\|^2$ has the law of $\|\phi(u)\|^2\chi^2/N_*$ with $\chi^2\sim\chi^2_{N_*}$, and $\E e^{\chi^2/4}=2^{N_*/2}$. By \cref{lem:rank-phi}(a) and the exponential Markov inequality,
+(i) Let $(A_k,u_k)\to(A,u)$ with $\Lambda_{A_k}(u_k)\le K\kappa/r_n$. For $v\in\Omega\setminus\{u\}$, eventually $v\ne u_k$ and $\|A_k\phi(v)-A_k\phi(u_k)\|\le(K\kappa/r_n)\|v-u_k\|$; letting $k\to\infty$ gives the same inequality at $(A,u)$. Thus $(A,u)\mapsto\Lambda_A(u)$ is lower semicontinuous, and $(A,u)\mapsto h\|A\phi(u)\|$ is continuous, so $\mathcal G$ is closed. (ii) For $u,u'\in G_A$, the definition of $\Lambda_A(u)$ gives $h\|A\phi(u)-A\phi(u')\|\le hK\kappa r_n^{-1}\|u-u'\|=L\|u-u'\|$. (iii) By \cref{lem:rank-anchor}, $\Pr\{\Lambda_A(u)>K\kappa/r_n\}\le e^{-20n}$. The vector $A\phi(u)$ is centered Gaussian in $\R^{N_*}$ with covariance $\|\phi(u)\|^2N_*^{-1}I$, so $\|A\phi(u)\|^2$ has the law of $\|\phi(u)\|^2\chi^2/N_*$ with $\chi^2\sim\chi^2_{N_*}$, and $\E e^{\chi^2/4}=2^{N_*/2}$. By \cref{lem:rank-phi}(a) and the exponential Markov inequality,
 \[
 \begin{aligned}
 & \Pr\{h\|A\phi(u)\|>B\}\le2^{N_*/2}\exp\Bigl(-\frac{N_*B^2}{4h^2}\Bigr), \\
@@ -410,7 +414,7 @@ Let $m\ge m_0$ and $n=\lceil4\ell\rceil$, so that $\ell\le n\le5\ell$. For $m_0$
 \[
 \sqrt5\,(B+h)\,\delta^{1/4}+2Bm\delta\le C\,(B+L)\,e^{-5n},
 \]
-using $h\le Ls/K\le L/K$. On the other hand, $N_*\le n$ gives $N_*/(N_*+n)\ge N_*/(2n)$, hence
+using $h\le Lr_n/K\le L/K$. On the other hand, $N_*\le n$ gives $N_*/(N_*+n)\ge N_*/(2n)$, hence
 \[
 \begin{aligned}
 h &=\frac LK(2n)^{-b}\sqrt{\frac{N_*}{N_*+n}} \\

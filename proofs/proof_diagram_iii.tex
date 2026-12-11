@@ -6,7 +6,7 @@ Throughout this subsection $\nu=\mathcal N(0,1)$ and $\lambda_i=i^{-\tau}$ with 
 \paragraph{Fixed-design model.}
 A fixed-design procedure consists of a deterministic input tuple $(x_1,\dots,x_m)\in\cX^m$, possibly with repetitions, together with an estimator $\widehat F$, that is, a measurable map, possibly using auxiliary randomization independent of the observations, from $(Y_1,\dots,Y_m)$ into $L^2(\mu;\cY)$, where $Y_j=F(x_j)+\sigma E_j$. In this model
 \[
-R_m=\inf_{(x_1,\dots,x_m)}\ \inf_{\widehat F}\ \sup_{F\in\cF_{B,L}}\E_F\bigl\|\widehat F-F\bigr\|_{L^2(\mu;\cY)} .
+R^{\mathrm{det}}_m=\inf_{(x_1,\dots,x_m)}\ \inf_{\widehat F}\ \sup_{F\in\cF_{B,L}}\E_F\bigl\|\widehat F-F\bigr\|_{L^2(\mu;\cY)} .
 \]
 The noise is assumed to satisfy the following two conditions. First, the joint law of $(E_1,\dots,E_m)$ does not depend on $F$; this is the only property used in the lower bound. Second, for the upper bound, $E_1,\dots,E_m$ are independent, Bochner integrable with $\E E_j=0$, and satisfy $\E\|E_j\|_{\cY}^2\le1$. Independent Gaussian noise with a trace-one covariance operator satisfies both conditions, as does, for $\cY=\R$, independent centered noise of variance at most one.
 
@@ -16,9 +16,9 @@ The item to be proved follows from the following two-sided estimate, which holds
 \label{prop:d3-twosided}
 There are constants $0<c\le C<\infty$ and $m_0\ge2$, depending only on $(\tau,B,L,\sigma)$, such that for every nonzero real separable Hilbert space $\cY$ and every $m\ge m_0$,
 \[
-c\,\ell^{-(\tau-1)/2}\;\le\;R_m\;\le\;C\,\ell^{-(\tau-1)/2}.
+c\,\ell^{-(\tau-1)/2}\;\le\;R^{\mathrm{det}}_m\;\le\;C\,\ell^{-(\tau-1)/2}.
 \]
-The upper bound is attained both by a design with repeated inputs and by a design consisting of $m$ pairwise distinct inputs. Consequently $-\log R_m=\tfrac{\tau-1}{2}\log\ell+O(1)$, that is, $R_m=\ell^{-(\tau-1)/2+o(1)}$.
+The upper bound is attained both by a design with repeated inputs and by a design consisting of $m$ pairwise distinct inputs. Consequently $-\log R^{\mathrm{det}}_m=\tfrac{\tau-1}{2}\log\ell+O(1)$, that is, $R^{\mathrm{det}}_m=\ell^{-(\tau-1)/2+o(1)}$.
 \end{proposition}
 
 The lower bound is proved in \cref{prop:d3-lower} and the upper bound in \cref{prop:d3-upper}; the two are combined at the end of this subsection.
@@ -92,7 +92,7 @@ For every $m\ge2$, every nonzero $\cY$, every design and every estimator,
 &\qquad \tfrac{L}{4\sqrt e}\,(3\ell)^{-(\tau-1)/2}\Bigr\}.
 \end{aligned}
 \]
-In particular $R_m\ge c\,\ell^{-(\tau-1)/2}$ with $c=L\,3^{-(\tau-1)/2}/(8\sqrt e)$ for all $m$ large enough that $L(3\ell)^{-(\tau-1)/2}\le4\sqrt e\,B$.
+In particular $R^{\mathrm{det}}_m\ge c\,\ell^{-(\tau-1)/2}$ with $c=L\,3^{-(\tau-1)/2}/(8\sqrt e)$ for all $m$ large enough that $L(3\ell)^{-(\tau-1)/2}\le4\sqrt e\,B$.
 \end{proposition}
 
 \begin{proof}
@@ -108,7 +108,7 @@ Since $m\ge2$ gives $\log 2\le\ell$,
 \[
 d\le\frac{\log2+\ell}{\log4}+1\le\frac{2\ell}{\log4}+\frac{\ell}{\log2}=\frac{2\ell}{\log2}\le3\ell,
 \]
-and, because $\tau>1$, $r_d\ge(3\ell)^{-(\tau-1)/2}/(4\sqrt e)$. Combining this with \cref{lem:d3-indist}, applied with any unit vector $u\in\cY$, proves the displayed bound. The bound holds for every design and every estimator, so it also bounds $R_m$ from below.
+and, because $\tau>1$, $r_d\ge(3\ell)^{-(\tau-1)/2}/(4\sqrt e)$. Combining this with \cref{lem:d3-indist}, applied with any unit vector $u\in\cY$, proves the displayed bound. The bound holds for every design and every estimator, so it also bounds $R^{\mathrm{det}}_m$ from below.
 \end{proof}
 
 \subsubsection{Upper bound: quantization with averaged observations}
@@ -225,16 +225,16 @@ for every $F\in\cF_{B,L}$. Inserting $d\ge\ell/(4A_\tau)$ and $k^{-1/2}\le\sqrt2
 \begin{proof}[Proof of \cref{prop:d3-twosided}, and hence of \cref{thm:diagram}\,(iii)]
 Let $p=(\tau-1)/2>0$. Since $\ell^p\,m^{-1/4}=\ell^pe^{-\ell/4}\to0$ and $\ell^p\,m^{-1}\to0$, there is $m_0\ge e^{2A_\tau}$, depending only on $(\tau,B,L)$, such that $m^{-1}\le m^{-1/4}\le\ell^{-p}$ and $L(3\ell)^{-p}\le4\sqrt e\,B$ for all $m\ge m_0$. For such $m$, \cref{prop:d3-upper}, used with either design, gives
 \[
-R_m\le\bigl(C_1+L+\sqrt2\,\sigma\bigr)\ell^{-p},
+R^{\mathrm{det}}_m\le\bigl(C_1+L+\sqrt2\,\sigma\bigr)\ell^{-p},
 \]
-and \cref{prop:d3-lower} gives $R_m\ge c\,\ell^{-p}$ with $c=L\,3^{-p}/(8\sqrt e)$. The constants depend only on $(\tau,B,L,\sigma)$; neither bound depends on $\cY$, beyond $\cY\neq\{0\}$ in the lower bound. Taking logarithms,
+and \cref{prop:d3-lower} gives $R^{\mathrm{det}}_m\ge c\,\ell^{-p}$ with $c=L\,3^{-p}/(8\sqrt e)$. The constants depend only on $(\tau,B,L,\sigma)$; neither bound depends on $\cY$, beyond $\cY\neq\{0\}$ in the lower bound. Taking logarithms,
 \[
 \begin{aligned}
-\Bigl|\,-\log R_m-p\log\ell\,\Bigr| &\le\max\Bigl\{\log\frac1c,\\
+\Bigl|\,-\log R^{\mathrm{det}}_m-p\log\ell\,\Bigr| &\le\max\Bigl\{\log\frac1c,\\
 &\qquad \log\bigl(C_1+L+\sqrt2\,\sigma\bigr)\Bigr\},
 \end{aligned}
 \]
-so $-\log R_m/\log\ell\to p$, that is, $R_m=\ell^{-(\tau-1)/2+o(1)}$. This holds in particular for $\cY=\R$ and for every infinite-dimensional separable $\cY$, which is item~(iii) of \cref{thm:diagram}.
+so $-\log R^{\mathrm{det}}_m/\log\ell\to p$, that is, $R^{\mathrm{det}}_m=\ell^{-(\tau-1)/2+o(1)}$. This holds in particular for $\cY=\R$ and for every infinite-dimensional separable $\cY$, which is item~(iii) of \cref{thm:diagram}.
 \end{proof}
 
 \begin{remark}
@@ -271,5 +271,5 @@ Thus the pair laws determine each squared coefficient error in expectation, incl
 
 For each tuple of positive probability collect the indicators of $W_j=u,W_k=u'$ for $j<k$ and $u,u'\in\mathcal C_d$ in a vector of dimension $D=\binom m2|\mathcal C_d|^2$. Its expectation under i.i.d.\ sampling lies in the convex hull of these vectors. By Carath\'eodory's theorem a mixture of at most $D+1\le m^2M^2$ tuples has the same expectation. This single mixture preserves the squared risk for every $F$. Jensen's inequality bounds the expected unsquared error by $O(\ell^{-a})$.
 
-Clip the predictor pointwise to $[-B,B]$. This can only reduce its error, and its realized $L^2(\mu)$ loss is at most $2B$. Round all but one mixture weight down to multiples of $2^{-r}$ and give the remainder to the last tuple. The mass moved is at most $(D+1)2^{-r}$, so the expected loss increases by at most $2B(D+1)2^{-r}$. Taking $r=\lceil\log_2((D+1)\ell^a)\rceil$ retains risk $O(\ell^{-a})$. The rounded weights can be sampled using exactly $r$ fair bits, and $r\le 2\log_2 M+2\log_2 m+a\log_2\ell+1=O(\ell^{a/p})$. This proves matching orders for the fixed bit budget and the minimum logarithm of the number of possible tuples. The convex-hull argument yields neither sharp constants nor an efficient way to find the mixture.
+Clip the predictor pointwise to $[-B,B]$. This can only reduce its error, and its realized $L^2(\mu)$ loss is at most $2B$. Round all but one mixture weight down to multiples of $2^{-r}$ and give the remainder to the last tuple. The mass moved is at most $(D+1)2^{-r}$, so the expected loss increases by at most $2B(D+1)2^{-r}$. Taking $r=\lceil\log_2((D+1)\ell^a)\rceil$ retains risk $O(\ell^{-a})$. The rounded weights can be sampled using exactly $r$ fair bits, and $r\le 2\log_2 M+2\log_2 m+a\log_2\ell+1=O(\ell^{a/p})$. This proves matching orders for the fixed bit budget and the minimum logarithm of the number of possible tuples. The convex-hull argument does not yield sharp constants.
 \end{remark}

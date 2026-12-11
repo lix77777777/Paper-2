@@ -1,4 +1,4 @@
-\subsection{\texorpdfstring{Proof of \cref{prop:ep-anydesign}}{Non-Gaussian lower bounds for arbitrary non-adaptive designs}}
+\subsection{Non-adaptive lower bounds for product laws}
 \label{app:endpoints-design}
 
 The notation of \cref{thm:endpoints} is in force: $X=\sum_{i\ge1}i^{-b}Z_ie_i$ with $Z_i$ i.i.d.\ from a standardized law $\nu$, $\mu$ is the law of $X$, and $\cY\ne\{0\}$ is a real separable Hilbert space. As in \cref{app:anydesign}, a non-adaptive design is a Borel law $Q$ on $\cX^m$, the inputs $(X_1,\dots,X_m)\sim Q$ are independent of the target and of the noise, and the noise vector $(E_1,\dots,E_m)$ has a law that does not depend on the target. Write
@@ -48,7 +48,7 @@ The $C_k$ are disjoint. Using $\|\cdot\|_{L^2(\mu;\cY)}\ge\|\cdot\|_{L^1(\mu;\cY
 \]
 \end{proof}
 
-\begin{proof}[Proof of \cref{prop:ep-anydesign}]
+\begin{proof}[Proof of \cref{prop:ep-anydesign}(a)--(c)]
 In each part the minimax risk for a given design is at least the Bayes risk under a prior on admissible targets with independent uniform signs, so it suffices to bound that Bayes risk uniformly over designs and estimators.
 
 (a) Let $v,\gamma,d,r,h,Q_j,C_j$ and $f_\theta$ be as in the proof of \cref{prop:ep-lower}, fix a unit vector $y_0\in\cY$, and use the targets $f_\theta y_0$. They are $L$-Lipschitz, bounded by $B$, and equal to $\theta_jh y_0$ on $C_j$. Let $\mathcal V$ be the set of $j$ with $X_k\in Q_j$ for some $k$. The $Q_j$ are disjoint, so $|\mathcal V|\le m$, and $f_\theta(x)$ does not depend on $\theta_j$ when $x\notin Q_j$. On an unvisited core, averaging its sign gives mean error at least $h$ by the two-sign argument in \cref{prop:ep-lower}. Summing the mass of the visited cores gives, for every non-adaptive design,
@@ -70,26 +70,35 @@ td^{-b}\ \ge\ \min\{1,(4A)^{-1/\beta}\}\,(C'_q\ell)^{-(b+1/\beta)} .
 Together with $B\ge B(\log2)^{b+1/\beta}\ell^{-(b+1/\beta)}$, this gives $R^{\mathrm{na}}_m\ge c\,\ell^{-(b+1/\beta)}$ for every $m\ge2$.
 \end{proof}
 
-\paragraph{Sequential queries.} The same three lower bounds hold if each site is a measurable function of past sites and responses and a private random seed. Take the seed and the additive noise vector jointly independent of the signs, and include any estimator randomness in the seed. Fix both and all signs except one. Run the rule with the two values of that sign. In (a) the targets agree outside the corresponding $Q_j$, and in (b) and (c) they agree outside $N_k$. Whenever the common history contains no visit, the next sites coincide and the next responses coincide if that site is outside the region. Thus either both visit it at the same step, or neither visits it and their final predictions coincide. Averaging the missing sign on its core gives the same absolute-error bound as above. Each realized path visits at most $m$ regions, so the same unvisited-mass estimates apply. The i.i.d.\ upper bounds are available to sequential rules. Under the upper-bound noise assumptions this gives the same optimized exponents: $b$ for the gap law with any nonzero Hilbert output, and $a$ under a Poincar\'e inequality for scalar outputs.
+\subsection{Sequential queries and the first visit to a region}
+\label{app:sequential}
 
-\paragraph{A law with interval support.} Let $K$ normalize the density $e^{-1/u^2}$ on $[-1,1]$ and let $s^2=\mathrm{Var}(U)$ for the example in \cref{sec:related}. By symmetry $\E U=0$, and $0<s<1$. For $0<t\le1$, integrating the density on $[-st,st]$ gives
-$\nu((-t,t))\le 2Kst\exp(-1/(s^2t^2))$.
-Use the cylinders in part~(c) with $z_0=0$, $q=1/2$ and $d=\lceil\log(4m)/\log 2\rceil$.
-For large $m$ the choice $t=1/(s\sqrt{2\log d})$ gives $d\,\nu((-t,t))\le 2Kst/d\le1/4$.
+\begin{proof}[Proof of \cref{prop:ep-anydesign}(d)]
+The same three lower bounds hold if each site is a measurable function of past sites and responses and a private random seed. Take the seed and the additive noise vector jointly independent of the signs, and include any estimator randomness in the seed. Fix both and all signs except one. Run the rule with the two values of that sign. In (a) the targets agree outside the corresponding $Q_j$, and in (b) and (c) they agree outside $N_k$. Whenever the common history contains no visit, the next sites coincide and the next responses coincide if that site is outside the region. Thus either both visit it at the same step, or neither visits it and their final predictions coincide. Averaging the missing sign on its core gives the same absolute-error bound as above. Each realized path visits at most $m$ regions, so the same unvisited-mass estimates apply. The i.i.d.\ upper bounds are available to sequential rules. Under the upper-bound noise assumptions this gives the same optimized exponents: $b$ for the gap law with any nonzero Hilbert output, and $a$ under a Poincar\'e inequality for scalar outputs.
+
+\end{proof}
+
+\subsection{A single interval with the slow exponent}
+\label{app:flat-zero}
+
+\begin{proof}[Proof of \cref{prop:flat-zero}]
+Let $U$ have density proportional to $e^{-1/u^2}$ on $[-1,1]$, zero at the origin, and let $K$ be the normalizing constant. Put $\sigma_U^2=\mathrm{Var}(U)$ and let $\nu$ be the law of $U/\sigma_U$, as in \cref{prop:flat-zero}. By symmetry $\E U=0$, and $0<\sigma_U<1$. For $0<t\le1$, integrating the density on $[-\sigma_U t,\sigma_U t]$ gives
+$\nu((-t,t))\le 2K\sigma_U t\exp(-1/(\sigma_U^2t^2))$.
+Use the cylinders in \cref{prop:ep-anydesign}(c) with $z_0=0$, $q=1/2$ and $d=\lceil\log(4m)/\log 2\rceil$.
+For large $m$ the choice $t=1/(\sigma_U\sqrt{2\log d})$ gives $d\,\nu((-t,t))\le 2K\sigma_U t/d\le1/4$.
 The unvisited core mass is at least $1/2$, and the cone height is $Ltd^{-b}$ for large $m$.
 Since $d\asymp\ell$, this lower bound and the scalar upper bound of \cref{thm:endpoints}(i) give, under its upper-bound noise assumptions,
 \[
  \ell^{-b}(\log\ell)^{-1/2}\ \lesssim\ R_m^{\mathrm{na}}\ \le\ R_m\ \lesssim\ \ell^{-b}(\log\ell)^a .
 \]
 
-\paragraph{Two uniform pieces.} For the gap law of \cref{app:amp} the factor $(\log\ell)^a$ can be removed. An affine image of a mixture of uniform laws on two intervals at positive distance is again such a mixture, so we may take the standardized law in this form.
+\end{proof}
 
-\begin{proposition}[Two-interval mixture]
-\label{prop:two-interval}
-Let $I_1=[\alpha_1,\beta_1]$ and $I_2=[\alpha_2,\beta_2]$ with $\alpha_1<\beta_1<\alpha_2<\beta_2$, let $p_1,p_2>0$ with $p_1+p_2=1$, and suppose that $\nu=p_1\,\mathrm{Unif}(I_1)+p_2\,\mathrm{Unif}(I_2)$ has mean zero and variance one. Let $\cY\ne\{0\}$ and assume the upper-bound noise assumptions of \cref{thm:endpoints}. There are $0<c\le C$ and $m_0$, depending only on $\tau,B,L,\nu,\sigma$, such that $c\,\ell^{-b}\le R^{\mathrm{na}}_m\le R_m\le C\,\ell^{-b}$ for every $m\ge m_0$.
-\end{proposition}
+\subsection{Sharp order for a two-interval mixture}
+\label{app:mixture}
 
-\begin{proof}
+\begin{proof}[Proof of \cref{prop:two-interval}]
+Write the standardized law as $\nu=p_1\,\mathrm{Unif}(I_1)+p_2\,\mathrm{Unif}(I_2)$, where $I_j=[\alpha_j,\beta_j]$, $\alpha_1<\beta_1<\alpha_2<\beta_2$, $p_j>0$ and $p_1+p_2=1$. Centering and rescaling a mixture preserves this form.
 Since $\nu((\beta_1,\alpha_2))=0$ and $\nu((-\infty,\beta_1])=p_1\in(0,1)$, the lower bound is \cref{prop:ep-anydesign}(b). For the upper bound put $\rho=\beta_2-\alpha_1$ and $d_j=\beta_j-\alpha_j$.
 
 \emph{Basis.} For $z\in I_j$ put $J(z)=j$ and $v(z)=(z-\alpha_j)/d_j\in[0,1]$. Set $(J(z),v(z))=(1,0)$ off $I_1\cup I_2$. Under $\nu$ the variables $J(Z)$ and $v(Z)$ are independent, $\Pr\{J(Z)=j\}=p_j$, $v(Z)$ is uniform on $[0,1]$, and the pair determines $Z$. Let $\phi_0\equiv1$, $\phi_1(1)=\sqrt{p_2/p_1}$, $\phi_1(2)=-\sqrt{p_1/p_2}$, $\psi_0\equiv1$ and $\psi_k(v)=\sqrt2\cos(\pi kv)$ for $k\ge1$. Then the functions $\chi_{r,k}(z)=\phi_r(J(z))\psi_k(v(z))$, $r\in\{0,1\}$, $k\in\mathbb N_0$, form an orthonormal basis of $L^2(\nu)$. For finitely supported sequences $\gamma=(r_i,k_i)_{i\ge1}$ put $\Psi_\gamma(z)=\prod_i\chi_{r_i,k_i}(z_i)$. As in the proof of \cref{prop:endiii-uniform}, martingale convergence shows that $(\Psi_\gamma)_\gamma$ is an orthonormal basis of $L^2(\nu^{\otimes\mathbb N})$.
@@ -120,20 +129,12 @@ The pairs $(X_j,E_j)$ are i.i.d., and $E_j$ is centered and independent of $X_j$
 Take $T=\ell/(4C_2)$, which is at least $2$ for large $m$. The first term is at most $(B^2+\sigma^2)m^{-1/2}$, which is $O(\ell^{-\tau})$, and the second is $O(\ell^{-\tau})$. Jensen's inequality gives $R_m\le C\ell^{-b}$ for $m\ge m_0$, and $R^{\mathrm{na}}_m\le R_m$.
 \end{proof}
 
-Uniformity on each interval makes the affine position $v(Z)$ uniform and independent of the label. This gives both the product basis and its cosine energy estimate. For a general gap law the upper and lower bounds of \cref{thm:endpoints} still differ by $(\log\ell)^a$.
+Uniformity on each interval makes the affine position $v(Z)$ uniform and independent of the label. This gives both the product basis and its cosine energy estimate.
 
-\paragraph{A density vanishing like a power.} The law of the next proposition has interval support and satisfies neither endpoint hypothesis (\cref{sec:related}). Its logarithmic exponent lies strictly between them.
+\subsection{A density with a power-law zero}
+\label{app:power}
 
-\begin{proposition}[Power-type density at an interior zero]
-\label{prop:power-law}
-Let $\beta>2$, let $U$ have density proportional to $|u|^{\beta-1}$ on $[-1,1]$, and let $\nu$ be the law of $U/\sqrt{\mathrm{Var}(U)}$. Let $\cY=\R$ and assume the upper-bound noise assumptions of \cref{thm:endpoints}. There are $0<c\le C$ and $m_0$, depending only on $\tau,B,L,\beta,\sigma$, such that for every $m\ge m_0$
-\[
-c\,\ell^{-(b+1/\beta)}\ \le\ R^{\mathrm{na}}_m\ \le\ R_m\ \le\ C\,(\ell/\log\ell)^{-(b+1/\beta)} .
-\]
-In particular $\mathfrak e_m\to b+1/\beta$, and the optimized risk has the same logarithmic exponent.
-\end{proposition}
-
-\begin{proof}
+\begin{proof}[Proof of \cref{prop:power-law}]
 Since $\mathrm{Var}(U)=\beta/(\beta+2)$, the law $\nu$ has density $p(z)=K|z|^{\beta-1}$ on $I=[-A,A]$, where $A=\sqrt{(\beta+2)/\beta}>1$ and $K=\beta/(2A^\beta)$. Constants $C,C',\dots$ below depend only on $\tau,\beta$ unless stated otherwise.
 
 \emph{Lower bound.} Take $z_0=0$ in \cref{prop:ep-anydesign}(c). Both half-lines carry mass $1/2$, and for $0<t\le1<A$ one has $\nu((-t,t))=(2K/\beta)\,t^\beta$. Hence $R^{\mathrm{na}}_m\ge c\,\ell^{-(b+1/\beta)}$ for every $m\ge2$.
@@ -183,31 +184,23 @@ so $\alpha$ has at most $r_D=\lfloor C_QD\rfloor$ nonzero entries, each with $\k
 Take $D=\lfloor\ell/(2C_5\log\ell)\rfloor$, which is at least $2$ and at least $\ell/(4C_5\log\ell)$ for large $m$. Since $D\le\ell$, $\log|\Lambda|\le C_5D\log\ell\le\ell/2$, so the first term is at most $(B^2+\sigma^2)m^{-1/2}$. The second is $L^2(1+\sqrt{C_4})^2D^{-(\tau+2/\beta)}$, and $(\tau+2/\beta)/2=b+1/\beta$. Jensen's inequality gives $R_m\le C\,(\ell/\log\ell)^{-(b+1/\beta)}$ for $m\ge m_0$. Together with the lower bound, $-\log R_m/\log\ell$ and $-\log R^{\mathrm{na}}_m/\log\ell$ both tend to $b+1/\beta$.
 \end{proof}
 
-As $\beta$ ranges over $(2,\infty)$, the exponent $b+1/\beta$ ranges over the open interval $(b,a)$. Every exponent strictly between the endpoints therefore occurs at the same spectrum, both for i.i.d.\ sampling from $\mu$ and for the best non-adaptive design. The upper bound loses the factor $(\log\ell)^{b+1/\beta}$ through the count $\log|\Lambda|\lesssim D\log D$.
+\subsection{One coordinate law with both limiting exponents}
+\label{app:oscillation}
 
-\paragraph{One law with both endpoints.} Finite sums of a quantile map give the fast subsequence. Narrow ramps in the same map give the slow subsequence.
+Finite sums of a quantile map give the fast subsequence. Narrow ramps in the same map give the slow subsequence.
 
-\begin{proposition}[Oscillating exponent]
-\label{prop:oscillation}
-Fix $\tau>1$. There is a law $\nu$ on $\R$, symmetric about $0$, with variance one and with a compact interval as support, such that the following holds for all $B,L>0$ and $\sigma\ge0$. Let $\cY=\R$, assume the upper-bound noise assumptions of \cref{thm:endpoints}, and put $\mathfrak e^{\mathrm{na}}_m=-\log R^{\mathrm{na}}_m/\log\ell$. Then
-\[
-\liminf_{m\to\infty}\mathfrak e_m=\liminf_{m\to\infty}\mathfrak e^{\mathrm{na}}_m=b,\qquad
-\limsup_{m\to\infty}\mathfrak e_m=\limsup_{m\to\infty}\mathfrak e^{\mathrm{na}}_m=a .
-\]
-\end{proposition}
-
-\begin{proof}
-\emph{Construction.} Let $r(v)=\max\{-1,\min\{1,v\}\}$ and let $V$ be uniform on $[-1,1]$. For numbers $h_k\in(0,1/2]$ with $h_{k+1}\le h_k/2$ and $\delta_k\in(0,1]$, chosen below, put $S_0(v)=v$, $S_k(v)=S_{k-1}(v)+h_kr(v/\delta_k)$ for $k\ge1$, and $S=\lim_kS_k$ on $[-1,1]$. The $k$th layer $h_kr(\cdot/\delta_k)$ is odd, nondecreasing, bounded by $h_k$ and $(h_k/\delta_k)$-Lipschitz. Hence the series converges uniformly, $S$ is odd and continuous, $S(v)-S(w)\ge v-w$ for $v\ge w$, $|v|\le|S(v)|\le2$, and $\|S-S_{k-1}\|_\infty\le\sum_{j\ge k}h_j\le2h_k$. Each $S_{k-1}$ is $\Lambda_{k-1}$-Lipschitz with $\Lambda_{k-1}=1+\sum_{j<k}h_j/\delta_j$. Put $s^2=\E S(V)^2$, so that $1/3\le s^2\le4$, and let $\nu$ be the law of $S(V)/s$. It is symmetric with variance one, and since $S$ is continuous and strictly increasing its support is the interval $[-S(1)/s,S(1)/s]$. If $|v|\ge\delta_k$, the $k$th layer equals $h_k$ times the sign of $v$, and every other term of the series for $S(v)$ has the sign of $v$ or vanishes, so $|S(v)|\ge h_k$. Therefore
+\begin{proof}[Proof of \cref{prop:oscillation}]
+\emph{Construction.} Let $r(v)=\max\{-1,\min\{1,v\}\}$ and let $V$ be uniform on $[-1,1]$. For numbers $h_k\in(0,1/2]$ with $h_{k+1}\le h_k/2$ and $\delta_k\in(0,1]$, chosen below, put $S_0(v)=v$, $S_k(v)=S_{k-1}(v)+h_kr(v/\delta_k)$ for $k\ge1$, and $S=\lim_kS_k$ on $[-1,1]$. The $k$th layer $h_kr(\cdot/\delta_k)$ is odd, nondecreasing, bounded by $h_k$ and $(h_k/\delta_k)$-Lipschitz. Hence the series converges uniformly, $S$ is odd and continuous, $S(v)-S(w)\ge v-w$ for $v\ge w$, $|v|\le|S(v)|\le2$, and $\|S-S_{k-1}\|_\infty\le\sum_{j\ge k}h_j\le2h_k$. Each $S_{k-1}$ is $\Lambda_{k-1}$-Lipschitz with $\Lambda_{k-1}=1+\sum_{j<k}h_j/\delta_j$. Put $\sigma_S^2=\E S(V)^2$, so that $1/3\le \sigma_S^2\le4$, and let $\nu$ be the law of $S(V)/\sigma_S$. It is symmetric with variance one, and since $S$ is continuous and strictly increasing its support is the interval $[-S(1)/\sigma_S,S(1)/\sigma_S]$. If $|v|\ge\delta_k$, the $k$th layer equals $h_k$ times the sign of $v$, and every other term of the series for $S(v)$ has the sign of $v$ or vanishes, so $|S(v)|\ge h_k$. Therefore
 \begin{equation}\label{eq:osc-mass}
-\nu\bigl((-h_k/s,h_k/s)\bigr)\le\Pr\{|V|<\delta_k\}=\delta_k .
+\nu\bigl((-h_k/\sigma_S,h_k/\sigma_S)\bigr)\le\Pr\{|V|<\delta_k\}=\delta_k .
 \end{equation}
 
-\emph{Upper bound at every layer.} Under $\mu$ the coordinates are $Z_i=S(V_i)/s$ with $V_i$ i.i.d.\ uniform on $[-1,1]$. Put $W_i=\sqrt3\,V_i$, which is uniform on $[-\sqrt3,\sqrt3]$. Let $\bar r(y)$ be $y$ clipped to $[-S(1),S(1)]$ and $w_i(x)=\sqrt3\,S^{-1}\bigl(\bar r(s\,i^b\langle x,e_i\rangle)\bigr)$. The map $x\mapsto w(x)$ is Borel, $w(X)=W$ almost surely, and $X$ is a measurable function of $W$. So $L^2(\mu)$ is isometric to $L^2$ of the law of $W$, and the tensor cosine functions $\psi_\alpha\circ w$ of the proof of \cref{prop:endiii-uniform} form an orthonormal basis of $L^2(\mu)$. For $F\in\cF_{B,L}$, $k\ge1$ and $y\in[-\sqrt3,\sqrt3]^{\mathbb N}$ put
+\emph{Upper bound at every layer.} Under $\mu$ the coordinates are $Z_i=S(V_i)/\sigma_S$ with $V_i$ i.i.d.\ uniform on $[-1,1]$. Put $W_i=\sqrt3\,V_i$, which is uniform on $[-\sqrt3,\sqrt3]$. Let $\bar r(y)$ be $y$ clipped to $[-S(1),S(1)]$ and $w_i(x)=\sqrt3\,S^{-1}\bigl(\bar r(\sigma_S\,i^b\langle x,e_i\rangle)\bigr)$. The map $x\mapsto w(x)$ is Borel, $w(X)=W$ almost surely, and $X$ is a measurable function of $W$. So $L^2(\mu)$ is isometric to $L^2$ of the law of $W$, and the tensor cosine functions $\psi_\alpha\circ w$ of the proof of \cref{prop:endiii-uniform} form an orthonormal basis of $L^2(\mu)$. For $F\in\cF_{B,L}$, $k\ge1$ and $y\in[-\sqrt3,\sqrt3]^{\mathbb N}$ put
 \[
-H(y)=F\Bigl(\sum_{i\ge1}i^{-b}\,\frac{S(y_i/\sqrt3)}{s}\,e_i\Bigr),\qquad
-H_{k-1}(y)=F\Bigl(\sum_{i\ge1}i^{-b}\,\frac{S_{k-1}(y_i/\sqrt3)}{s}\,e_i\Bigr),
+H(y)=F\Bigl(\sum_{i\ge1}i^{-b}\,\frac{S(y_i/\sqrt3)}{\sigma_S}\,e_i\Bigr),\qquad
+H_{k-1}(y)=F\Bigl(\sum_{i\ge1}i^{-b}\,\frac{S_{k-1}(y_i/\sqrt3)}{\sigma_S}\,e_i\Bigr),
 \]
-where the series converge because $|S|,|S_{k-1}|\le2$. Then $F(X)=H(W)$ almost surely. Since $1/s\le\sqrt3$, the bound on $S-S_{k-1}$ gives $\sup|H-H_{k-1}|\le2\sqrt3\,\zeta(\tau)^{1/2}Lh_k$. Moreover, $|H_{k-1}(y)-H_{k-1}(y')|\le L_k\bigl(\sum_ii^{-\tau}(y_i-y'_i)^2\bigr)^{1/2}$ with $L_k=L\Lambda_{k-1}/(\sqrt3\,s)\le L\Lambda_{k-1}$, so its conditional expectations given finitely many coordinates satisfy \eqref{eq:endiii-wlip} with $L_k$ in place of $L$. Use the estimator of the proof of \cref{prop:endiii-uniform}, with $\psi_\alpha(w(x))$ in place of $\psi_\alpha(z(x))$ and $T=c_2\ell^{\tau+1}$. Its coefficient estimates are unbiased for $c_\alpha(H)=\E[F(X)\psi_\alpha(W)]$ with variance at most $(B^2+\sigma^2)/m$, and $|\mathcal A_T|\le\sqrt m$. Hence
+where the series converge because $|S|,|S_{k-1}|\le2$. Then $F(X)=H(W)$ almost surely. Since $1/\sigma_S\le\sqrt3$, the bound on $S-S_{k-1}$ gives $\sup|H-H_{k-1}|\le2\sqrt3\,\zeta(\tau)^{1/2}Lh_k$. Moreover, $|H_{k-1}(y)-H_{k-1}(y')|\le L_k\bigl(\sum_ii^{-\tau}(y_i-y'_i)^2\bigr)^{1/2}$ with $L_k=L\Lambda_{k-1}/(\sqrt3\,\sigma_S)\le L\Lambda_{k-1}$, so its conditional expectations given finitely many coordinates satisfy \eqref{eq:endiii-wlip} with $L_k$ in place of $L$. Use the estimator of the proof of \cref{prop:endiii-uniform}, with $\psi_\alpha(w(x))$ in place of $\psi_\alpha(z(x))$ and $T=c_2\ell^{\tau+1}$. Its coefficient estimates are unbiased for $c_\alpha(H)=\E[F(X)\psi_\alpha(W)]$ with variance at most $(B^2+\sigma^2)/m$, and $|\mathcal A_T|\le\sqrt m$. Hence
 \[
 \E\|\widehat F-F\|^2_{L^2(\mu)}\le(B^2+\sigma^2)m^{-1/2}+\sum_{\alpha\notin\mathcal A_T}c_\alpha(H)^2 .
 \]
@@ -216,7 +209,7 @@ The conditional expectation of $H_{k-1}$ given the first $n$ coordinates has the
 R_m\le C_6\bigl(m^{-1/4}+\Lambda_{k-1}\ell^{-a}+h_k\bigr).
 \end{equation}
 
-\emph{Lower bound at every layer.} Let $m\ge2$ and $d=\lceil\log(4m)/\log2\rceil$, and suppose that $d\delta_k\le1/4$. For $\varepsilon\in\{-1,1\}^d$ let $C_\varepsilon=\{x\in\cX:\varepsilon_i\,i^b\langle x,e_i\rangle\ge h_k/s\text{ for all }i\le d\}$. By symmetry $\nu([t,\infty))\le1/2$ for $t>0$, so $\mu(C_\varepsilon)\le2^{-d}\le1/(4m)$. By \eqref{eq:osc-mass} and a union bound, $\sum_\varepsilon\mu(C_\varepsilon)\ge1-d\delta_k\ge3/4$. Points of different cylinders are at distance at least $2(h_k/s)d^{-b}\ge h_kd^{-b}$, because $s\le2$. \Cref{lem:sep-cones} with $\Delta=h_kd^{-b}$ gives $R^{\mathrm{na}}_m\ge\frac12\min\{B,Lh_kd^{-b}/2\}$. Since $Lh_kd^{-b}/2\le L/4$ and, for $m\ge2$, $d\le3+\ell/\log2\le6\ell$,
+\emph{Lower bound at every layer.} Let $m\ge2$ and $d=\lceil\log(4m)/\log2\rceil$, and suppose that $d\delta_k\le1/4$. For $\varepsilon\in\{-1,1\}^d$ let $C_\varepsilon=\{x\in\cX:\varepsilon_i\,i^b\langle x,e_i\rangle\ge h_k/\sigma_S\text{ for all }i\le d\}$. By symmetry $\nu([t,\infty))\le1/2$ for $t>0$, so $\mu(C_\varepsilon)\le2^{-d}\le1/(4m)$. By \eqref{eq:osc-mass} and a union bound, $\sum_\varepsilon\mu(C_\varepsilon)\ge1-d\delta_k\ge3/4$. Points of different cylinders are at distance at least $2(h_k/\sigma_S)d^{-b}\ge h_kd^{-b}$, because $\sigma_S\le2$. \Cref{lem:sep-cones} with $\Delta=h_kd^{-b}$ gives $R^{\mathrm{na}}_m\ge\frac12\min\{B,Lh_kd^{-b}/2\}$. Since $Lh_kd^{-b}/2\le L/4$ and, for $m\ge2$, $d\le3+\ell/\log2\le6\ell$,
 \begin{equation}\label{eq:osc-lower}
 R^{\mathrm{na}}_m\ge c_6\,h_k\,\ell^{-b},\qquad c_6=\tfrac14\min\{L,4B\}\,6^{-b}.
 \end{equation}
@@ -231,6 +224,9 @@ Both $u_k$ and $v_k$ tend to infinity. Taking logarithms, $\liminf_k\mathfrak e_
 \Cref{thm:endpoints}(i) and \cref{prop:ep-anydesign}(a) give $c\,\ell^{-a}\le R^{\mathrm{na}}_m\le R_m\le C\ell^{-b}(\log\ell)^a$ for the final law. Thus both exponent sequences have lower limits at least $b$ and upper limits at most $a$. Since $\mathfrak e_m\le \mathfrak e^{\mathrm{na}}_m$ for large $m$, both sequences tend to $a$ along $(m_k^+)$ and to $b$ along $(m_k^-)$.
 \end{proof}
 
-The recursion specifies a single law for each $\tau$. Its two subsequences can be extremely far apart. The bounds give sufficient sample sizes and leave the transition thresholds undetermined.
+The recursion specifies a single law for each $\tau$. Its two subsequences can be extremely far apart. The bounds give sufficient sample sizes for both subsequences.
 
-\paragraph{Sequential queries for the oscillating law.} Let $R^{\mathrm{seq}}_m$ be the minimax risk over the sequential rules above, measured under $\mu$. For large $m$ put $\mathfrak e^{\mathrm{seq}}_m=-\log R^{\mathrm{seq}}_m/\log\ell$. The first-visit argument above applies to the disjoint cone neighborhoods of the oscillating law and gives \eqref{eq:osc-lower} for $R^{\mathrm{seq}}_m$ whenever $d\delta_k\le1/4$. Applied to the cells in \cref{prop:ep-anydesign}(a), it gives $R^{\mathrm{seq}}_m\ge c\ell^{-a}$ for all $m\ge2$. A sequential rule can draw i.i.d.\ sites, so $R^{\mathrm{seq}}_m\le R_m$. By \cref{thm:endpoints}(i) the lower and upper limits of $\mathfrak e^{\mathrm{seq}}_m$ therefore lie in $[b,a]$. Along $m_k^+$, $\mathfrak e^{\mathrm{seq}}_{m_k^+}\ge\mathfrak e_{m_k^+}\to a$. Along $m_k^-$, the cone bound gives $R^{\mathrm{seq}}_{m_k^-}\ge c_6v_k^{-b-1/k}$, so $\limsup_k\mathfrak e^{\mathrm{seq}}_{m_k^-}\le b$. Thus the same law and subsequences realize both endpoints under sequential queries.
+\subsubsection{Sequential queries for the oscillating law}
+\label{app:osc-sequential}
+
+Let $R^{\mathrm{seq}}_m$ be the minimax risk over the sequential rules above, measured under $\mu$. For large $m$ put $\mathfrak e^{\mathrm{seq}}_m=-\log R^{\mathrm{seq}}_m/\log\ell$. The first-visit argument of \cref{app:sequential} applies to the disjoint cone neighborhoods of the oscillating law and gives \eqref{eq:osc-lower} for $R^{\mathrm{seq}}_m$ whenever $d\delta_k\le1/4$. Applied to the cells in \cref{prop:ep-anydesign}(a), it gives $R^{\mathrm{seq}}_m\ge c\ell^{-a}$ for all $m\ge2$. A sequential rule can draw i.i.d.\ sites, so $R^{\mathrm{seq}}_m\le R_m$. By \cref{thm:endpoints}(i) the lower and upper limits of $\mathfrak e^{\mathrm{seq}}_m$ therefore lie in $[b,a]$. Along $m_k^+$, $\mathfrak e^{\mathrm{seq}}_{m_k^+}\ge\mathfrak e_{m_k^+}\to a$. Along $m_k^-$, the cone bound gives $R^{\mathrm{seq}}_{m_k^-}\ge c_6v_k^{-b-1/k}$, so $\limsup_k\mathfrak e^{\mathrm{seq}}_{m_k^-}\le b$. Thus the same law and subsequences realize both endpoints under sequential queries.

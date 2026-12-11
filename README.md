@@ -8,7 +8,7 @@ This repository holds the preprint, the LaTeX source and a numerical check scrip
 
 | Path | What it is |
 | --- | --- |
-| `paper/Paper-2_Logarithmic_Minimax_Rates_for_Lipschitz_Operator_Learning.pdf` | The paper (57 pages: main text, references, appendices with all proofs, and the NeurIPS paper checklist). |
+| `paper/Paper-2_Logarithmic_Minimax_Rates_for_Lipschitz_Operator_Learning.pdf` | The paper (58 pages: main text, references, appendices with all proofs, and the NeurIPS paper checklist). |
 | `latex/` | LaTeX source. Entry point `main.tex`; also `appendix.tex`, `checklist.tex`, `references.bib`, the NeurIPS 2026 style file and `package/` (routine numerical estimates included as Appendix C). |
 | `proofs/` | LaTeX files for the appendix proofs, loaded by `latex/appendix.tex` from `../proofs/`. Keep `latex/` and `proofs/` side by side. |
 | `code/check_constants.py` | Numerical sanity checks of the constants in Appendix C (quantizer size and numerically integrated error, weight sums, counting bound for the index set, Gaussian moment identities, the product bound `5^(-n/2)`, polynomial counting bounds) and of the constants quoted in the main text (about 14.0, 0.044, 320, 3.6e3). |
@@ -42,14 +42,14 @@ Code (`code/`): MIT, see `LICENSE`. Paper (PDF and text of the sources): CC BY 4
 
 ## Citation
 
-The preprint is archived on Zenodo: DOI [10.5281/zenodo.24769566](https://doi.org/10.5281/zenodo.24769566).
+The preprint is archived on Zenodo: DOI [10.5281/zenodo.24769565](https://doi.org/10.5281/zenodo.24769565) (concept DOI; it always resolves to the latest version).
 
 ```bibtex
 @misc{li2026lipschitz,
   author = {Li, Xiang},
   title  = {Logarithmic Minimax Rates for {Lipschitz} Operator Learning: Design, Output Rank, and the Input Marginal},
   year   = {2026},
-  doi    = {10.5281/zenodo.24769566},
+  doi    = {10.5281/zenodo.24769565},
   note   = {Preprint, Zenodo}
 }
 ```
